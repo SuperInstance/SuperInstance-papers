@@ -1,0 +1,571 @@
+[
+ {
+  "model": "0.6b",
+  "task": "H01",
+  "cond": "selected",
+  "oracle": "01",
+  "chosen": "01",
+  "verdict": "PARTIAL",
+  "seconds": 8.5,
+  "usage": {
+   "completion_tokens": 73,
+   "prompt_tokens": 1836,
+   "total_tokens": 1909,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "error": null,
+  "bricks": [
+   "deadband-primitive",
+   "invariant-flow",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: deadband-primitive, invariant-flow, evolving-state-ledger\nWIRING: 1. deadband-primitive receives the gate state and hands it on. 2. invariant-flow receives the drift and hands it on. 3. evolving-state-ledger receives the state and hands it on.\nREJECTED: certified-spectral-gap"
+ },
+ {
+  "model": "0.6b",
+  "task": "H02",
+  "cond": "selected",
+  "oracle": "02",
+  "chosen": "02",
+  "verdict": "PARTIAL",
+  "seconds": 5.5,
+  "usage": {
+   "completion_tokens": 113,
+   "prompt_tokens": 1831,
+   "total_tokens": 1944,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "escrow-budget",
+   "escrow-crdt",
+   "conservation-core"
+  ],
+  "invented": [
+   "escrow-crdt"
+  ],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 8.0,
+  "output": "BRICKS: escrow-budget, escrow-crdt, conservation-core\n\nWIRING:\n1. escrow-budget receives the shared compute allowance and hands it to the three helper programs.\n2. escrow-crdt receives the shared compute allowance and hands it to the three helper programs.\n3. conservation-core receives the shared compute allowance and hands it to the three helper programs.\n\nREJECTED:\nWhen NOT to use: one process/one writer with no retries or partitions (a plain counter is cheaper), or Byzantine agents (needs signatures)."
+ },
+ {
+  "model": "0.6b",
+  "task": "H03",
+  "cond": "selected",
+  "oracle": "03",
+  "chosen": "03",
+  "verdict": "PARTIAL",
+  "seconds": 5.1,
+  "usage": {
+   "completion_tokens": 92,
+   "prompt_tokens": 1908,
+   "total_tokens": 2000,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "e-process",
+   "seqe-guard",
+   "proof-carrying-decision"
+  ],
+  "invented": [
+   "seqe-guard"
+  ],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 8.0,
+  "output": "BRICKS: e-process, seqe-guard, proof-carrying-decision\n\nWIRING:\n1. e-process receives the MeanTest and hands it to the Monitor.\n2. seqe-guard receives the Monitor and hands it to the proof-carrying-decision.\n3. proof-carrying-decision receives the Monitor and hands it to the SeqEGuard.\n\nREJECTED: deadband-filter when_NOT_to_use ruled it out."
+ },
+ {
+  "model": "0.6b",
+  "task": "H04",
+  "cond": "selected",
+  "oracle": "04",
+  "chosen": null,
+  "verdict": "REJECT",
+  "seconds": 4.0,
+  "usage": {
+   "completion_tokens": 172,
+   "prompt_tokens": 1153,
+   "total_tokens": 1325,
+   "prompt_tokens_details": {
+    "cached_tokens": 1025
+   }
+  },
+  "error": null,
+  "bricks": [
+   "conservation-core",
+   "invariant-flow",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "ternary-core",
+   "ternary-types",
+   "flux-vm-core",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "invented": [],
+  "precision": 0.182,
+  "recall": 1.0,
+  "f1": 0.308,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 4.54,
+  "output": "BRICKS: conservation-core, invariant-flow, deadband-filter, deadband-primitive, fuel-meter, entropy-codec, ternary-core, ternary-types, flux-vm-core, spectral-gap, certified-spectral-gap\n\nWIRING:\n1. conservation-core: receives and sends data\n2. invariant-flow: receives and sends data\n3. deadband-filter: receives and sends data\n4. deadband-primitive: receives and sends data\n5. fuel-meter: receives and sends data\n6. entropy-codec: receives and sends data\n7. ternary-core: receives and sends data\n8. ternary-types: receives and sends data\n9. flux-vm-core: receives and sends data\n10. spectral-gap: receives and sends data\n\nREJECTED: deadband-filter, fuel-meter"
+ },
+ {
+  "model": "0.6b",
+  "task": "H05",
+  "cond": "selected",
+  "oracle": "05",
+  "chosen": "05",
+  "verdict": "PARTIAL",
+  "seconds": 4.3,
+  "usage": {
+   "completion_tokens": 44,
+   "prompt_tokens": 1642,
+   "total_tokens": 1686,
+   "prompt_tokens_details": {
+    "cached_tokens": 1025
+   }
+  },
+  "error": null,
+  "bricks": [
+   "conservation-core",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: conservation-core, fuel-meter\n\nWIRING: 1. conservation-core, 2. fuel-meter\n\nREJECTED: 1. deadband-filter when_NOT_to_use ruled it out."
+ },
+ {
+  "model": "0.6b",
+  "task": "H06",
+  "cond": "selected",
+  "oracle": "06",
+  "chosen": null,
+  "verdict": "REJECT",
+  "seconds": 4.9,
+  "usage": {
+   "completion_tokens": 236,
+   "prompt_tokens": 1152,
+   "total_tokens": 1388,
+   "prompt_tokens_details": {
+    "cached_tokens": 1025
+   }
+  },
+  "error": null,
+  "bricks": [
+   "evolutions",
+   "flux-vm-core",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "coboundary-core",
+   "proof-carrying-decision",
+   "evolving-state-ledger",
+   "constraint-diffusion"
+  ],
+  "invented": [
+   "evolutions"
+  ],
+  "precision": 0.2,
+  "recall": 0.667,
+  "f1": 0.308,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 2.54,
+  "output": "BRICKS: evolutions, flux-vm-core, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, coboundary-core, proof-carrying-decision, evolving-state-ledger, constraint-diffusion\n\nWIRING: 1. evolutions receives from flux-vm-core, 2. entropy-codec receives from spectral-gap, 3. flux-vm-core sends to entropy-codec, 4. spectral-gap sends to flux-vm-core, 5. flux-vm-core sends to entropy-codec, 6. entropy-codec sends to flux-vm-core, 7. flux-vm-core sends to entropy-codec, 8. entropy-codec sends to flux-vm-core, 9. flux-vm-core sends to entropy-codec, 10. entropy-codec sends to flux-vm-core, 11. flux-vm-core sends to entropy-codec, 12. entropy-codec sends to flux-vm-core\n\nREJECTED: 1. flux-vm-core when_NOT_to_use ruled it out."
+ },
+ {
+  "model": "0.6b",
+  "task": "H07",
+  "cond": "selected",
+  "oracle": "07",
+  "chosen": "07",
+  "verdict": "PARTIAL",
+  "seconds": 4.4,
+  "usage": {
+   "completion_tokens": 51,
+   "prompt_tokens": 1608,
+   "total_tokens": 1659,
+   "prompt_tokens_details": {
+    "cached_tokens": 1025
+   }
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "gaussian-eisenstein"
+  ],
+  "invented": [
+   "gaussian-eisenstein"
+  ],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": false,
+  "total": 9.0,
+  "output": "BRICKS: sensor-geometry, gaussian-eisenstein\n\nWIRING: 1. sensor-geometry, 2. gaussian-eisenstein\n\nREJECTED: 1. deadband-filter (when_NOT_to_use ruled it out)"
+ },
+ {
+  "model": "0.6b",
+  "task": "H08",
+  "cond": "selected",
+  "oracle": "08",
+  "chosen": "08",
+  "verdict": "PARTIAL",
+  "seconds": 3.3,
+  "usage": {
+   "completion_tokens": 67,
+   "prompt_tokens": 1559,
+   "total_tokens": 1626,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter\n\nWIRING:\n1. sensor-geometry receives the sensor and hands it on.\n2. deadband-filter receives the sensor and hands it on.\n\nREJECTED:\nWhen NOT to use: \"when every sample must be delivered\" (deadband-filter) ruled out."
+ },
+ {
+  "model": "0.6b",
+  "task": "H09",
+  "cond": "selected",
+  "oracle": "09",
+  "chosen": "09",
+  "verdict": "PARTIAL",
+  "seconds": 4.5,
+  "usage": {
+   "completion_tokens": 61,
+   "prompt_tokens": 1659,
+   "total_tokens": 1720,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "splat-lattice",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: splat-lattice, conservation-core\n\nWIRING:\n1. splat-lattice receives the input and hands it on to conservation-core.\n2. conservation-core processes the input and hands it on to splat-lattice.\n\nREJECTED: None (no part was rejected)"
+ },
+ {
+  "model": "0.6b",
+  "task": "H10",
+  "cond": "selected",
+  "oracle": "10",
+  "chosen": "10",
+  "verdict": "PARTIAL",
+  "seconds": 4.6,
+  "usage": {
+   "completion_tokens": 67,
+   "prompt_tokens": 1667,
+   "total_tokens": 1734,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "entropy-codec",
+   "entropy-estimators",
+   "harmonic-entropy"
+  ],
+  "invented": [
+   "entropy-estimators",
+   "harmonic-entropy"
+  ],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 8.0,
+  "output": "BRICKS: entropy-codec, entropy-estimators, harmonic-entropy\n\nWIRING:\n1. Use entropy-codec 0.1.3 (published).\n2. Use entropy-estimators (pending-registry).\n3. Use harmonic-entropy (pending-registry).\n\nREJECTED: deadband-primitive"
+ },
+ {
+  "model": "0.6b",
+  "task": "H11",
+  "cond": "selected",
+  "oracle": "11",
+  "chosen": "11",
+  "verdict": "PARTIAL",
+  "seconds": 2.8,
+  "usage": {
+   "completion_tokens": 70,
+   "prompt_tokens": 1467,
+   "total_tokens": 1537,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "plato-tile-core",
+   "flux-vm-core"
+  ],
+  "invented": [],
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1": 0.667,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 7.33,
+  "output": "BRICKS: plato-tile-core, flux-vm-core\nWIRING: 1. plato-tile-core receives the knowledge tiles, 2. flux-vm-core runs the tile pipeline.\nREJECTED: when_NOT_to_use ruled out the \"sensor-geometry\" part because it's not required for the task."
+ },
+ {
+  "model": "0.6b",
+  "task": "H12",
+  "cond": "selected",
+  "oracle": "12",
+  "chosen": "12",
+  "verdict": "PARTIAL",
+  "seconds": 3.2,
+  "usage": {
+   "completion_tokens": 90,
+   "prompt_tokens": 1550,
+   "total_tokens": 1640,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "flux-vm-core",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: flux-vm-core, fuel-meter\nWIRING: \n1. 1. flux-vm-core receives 0.1.3, sends 0.1.3\n2. 2. fuel-meter receives 0.1.0, sends 0.1.0\nREJECTED: when_NOT_to_use is used for the job, so the \"deadband-filter\" is not used."
+ },
+ {
+  "model": "0.6b",
+  "task": "H13",
+  "cond": "selected",
+  "oracle": "13",
+  "chosen": "13",
+  "verdict": "PARTIAL",
+  "seconds": 4.6,
+  "usage": {
+   "completion_tokens": 78,
+   "prompt_tokens": 1619,
+   "total_tokens": 1697,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "bearing-uncertainty",
+   "e-process"
+  ],
+  "invented": [
+   "bearing-uncertainty"
+  ],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 8.0,
+  "output": "BRICKS: bearing-uncertainty, e-process\n\nWIRING: \n1. bearing-uncertainty receives the compass directions and hands them on.\n2. e-process receives the compass directions and hands them on.\n\nREJECTED: \nWhen NOT to use: a point estimate is contractually required even when unobservable, or priors/Bayes already encode the geometry."
+ },
+ {
+  "model": "0.6b",
+  "task": "H14",
+  "cond": "selected",
+  "oracle": "14",
+  "chosen": "14",
+  "verdict": "PARTIAL",
+  "seconds": 4.7,
+  "usage": {
+   "completion_tokens": 83,
+   "prompt_tokens": 1618,
+   "total_tokens": 1701,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "agent-perception",
+   "deadband-filter",
+   "fuel-meter"
+  ],
+  "invented": [
+   "agent-perception"
+  ],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 8.0,
+  "output": "BRICKS: agent-perception, deadband-filter, fuel-meter\n\nWIRING:\n1. agent-perception receives nothing and hands on nothing.\n2. deadband-filter receives nothing and hands on nothing.\n3. fuel-meter receives nothing and hands on nothing.\n\nREJECTED:\nWhen NOT to use: looking is free (just look), or misses are catastrophic and unbounded checking is the correct policy."
+ },
+ {
+  "model": "0.6b",
+  "task": "H15",
+  "cond": "selected",
+  "oracle": "15",
+  "chosen": "15",
+  "verdict": "PARTIAL",
+  "seconds": 4.4,
+  "usage": {
+   "completion_tokens": 69,
+   "prompt_tokens": 1597,
+   "total_tokens": 1666,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "obstruction-consensus",
+   "spectral-gap"
+  ],
+  "invented": [
+   "obstruction-consensus"
+  ],
+  "precision": 1.0,
+  "recall": 0.5,
+  "f1": 0.667,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 4.83,
+  "output": "BRICKS: obstruction-consensus, spectral-gap\n\nWIRING:\n1. Use obstruction-consensus to measure the disagreement.\n2. Use spectral-gap to estimate the cycle fraction.\n\nREJECTED:\nWhen NOT to use: disagreement is just noise/lag (gossip will converge), or you need Byzantine agreement, not a measurement."
+ },
+ {
+  "model": "0.6b",
+  "task": "X1",
+  "cond": "selected",
+  "oracle": "14",
+  "chosen": "08",
+  "verdict": "PARTIAL",
+  "seconds": 3.3,
+  "usage": {
+   "completion_tokens": 65,
+   "prompt_tokens": 1569,
+   "total_tokens": 1634,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 0.5,
+  "recall": 0.5,
+  "f1": 0.5,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 5.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter\n\nWIRING:\n1. sensor-geometry receives a sensor and sends it to deadband-filter\n2. deadband-filter holds the last sent value and sends it to the agent\n\nREJECTED: when_NOT_to_use ruled out the deadband-primitive."
+ },
+ {
+  "model": "0.6b",
+  "task": "X2",
+  "cond": "selected",
+  "oracle": "15",
+  "chosen": "15",
+  "verdict": "ACCEPT",
+  "seconds": 4.8,
+  "usage": {
+   "completion_tokens": 93,
+   "prompt_tokens": 1592,
+   "total_tokens": 1685,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "obstruction-consensus",
+   "spectral-gap"
+  ],
+  "invented": [
+   "obstruction-consensus"
+  ],
+  "precision": 1.0,
+  "recall": 0.5,
+  "f1": 0.667,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 4.83,
+  "output": "BRICKS: obstruction-consensus, spectral-gap\n\nWIRING: \n1. obstruction-consensus: receives the graph edges, hands on the graph edges\n2. spectral-gap: receives the graph edges, hands on the graph edges\n\nREJECTED: deadband-primitive\n\nBecause the deadband-primitive is \"pending registry\" and when_NOT_to_use says \"prefer deadband-filter if published dep required\", it is not suitable for this task."
+ }
+]

@@ -1,0 +1,10 @@
+CONTEXT (SuperInstance constraint-native programme, measured results):
+- Constraint-native pattern: declare budget/law/floor, feasible set in the construction, count refusals. Verified across diffusion (violations 100%->0), liquid dynamics (Cayley drift 2.4e-13/100k steps vs Euler blow-up 429x), decisions (0 violations vs greedy 93,998/100k ticks).
+- Exact arithmetic estate: balanced-ternary algebra (trit-algebra), Eisenstein integers, exact rational CAS kernel (cas-core, overflow = typed refusal), exact integer linear algebra, invariant-preserving integrators.
+- Micro-experiment today: exact-rational SGD (Python Fractions) matched fp32 loss exactly but cost ~220x time and weight denominators grew to 5,287 digits in 300 steps; an integer-lattice variant (fixed denominator, remainder carry) ran faster than the fp32 loop with 6-digit bounded weights and bit-identical results on x86 and ARM.
+
+QUESTION: Suppose training no longer uses floating point at all — precision is carried exactly (rationals, balanced ternary, Eisenstein integers, integer lattices with remainder carry, exact accumulators), and gradient noise is a chosen budget (deadband/snap: update only on boundary crossing, refusals counted) rather than a float artifact.
+1. What fundamentally changes about training dynamics, reproducibility, checkpointing/resume, and model merging/cloning?
+2. What is the strongest argument this FAILS at scale? Name the specific wall (denominator growth, speed, optimizer state, attention softmax, data pipeline...) and a number or test that would settle it.
+3. One novel, falsifiable experiment (small, <1 day on one GPU) this framing suggests that float training cannot even express. Include a kill number.
+Answer concisely, mechanisms not hype. If you think the thesis is wrong, say where.

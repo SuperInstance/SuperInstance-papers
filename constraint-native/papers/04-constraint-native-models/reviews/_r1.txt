@@ -1,0 +1,27 @@
+1. **Abstract overclaims on "every class."** The four classes are not commensurable: §1 is a synthetic 100k-turn scalar simulation, §2 a 16-dim ODE integration, §3 a 64-dim toy refinement, §4 a bandit. Calling the aggregate "the price of converting a penalty into a construction" implies a general result; it is four unrelated toy demonstrations. No shared metric, no shared baseline, no shared scale.
+
+2. **§1 "score cost zero or negative" is unsupported.** The ledger table reports no score at all — only ‖x‖, cosine, writes. Where is the task score? The claim that carry-deadband costs nothing in score is asserted, not measured. Cosine 0.992 is a proxy, and the paper itself concedes "magnitude information does not [survive]." That is a score cost, unquantified.
+
+3. **§1 saturation tell undercuts the headline.** ~99% of writes projected means the budget is mis-sized for the stream; the "guarantee" is trivially satisfied because almost everything is clipped. This should be a negative result, not a supporting row.
+
+4. **§2 honest negative is fatal to the framing.** Projected RK4 beats Cayley on both drift and accuracy. The only defense is "half the evals" — an efficiency claim, not a guarantee claim. If the thesis is guarantee-vs-score, §2 provides no score comparison at all: no task, no downstream metric, only conservation drift. Conservation of H is the constraint; there is no competing score.
+
+5. **§2 "430× inflation" is a strawman.** Constrained Euler is obviously wrong for a tangent field; no one defends it. The real baseline is unconstrained RK4 or projected RK4, and against those the gap collapses. The 430× number inflates the perceived value of the construction.
+
+6. **§3 single seed (11), 60 trials, d=64.** No confidence intervals anywhere. Violation rates of 0.00 vs 1.00 are binomial with n=60 — report CIs or the comparison is decorative. Mass drift 2.3e-16 vs 0.0010 is a floating-point artifact comparison, not a scientific one.
+
+7. **§3 prior magnitude "not reproduced" is buried.** The 2.17 → 0.0194 discrepancy is a 100× failure to replicate a prior claim, dismissed as "different normalisation." Either demonstrate the normalisation equivalence or treat this as a replication failure.
+
+8. **§4 regret ordering contradicts the thesis.** Penalty λ=1 has *lower* regret (0.853) than the construction (0.884). The paper spins this as "penalty even wins slightly," but by its own guarantee-vs-score framing the construction should dominate on score or tie; it loses. The 0.4 violation rate is the only differentiator, and violation is defined by the construction's own law — circular.
+
+9. **§4 "feasible oracle" is undefined.** Regret against an oracle that satisfies the same constraints the construction enforces is not a neutral benchmark. No description of the oracle's information set.
+
+10. **§4 certificate timing is Python-only (19.6 µs); the 0.16 µs Rust claim is unverified.** The only latency number supporting practicality is a crate claim the authors admit they did not check. Remove it or verify it.
+
+11. **No statistical testing anywhere.** No seeds beyond §1's three, no error bars, no significance tests on any pairwise comparison. Every "re-derived" claim is a point estimate.
+
+12. **§5 "penalty is the wrong tool" is a conclusion the experiments cannot support.** Every penalty baseline is λ∈{0.1,1} at fixed scale with no tuning sweep, while the paper concedes "λ must be retuned when payoff scale changes." The comparison is construction-at-its-best vs penalty-at-one-guess.
+
+13. **Reproducibility theater.** Checksums and a 2-min rerun are offered in lieu of external validity; all four experiments are self-contained toys with no real model, no real data, no real task. "No training" is presented as a virtue; it is a scope limitation.
+
+14. **Missing baselines throughout:** no augmented-Lagrangian, no interior-point, no Dykstra on §3, no tuned-λ sweep on §4, no unconstrained-RK4 score on §2.

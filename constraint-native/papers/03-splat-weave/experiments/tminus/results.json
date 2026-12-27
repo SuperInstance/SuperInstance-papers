@@ -1,0 +1,236 @@
+{
+ "exp1_event_vs_fixed": {
+  "bursty_R20": {
+   "fixed": {
+    "psnr": 18.270943048960365,
+    "renders": 20.0,
+    "mean_age": 9.5,
+    "max_age": 19.0,
+    "mean_latency_ms": 163.33333333333334,
+    "renders_per_sec": 3.0
+   },
+   "event": {
+    "psnr": 17.71358253065697,
+    "renders": 20.0,
+    "mean_age": 27.521499999999996,
+    "max_age": 79.0,
+    "mean_latency_ms": 463.6916666666666,
+    "renders_per_sec": 3.0
+   }
+  },
+  "bursty_R40": {
+   "fixed": {
+    "psnr": 21.144484051092384,
+    "renders": 40.0,
+    "mean_age": 4.5,
+    "max_age": 9.0,
+    "mean_latency_ms": 80.0,
+    "renders_per_sec": 6.0
+   },
+   "event": {
+    "psnr": 22.599353978396806,
+    "renders": 38.0,
+    "mean_age": 14.25,
+    "max_age": 40.0,
+    "mean_latency_ms": 242.5,
+    "renders_per_sec": 5.7
+   }
+  },
+  "bursty_R80": {
+   "fixed": {
+    "psnr": 25.423816245970748,
+    "renders": 80.0,
+    "mean_age": 2.0,
+    "max_age": 4.0,
+    "mean_latency_ms": 38.333333333333336,
+    "renders_per_sec": 12.0
+   },
+   "event": {
+    "psnr": 28.59302838943048,
+    "renders": 80.6,
+    "mean_age": 7.3935,
+    "max_age": 19.4,
+    "mean_latency_ms": 128.225,
+    "renders_per_sec": 12.09
+   }
+  },
+  "uniform_R20": {
+   "fixed": {
+    "psnr": 18.77925883494753,
+    "renders": 20.0,
+    "mean_age": 9.5,
+    "max_age": 19.0,
+    "mean_latency_ms": 163.33333333333334,
+    "renders_per_sec": 3.0
+   },
+   "event": {
+    "psnr": 18.77925883494753,
+    "renders": 20.0,
+    "mean_age": 9.5,
+    "max_age": 19.0,
+    "mean_latency_ms": 163.33333333333334,
+    "renders_per_sec": 3.0
+   }
+  },
+  "uniform_R40": {
+   "fixed": {
+    "psnr": 24.136639389565183,
+    "renders": 40.0,
+    "mean_age": 4.5,
+    "max_age": 9.0,
+    "mean_latency_ms": 80.0,
+    "renders_per_sec": 6.0
+   },
+   "event": {
+    "psnr": 24.136639389565183,
+    "renders": 40.0,
+    "mean_age": 4.5,
+    "max_age": 9.0,
+    "mean_latency_ms": 80.0,
+    "renders_per_sec": 6.0
+   }
+  },
+  "uniform_R80": {
+   "fixed": {
+    "psnr": 30.548211227010675,
+    "renders": 80.0,
+    "mean_age": 2.0,
+    "max_age": 4.0,
+    "mean_latency_ms": 38.333333333333336,
+    "renders_per_sec": 12.0
+   },
+   "event": {
+    "psnr": 30.548211227010675,
+    "renders": 80.0,
+    "mean_age": 2.0,
+    "max_age": 4.0,
+    "mean_latency_ms": 38.333333333333336,
+    "renders_per_sec": 12.0
+   }
+  }
+ },
+ "exp2_budget_conservation": {
+  "k3": {
+   "uniform": {
+    "psnr": 15.98660248608856,
+    "spent": 1197.0,
+    "target": 1197
+   },
+   "urgency": {
+    "psnr": 15.733687840654726,
+    "spent": 1197.0,
+    "target": 1197
+   },
+   "bank": {
+    "psnr": 15.650792924544158,
+    "spent": 1186.0,
+    "target": 1197
+   }
+  },
+  "k6": {
+   "uniform": {
+    "psnr": 18.049085899781875,
+    "spent": 2394.0,
+    "target": 2394
+   },
+   "urgency": {
+    "psnr": 17.69775354909298,
+    "spent": 2394.0,
+    "target": 2394
+   },
+   "bank": {
+    "psnr": 17.728683624578267,
+    "spent": 2371.6666666666665,
+    "target": 2394
+   }
+  },
+  "k12": {
+   "uniform": {
+    "psnr": 20.786119464442734,
+    "spent": 4788.0,
+    "target": 4788
+   },
+   "urgency": {
+    "psnr": 20.613304782279403,
+    "spent": 4788.0,
+    "target": 4788
+   },
+   "bank": {
+    "psnr": 20.664516483479375,
+    "spent": 4741.333333333333,
+    "target": 4788
+   }
+  }
+ },
+ "exp3a_scene_cut": {
+  "fixed": {
+   "recovery_frames": 5.4,
+   "psnr30": 16.502531981459924,
+   "worst_psnr": 9.711306179952933,
+   "renders": 40.0,
+   "max_recovery": 9.0
+  },
+  "event": {
+   "recovery_frames": 16.2,
+   "psnr30": 12.879277345311015,
+   "worst_psnr": 9.386290995619797,
+   "renders": 41.5,
+   "max_recovery": 29.0
+  },
+  "event_cap15": {
+   "recovery_frames": 3.8,
+   "psnr30": 18.953960900913764,
+   "worst_psnr": 9.413664582902019,
+   "renders": 53.7,
+   "max_recovery": 9.0
+  }
+ },
+ "exp3b_prediction_error": {
+  "flip0.0": {
+   "fixed": 20.872931273714908,
+   "event_live": 22.409015285129154,
+   "event_pred": 21.656858103697786
+  },
+  "flip0.01": {
+   "fixed": 20.916699518468487,
+   "event_live": 22.599370517900592,
+   "event_pred": 21.97049678780758
+  },
+  "flip0.03": {
+   "fixed": 21.23078879393681,
+   "event_live": 23.14549511946808,
+   "event_pred": 22.269124766060617
+  },
+  "flip0.1": {
+   "fixed": 21.586552196764455,
+   "event_live": 24.324850441041992,
+   "event_pred": 23.019789514789952
+  }
+ },
+ "exp3c_starvation": {
+  "uniform": {
+   "psnr": 17.425926384306475,
+   "bright_updates": 19.916666666666668,
+   "other_updates": 19.953703703703702,
+   "bright_max_age": 19.0,
+   "frac_starved": 0.0,
+   "min_updates": 19.0
+  },
+  "urgency": {
+   "psnr": 14.76584659749974,
+   "bright_updates": 4.527777777777778,
+   "other_updates": 21.66358024691358,
+   "bright_max_age": 122.16666666666667,
+   "frac_starved": 0.075,
+   "min_updates": 2.0
+  },
+  "amp_urgency": {
+   "psnr": 17.55755580064257,
+   "bright_updates": 19.027777777777775,
+   "other_updates": 20.05246913580247,
+   "bright_max_age": 42.416666666666664,
+   "frac_starved": 0.05277777777777778,
+   "min_updates": 2.3333333333333335
+  }
+ }
+}

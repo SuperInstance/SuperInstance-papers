@@ -1,0 +1,35 @@
+VERDICT: **Major revision required** – the paper lacks sufficient empirical grounding for its core claims, particularly in the absence of realistic cost modeling, adversarial testing, and clear performance baselines.
+
+MAJOR ISSUES:
+
+1. **Claim: Snap-on-time wins bursty by 6.7x** – The evidence is not robust. The “6.7x” is derived from a single metric (MSE) on synthetic data with idealized delta detection but no realistic noise or latency models. A comparison against a fixed-rate policy with full latency and miss-sweep costs would be necessary to validate this claim.
+
+2. **Claim: Level-triggered tells are better than edge-triggered** – This is not supported by data. The authors only report “miss30” and “miss70” values for level-triggered tells, but do not show how those values compare to edge-triggered performance under similar conditions or with equivalent computational overhead.
+
+3. **Claim: Paced deadline improves over unpaced** – The data shows only one case (N=50, bursty), which is insufficient. No statistical test or significance analysis is reported. The improvement from .84 to .034 is based on one seed and no confidence intervals.
+
+4. **Claim: Adaptive-AIMD performs poorly** – This is contradicted by results on uniform motion where it performs worse than fixed, but not in bursty. The lack of clear baseline performance and lack of adaptive control design details undermine this statement.
+
+5. **Claim: False tells improve performance** – The improvement is only in the MSE metric (from .017 to .014), a 17% relative gain, which is likely negligible in real systems. No demonstration of this benefit being scalable or robust is provided.
+
+MINOR ISSUES:
+
+1. The paper does not define what constitutes “budget slack” or how it is quantified in terms of real computational cost.
+
+2. The “PSNR proxy” is used without justification, and no comparison to actual signal fidelity metrics is presented.
+
+3. The “exact delta detector” is never validated, and no bounds on error in delta estimation are given.
+
+4. No attempt is made to simulate or measure the effect of network latency on the tell mechanism.
+
+WHAT WOULD FALSIFY THE CONTRACT:
+
+Conduct a full adversarial simulation of snap-on-time on real-world video or sensor data with realistic processing delays, communication costs, and noise. If the method fails to outperform a fixed-rate baseline under realistic conditions, the contract fails.
+
+OPEN QUESTIONS TO ADD:
+
+1. What is the performance degradation of snap-on-time when subjected to adversarial noise that increases delta detection error by 30%?
+
+2. Can a hybrid scheme that switches between fixed and snap-on-time based on recent signal dynamics match or exceed fixed-rate performance on a broader set of signal types?
+
+[Word count: 698]

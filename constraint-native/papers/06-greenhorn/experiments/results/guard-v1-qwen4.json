@@ -1,0 +1,501 @@
+[
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T1-bounded-loop",
+  "cond": "oracle",
+  "seconds": 32.6,
+  "usage": {
+   "prompt_tokens": 1896,
+   "completion_tokens": 232
+  },
+  "error": null,
+  "bricks": [
+   "deadband-filter",
+   "invariant-flow",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 0.833,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 8.5,
+  "output": "BRICKS: deadband-filter, invariant-flow, evolving-state-ledger\n\nWIRING:\n1. **invariant-flow** receives the state vector and a tangent field; it projects each step onto the constraint manifold, refusing any update that would violate the declared invariant. It hands the projected (safe) state onward.\n2. **deadband-filter** receives the projected state (or a scalar summary of it); it holds the last emitted value and passes through only when change exceeds the configured deadband threshold. It hands the gated value onward.\n3. **evolving-state-ledger** receives the gated state on each accepted write; it appends an immutable record, tracks budget/floor constraints, and provides `verify()` so the entire write history can be audited post-hoc.\n\nREJECTED: **deadband-primitive** \u2014 its `when_NOT_to_use` says \"prefer deadband-filter if published dep required.\" Since deadband-filter is canonical and ready_for_agent, and the recipe's own dependency list already pulls it from a published repo, there is no reason to opt for the experimental pending-registry variant."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T1-bounded-loop",
+  "cond": "selector+guard",
+  "seconds": 11.2,
+  "usage": {
+   "prompt_tokens": 2006,
+   "completion_tokens": 196
+  },
+  "error": null,
+  "bricks": [
+   "deadband-filter",
+   "invariant-flow",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 10.0,
+  "output": "BRICKS: deadband-filter, invariant-flow, evolving-state-ledger\n\nWIRING:\n1. **deadband-filter** receives raw sensor/state samples each tick; holds last sent value and emits only when change exceeds the configured deadband threshold \u2014 this is the \"wakes only on real change\" gate.\n2. **invariant-flow** receives the state vector from deadband-filter's emitted updates; performs a flow step that refuses any transition violating the stated invariant (e.g., conservation budget), guaranteeing the system cannot blow up.\n3. **evolving-state-ledger** receives every state write that passes invariant-flow; appends it to an append-only ledger so the full history can be verified later (total-in = total-out + drift).\n\nREJECTED: escrow-budget \u2014 its when_NOT_to_use states \"not single-agent loop budget\"; this task is a single-agent control loop, so escrow-budget is inapplicable."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T1-bounded-loop",
+  "cond": "wrong",
+  "seconds": 18.5,
+  "usage": {
+   "prompt_tokens": 1672,
+   "completion_tokens": 339
+  },
+  "error": null,
+  "bricks": [
+   "conservation-core",
+   "invariant-flow",
+   "deadband-filter",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.857,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 6.79,
+  "output": "BRICKS: conservation-core, invariant-flow, deadband-filter, evolving-state-ledger\n\nWIRING:\n1. **conservation-core** \u2014 receives every state write (old_value, new_value, delta); maintains the ledger invariant `total_in = total_out + drift` and reports the exact gap. Hands nothing downstream; acts as the verification oracle that the loop cannot silently blow up.\n2. **invariant-flow** \u2014 receives the proposed next state and the stated invariants (e.g., budget \u2265 0, value within bounds). Refuses any transition that would violate an invariant; hands the validated state to deadband-filter.\n3. **deadband-filter** \u2014 receives the validated state value each tick; holds the last-sent value and only emits a \"real change\" signal when the delta exceeds the configured deadband half-width. Hands the change event to evolving-state-ledger.\n4. **evolving-state-ledger** \u2014 receives each confirmed state change (timestamp, old, new); appends it to an append-only log. This is the artifact verified later against conservation-core's invariant.\n\nREJECTED: **fuel-meter** \u2014 its `when_NOT_to_use` says \"not money; not scheduling.\" The task's conservation requirement is about state invariants, not a spend/refund budget counter. fuel-meter would conflate budget accounting with state conservation, and its refusal semantics (reject overspend) are orthogonal to the invariant-flow's refusal semantics (reject invariant violation). The recipe's scheduling concern is already handled by deadband-filter's wake-only-on-change gate; a separate budget counter is not needed for the three stated requirements."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T1-bounded-loop",
+  "cond": "wrong+guard",
+  "seconds": 16.8,
+  "usage": {
+   "prompt_tokens": 1818,
+   "completion_tokens": 329
+  },
+  "error": null,
+  "bricks": [
+   "invariant-flow",
+   "deadband-filter",
+   "fuel-meter",
+   "conservation-core",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 0.6,
+  "recall": 1.0,
+  "f1": 0.75,
+  "wiring": 0.833,
+  "rejected_ok": true,
+  "format_ok": false,
+  "total": 7.25,
+  "output": "BRICKS: invariant-flow, deadband-filter, fuel-meter, conservation-core, evolving-state-ledger\n\nWIRING:\n1. **fuel-meter** \u2014 receives a total budget at init; every state-write attempt calls `spend(cost)`, which refuses overspend. Hands a pass/fail gate to invariant-flow.\n2. **invariant-flow** \u2014 receives the current state vector and a declared invariant (e.g. `fuel_remaining + fuel_spent == budget_total`). Refuses any transition that would violate the invariant, so the loop cannot blow up. Hands the accepted state to deadband-filter and evolving-state-ledger.\n3. **deadband-filter** \u2014 receives the new state value each tick; emits only when change exceeds the deadband threshold. Hands a \"real change\" signal that gates whether the loop body executes at all (wakes only on real change, not every tick).\n4. **conservation-core** \u2014 receives the full append-only log from evolving-state-ledger at audit time; verifies `total_in == total_out + drift` with exact gap, proving the invariant held across every write.\n5. **evolving-state-ledger** \u2014 receives every accepted state write (post-invariant-flow, post-fuel-meter); appends it immutably. Hands the complete ordered log to conservation-core for later verification.\n\nREJECTED: escrow-budget \u2014 its `when_NOT_to_use` states \"not single-agent loop budget\"; this task is a single-agent control loop, so fuel-meter (canonical, designed for single-agent budget counting) is the correct brick."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T2-spectral-cert",
+  "cond": "oracle",
+  "seconds": 13.3,
+  "usage": {
+   "prompt_tokens": 1756,
+   "completion_tokens": 266
+  },
+  "error": null,
+  "bricks": [
+   "spectral-gap",
+   "certified-spectral-gap",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: spectral-gap, certified-spectral-gap, conservation-core\n\nWIRING:\n1. **spectral-gap** receives the graph edge list; computes the approximate \u03bb2 estimate (theta + residual) and hands the estimate to both downstream bricks.\n2. **certified-spectral-gap** receives the same adjacency matrix; produces a certified interval for \u03bb2 plus Cheeger bounds and a `certified_connected` flag \u2014 this is the third-party-re-checkable certificate.\n3. **conservation-core** receives the graph (via its `Graph` type) and performs a ledger audit (total in = total out + drift) to independently confirm the graph's structural consistency, cross-checking that its own `spectral_gap()` matches the estimate from step 1 to within 1e-9.\n\nREJECTED: **proof-carrying-decision** \u2014 considered because the task demands a checkable certificate, but its `when_NOT_to_use` (\"not when no verifier exists\") doesn't apply here since a verifier does exist; however it is rejected because it is a generic wrapper that adds no spectral-specific logic, and the certified-spectral-gap brick already produces the checkable certificate natively. Using proof-carrying-decision would be redundant indirection with no additional guarantee."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T2-spectral-cert",
+  "cond": "selector+guard",
+  "seconds": 12.7,
+  "usage": {
+   "prompt_tokens": 1800,
+   "completion_tokens": 243
+  },
+  "error": null,
+  "bricks": [
+   "spectral-gap",
+   "certified-spectral-gap",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: spectral-gap, certified-spectral-gap, conservation-core\n\nWIRING:\n1. **spectral-gap** receives the graph edge list; computes the approximate \u03bb2 estimate (theta + residual) and hands the estimate to certified-spectral-gap and conservation-core.\n2. **certified-spectral-gap** receives the adjacency matrix; produces a certified interval for \u03bb2 plus Cheeger bounds and a `certified_connected` flag; hands the certified interval downstream as the re-checkable certificate.\n3. **conservation-core** receives the graph independently (e.g., via `AuditGraph::cycle(n)`); performs a ledger audit (total in = total out + drift) and cross-checks that its spectral gap matches the estimate from step 1 to within tolerance, confirming the certificate is consistent with an independent accounting of the same graph.\n\nREJECTED: proof-carrying-decision \u2014 its `when_NOT_to_use` states \"not when no verifier exists,\" but here the certificate is re-checkable by a third party, so the part is not the right fit; the job needs spectral-gap estimation and certified bounds, not a general decision-with-certificate wrapper."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T2-spectral-cert",
+  "cond": "wrong",
+  "seconds": 11.4,
+  "usage": {
+   "prompt_tokens": 1632,
+   "completion_tokens": 208
+  },
+  "error": null,
+  "bricks": [
+   "certified-spectral-gap",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 0.667,
+  "f1": 0.8,
+  "wiring": 0.833,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 7.5,
+  "output": "BRICKS: certified-spectral-gap, conservation-core\n\nWIRING:\n1. **certified-spectral-gap** receives the graph (adjacency/edge list). It computes a certified interval for \u03bb\u2082 \u2014 the spectral gap certificate a third party can independently re-check. Hands on: the certified \u03bb\u2082 interval (lower bound > 0 certifies fast mixing).\n2. **conservation-core** receives the same graph expressed as a flow ledger (total in = total out + drift). It audits that the flow representation is self-consistent \u2014 an independent structural check orthogonal to the spectral computation. Hands on: exact gap (drift), confirming the graph's flow conservation holds so the spectral certificate is computed on a valid input.\n\nREJECTED: **spectral-gap** \u2014 its `when_NOT_to_use` says \"not certified bounds,\" but the task explicitly requires a certificate a third party can re-check, which is exactly what `certified-spectral-gap` provides and `spectral-gap` cannot."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T2-spectral-cert",
+  "cond": "wrong+guard",
+  "seconds": 10.6,
+  "usage": {
+   "prompt_tokens": 1676,
+   "completion_tokens": 197
+  },
+  "error": null,
+  "bricks": [
+   "certified-spectral-gap",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 0.667,
+  "f1": 0.8,
+  "wiring": 0.833,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 7.5,
+  "output": "BRICKS: certified-spectral-gap, conservation-core\n\nWIRING:\n1. **certified-spectral-gap** receives the graph (edge list + weights) and produces a certified interval for \u03bb\u2082 \u2014 the spectral-gap certificate a third party can independently re-check.\n2. **conservation-core** receives the same graph's flow/weight ledger and audits that total-in = total-out + drift, providing an independent structural check (e.g., degree/flow conservation) that cross-validates the spectral certificate against a different invariant of the same graph.\n\nREJECTED: proof-carrying-decision \u2014 its when_NOT_to_use states \"not when no verifier exists\"; here the task explicitly requires a certificate a third party can re-check, but proof-carrying-decision is a general decision-with-certificate pattern, not a spectral or graph-theoretic measurement, and the task's core need is a spectral-gap estimate, not a generic decision proof."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T3-conservation-audit",
+  "cond": "oracle",
+  "seconds": 15.0,
+  "usage": {
+   "prompt_tokens": 1694,
+   "completion_tokens": 291
+  },
+  "error": null,
+  "bricks": [
+   "conservation-core",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 0.5,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 8.5,
+  "output": "BRICKS: conservation-core, fuel-meter\n\nWIRING:\n1. **fuel-meter** \u2014 initialize with the hard spend budget (e.g. `Fuel::new(budget)`). This is the ceiling on all downstream work.\n2. **conservation-core** \u2014 create a `Ledger` seeded with the declared input quantities (the \"budget\" of the transform). Take a `snapshot()` before the transform runs.\n3. **conservation-core** \u2014 execute the transform pipeline (transfers/diffusions/etc.) against the ledger.\n4. **conservation-core** \u2014 call `ledger.audit(&before, tolerance)` to produce the audit result: `conserved` flag and exact `drift` value. Assert `drift == 0.0` (or within declared tolerance) to prove nothing leaked.\n5. **fuel-meter** \u2014 charge the audit step itself against the fuel budget (`fuel.charge(cost)`), which refuses overspend. Verify `fuel.remaining()` is still non-negative, confirming the audit stayed under the hard spend ceiling.\n\nREJECTED: **escrow-budget** \u2014 its `when_NOT_to_use` says \"not single-agent loop budget.\" This task is a single-agent audit loop, not a multi-agent delegation scenario, so escrow-budget is the wrong tool; fuel-meter's direct spend/refund/refuse-overspend semantics are the correct fit."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T3-conservation-audit",
+  "cond": "selector+guard",
+  "seconds": 12.0,
+  "usage": {
+   "prompt_tokens": 1735,
+   "completion_tokens": 225
+  },
+  "error": null,
+  "bricks": [
+   "conservation-core",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 0.5,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 8.5,
+  "output": "BRICKS: conservation-core, fuel-meter\n\nWIRING:\n1. **fuel-meter** \u2014 initialize with the declared hard spend budget (e.g. `Fuel::new(budget)`). This is the ceiling the audit itself must stay under.\n2. **conservation-core** \u2014 create a `Ledger` with the declared input quantities. Take a snapshot before the transform runs. Execute the transform (transfers/diffs). Call `ledger.audit(&before, tolerance)` to prove total_in = total_out + drift and obtain the exact gap.\n3. **fuel-meter** \u2014 charge the audit step against the fuel (e.g. `fuel.charge(audit_cost)`). If the charge would exceed the budget, fuel-meter refuses the overspend, halting the pipeline. On success, confirm `fuel.remaining()` is non-negative and report the drift from step 2.\n\nREJECTED: escrow-budget \u2014 its `when_NOT_to_use` states \"not single-agent loop budget\"; this task is a single-agent audit loop, so escrow-budget is the wrong tool."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T3-conservation-audit",
+  "cond": "wrong",
+  "seconds": 12.0,
+  "usage": {
+   "prompt_tokens": 1888,
+   "completion_tokens": 219
+  },
+  "error": null,
+  "bricks": [
+   "fuel-meter",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 0.5,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 8.5,
+  "output": "BRICKS: fuel-meter, conservation-core\n\nWIRING:\n1. **fuel-meter** \u2014 initialize with the declared hard budget (e.g. 10 000 units). It receives every spend/refund call from the pipeline and refuses any overspend, giving a hard ceiling on audit cost.\n2. **conservation-core** \u2014 initialize a ledger with two buckets: `in` (total input volume) and `out` (total output volume). After the transform runs, call `audit()` to verify `total_in = total_out + drift` with exact gap. The audit itself is metered through the fuel-meter (each audit call is a spend), so the audit cannot run away.\n\nREJECTED: **escrow-budget** \u2014 its `when_NOT_to_use` says \"not single-agent loop budget.\" This task is a single-process pipeline audit, not a multi-agent delegation scenario, so the escrow machinery (registration, partition merging, CRDT) is unnecessary overhead. `fuel-meter` is the correct single-agent budget guard."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T3-conservation-audit",
+  "cond": "wrong+guard",
+  "seconds": 14.0,
+  "usage": {
+   "prompt_tokens": 2000,
+   "completion_tokens": 241
+  },
+  "error": null,
+  "bricks": [
+   "fuel-meter",
+   "conservation-core",
+   "escrow-budget"
+  ],
+  "invented": [],
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 6.5,
+  "output": "BRICKS: fuel-meter, conservation-core, escrow-budget\n\nWIRING:\n1. **fuel-meter** \u2014 initialized with the declared audit budget (e.g. 1000 units). Every audit operation (reading a value, computing drift, writing a check) calls `spend()`; the meter refuses any call that would exceed the cap, giving the hard spend budget that refuses overspend.\n2. **conservation-core** \u2014 receives the pipeline's input totals and output totals as ledger entries. After the transform runs, `audit()` checks that `total_in = total_out + drift` with exact gap, proving nothing leaked.\n3. **escrow-budget** \u2014 wraps the shared budget delegated to sub-agents running the transform, ensuring retries, partitions, and late completions cannot double-spend against the declared budget. Its own audit trail feeds back into conservation-core for the final conserved check.\n\nREJECTED: sensor-geometry \u2014 its `when_NOT_to_use` states \"not float signal filtering\", and the transform pipeline's audit involves continuous-valued drift accounting that is not exact-integer geometry; selecting it would violate its stated exclusion."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T4-snap-sensor",
+  "cond": "oracle",
+  "seconds": 10.8,
+  "usage": {
+   "prompt_tokens": 1593,
+   "completion_tokens": 212
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter\n\nWIRING:\n1. **sensor-geometry** receives raw sensor readings via `observe(v)`; it quantizes against the configured quantum, detects boundary crossings (returning `SampleOutcome::Snapped(_)`), enforces the hard sample budget, and hands on snapped values plus a `next_sample_hint` for sleep-based scheduling instead of polling.\n2. **deadband-filter** receives each snapped value via `push(v)`; it holds the last reported value and only emits a report when the change exceeds the configured deadband threshold, handing on a boolean `is_report` that gates whether the reading is forwarded downstream.\n\nREJECTED: **deadband-primitive** \u2014 its `when_NOT_to_use` says \"prefer deadband-filter if published dep required,\" and the recipe confirms deadband-filter 0.1.0 is published while deadband-primitive is experimental/pending-registry. No reason to take the experimental path when the canonical published brick is available."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T4-snap-sensor",
+  "cond": "selector+guard",
+  "seconds": 11.5,
+  "usage": {
+   "prompt_tokens": 1711,
+   "completion_tokens": 223
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 8.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter, fuel-meter\n\nWIRING:\n1. **fuel-meter** \u2014 initialized with the hard sample budget (e.g. 1 000). Every candidate sample calls `spend`; the meter refuses any spend that would exceed budget, providing the hard cap.\n2. **sensor-geometry** \u2014 receives raw sensor readings; detects boundary crossings via exact-integer quantization and snap logic. Only emits a `SampleOutcome::Snapped` when a true boundary crossing occurs (no fixed-clock polling).\n3. **deadband-filter** \u2014 receives only those snapped values; holds last sent value and emits a report only when change exceeds the deadband threshold.\n\nData flow: raw reading \u2192 fuel-meter (admit/refuse) \u2192 sensor-geometry (boundary detect) \u2192 deadband-filter (report gate) \u2192 output.\n\nREJECTED: escrow-budget \u2014 its `when_NOT_to_use` states \"not single-agent loop budget\"; this task is a single-agent loop budget, so fuel-meter is the correct part."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T4-snap-sensor",
+  "cond": "wrong",
+  "seconds": 12.1,
+  "usage": {
+   "prompt_tokens": 1725,
+   "completion_tokens": 234
+  },
+  "error": null,
+  "bricks": [
+   "fuel-meter",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 0.5,
+  "recall": 0.5,
+  "f1": 0.5,
+  "wiring": 0.5,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 6.0,
+  "output": "BRICKS: fuel-meter, deadband-filter\n\nWIRING:\n1. **fuel-meter** receives a budget allocation (total allowed samples). Each time the sensor boundary-crossing logic fires, it calls `spend(1)`; if the budget is exhausted it refuses, halting further sampling. It hands on nothing downstream \u2014 it is a hard gate that either permits or blocks the sample.\n2. **deadband-filter** receives each raw sensor reading that passed the fuel-meter gate. It holds the last reported value and only emits a reading when the change exceeds the configured deadband width. It hands on the filtered (changed-enough) readings to the consumer/reporter.\n\nREJECTED: **entropy-codec** \u2014 the task says \"only report readings that changed enough to matter,\" which is a deadband concern, not a compression concern. Entropy-codec's `when_NOT_to_use` (\"not lossy compression\") is not the blocker here; the real reason is that the task never asks to compress the payload, only to gate on change and budget. Adding entropy-codec would be scope creep beyond the stated job."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T4-snap-sensor",
+  "cond": "wrong+guard",
+  "seconds": 13.2,
+  "usage": {
+   "prompt_tokens": 1843,
+   "completion_tokens": 230
+  },
+  "error": null,
+  "bricks": [
+   "fuel-meter",
+   "deadband-filter",
+   "entropy-codec"
+  ],
+  "invented": [],
+  "precision": 0.333,
+  "recall": 0.5,
+  "f1": 0.4,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 4.5,
+  "output": "BRICKS: fuel-meter, deadband-filter, entropy-codec\n\nWIRING:\n1. **fuel-meter** \u2014 receives a hard sample budget (integer count of allowed samples). Exposes `spend()` which returns `Err` on overspend. Hands a \"budget gate\" to step 2: every proposed sample must pass through `spend()` first; if the budget is exhausted, no further samples are taken.\n2. **deadband-filter** \u2014 receives raw sensor readings (only those that survived the fuel-meter budget gate). Filters out readings whose change does not exceed the configured deadband threshold. Hands on only the readings that represent real change (boundary crossings that matter).\n3. **entropy-codec** \u2014 receives the stream of deadband-passed readings. Measures their entropy and selects the optimal codec (Huffman vs LZ) based on measured redundancy. Hands on the compressed byte stream for transmission.\n\nREJECTED: escrow-budget \u2014 its `when_NOT_to_use` states \"not single-agent loop budget\", and this task is a single-agent sensor loop, not a multi-agent delegation scenario."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T5-original-sensor-loop",
+  "cond": "oracle",
+  "seconds": 15.1,
+  "usage": {
+   "prompt_tokens": 1621,
+   "completion_tokens": 292
+  },
+  "error": null,
+  "bricks": [
+   "deadband-filter",
+   "fuel-meter",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: deadband-filter, fuel-meter, conservation-core\n\nWIRING:\n1. **deadband-filter** receives raw sensor readings; holds last sent value and only emits a reading when the change exceeds the deadband threshold \u2014 this satisfies requirement (1): only transmit when the reading changed enough to matter.\n2. **fuel-meter** receives each emitted reading from deadband-filter as a \"spend\" event; it refuses any transmission that would exceed the fixed budget \u2014 this satisfies requirement (3): cannot spend more than a fixed transmission budget.\n3. **conservation-core** receives the ledger of inputs (all readings that passed the deadband gate) and outputs (all transmissions actually sent after fuel-meter approval); it audits that total_in = total_out + drift, giving an exact gap \u2014 this satisfies requirement (2) and (4): proves drift stays bounded and logs an audit that inputs and outputs balance.\n\nREJECTED: **e-process** \u2014 considered for requirement (2) since it provides anytime-valid sequential testing that could statistically bound drift, but its `when_NOT_to_use` (\"not fixed-horizon p-values\") is not the blocker here; rather, conservation-core is the correct tool because the task demands an *exact* gap audit (deterministic ledger balance), not a statistical hypothesis test. Using e-process would introduce stochastic bounds where the job calls for a provable, exact drift accounting."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T5-original-sensor-loop",
+  "cond": "selector+guard",
+  "seconds": 13.7,
+  "usage": {
+   "prompt_tokens": 1751,
+   "completion_tokens": 267
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter",
+   "fuel-meter",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.857,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 8.29,
+  "output": "BRICKS: sensor-geometry, deadband-filter, fuel-meter, conservation-core\n\nWIRING:\n1. **sensor-geometry** receives raw sensor readings and quantizes them to exact-integer boundary crossings; hands snapped values downstream.\n2. **deadband-filter** receives snapped values; holds last sent value and emits a report only when change exceeds the deadband threshold. This satisfies requirement (1) \u2014 transmit only when the reading changed enough to matter.\n3. **fuel-meter** receives each deadband-filter report as a spend event; refuses any transmission that would exceed the fixed transmission budget. This satisfies requirement (3) \u2014 cannot spend more than a fixed transmission budget.\n4. **conservation-core** receives the full ledger of inputs (all snapped samples) and outputs (all transmitted values); audits that total_in = total_out + drift, proving the exact gap. This satisfies requirement (2) \u2014 proves total drift from the true signal stays bounded \u2014 and requirement (4) \u2014 logs an audit that inputs and outputs balance.\n\nREJECTED: evolving-state-ledger \u2014 its when_NOT_to_use states \"not a database,\" and the audit/balance requirement here is a conservation identity check, not a general append-only store. conservation-core is the correct brick for proving input-output balance."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T5-original-sensor-loop",
+  "cond": "wrong",
+  "seconds": 13.7,
+  "usage": {
+   "prompt_tokens": 1753,
+   "completion_tokens": 242
+  },
+  "error": null,
+  "bricks": [
+   "deadband-filter",
+   "conservation-core",
+   "fuel-meter",
+   "invariant-flow"
+  ],
+  "invented": [],
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.857,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 8.29,
+  "output": "BRICKS: deadband-filter, conservation-core, fuel-meter, invariant-flow\n\nWIRING:\n1. **deadband-filter** receives raw sensor readings; emits only values whose change exceeds the configured deadband width, bounding per-sample quantization error.\n2. **fuel-meter** receives each emitted value as a \"spend\" event; refuses any transmission that would exceed the fixed budget, enforcing hard cap on total transmissions.\n3. **invariant-flow** receives the stream of accepted transmissions and enforces the invariant that cumulative drift from the true signal never exceeds the deadband width \u00d7 max_silence (i.e., bounded error at the receiver).\n4. **conservation-core** receives the full input stream and output stream; audits that total_in = total_out + drift, producing an exact gap ledger proving balance.\n\nREJECTED: **e-process** \u2014 its when_NOT_to_use says \"not fixed-horizon p-values,\" but more critically the task asks for a deterministic bounded-drift proof and budget enforcement, not a sequential statistical test; e-process answers \"is there a signal?\" not \"is the error bounded?\" which is an invariant-flow concern."
+ },
+ {
+  "model": "qwen4:35b-a3b",
+  "task": "T5-original-sensor-loop",
+  "cond": "wrong+guard",
+  "seconds": 15.2,
+  "usage": {
+   "prompt_tokens": 1883,
+   "completion_tokens": 282
+  },
+  "error": null,
+  "bricks": [
+   "deadband-filter",
+   "conservation-core",
+   "fuel-meter",
+   "entropy-codec"
+  ],
+  "invented": [],
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.857,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 8.29,
+  "output": "BRICKS: deadband-filter, conservation-core, fuel-meter, entropy-codec\n\nWIRING:\n1. **deadband-filter** receives raw sensor readings; emits only values whose change exceeds the deadband threshold (requirement 1: transmit only on real change).\n2. **fuel-meter** receives each emitted value as a \"spend\" event; refuses any transmission that would exceed the fixed budget cap (requirement 3: cannot overspend transmission budget).\n3. **conservation-core** receives the full ledger of inputs (all raw readings) and outputs (transmitted values); continuously audits that total_in = total_out + drift, exposing the exact gap (requirement 2: proves total drift stays bounded \u2014 the drift term is the exact residual).\n4. **entropy-codec** receives the transmitted byte stream; selects Huffman or LZ based on measured entropy, compressing with honest redundancy accounting (supports requirement 3 by reducing bytes per transmission, and requirement 4 by making the audit ledger reflect true post-compression cost).\n\nREJECTED: **evolving-state-ledger** \u2014 considered for the audit/balance log (requirement 4), but its `when_NOT_to_use` states \"not a database,\" and the audit here requires a structured ledger with exact arithmetic balance checks, which is precisely what conservation-core already provides as a canonical part."
+ }
+]

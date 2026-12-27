@@ -1,0 +1,507 @@
+[
+ {
+  "model": "0.6b-capped",
+  "task": "T1-bounded-loop",
+  "cond": "e-twostage-contract",
+  "seconds": 31.3,
+  "usage": {
+   "completion_tokens": 85,
+   "prompt_tokens": 3058,
+   "total_tokens": 3143,
+   "prompt_tokens_details": {
+    "cached_tokens": 1155
+   }
+  },
+  "stage1_picks": [
+   "fuel-meter",
+   "entropy-codec",
+   "deadband-filter",
+   "deadband-primitive"
+  ],
+  "stage1_output": "BRICKS: fuel-meter, entropy-codec, deadband-filter, deadband-primitive\nREJECTED: conservation-core",
+  "contracts_fetched": [
+   "fuel-meter",
+   "entropy-codec",
+   "deadband-filter",
+   "deadband-primitive"
+  ],
+  "contracts_missing": [
+   "fuel-meter",
+   "deadband-filter"
+  ],
+  "stage1_usage": {
+   "completion_tokens": 26,
+   "prompt_tokens": 1159,
+   "total_tokens": 1185,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "fuel-meter",
+   "entropy-codec",
+   "deadband-filter",
+   "deadband-primitive"
+  ],
+  "invented": [],
+  "precision": 0.25,
+  "recall": 0.333,
+  "f1": 0.286,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 3.43,
+  "output": "BRICKS: fuel-meter, entropy-codec, deadband-filter, deadband-primitive\nWIRING: 1. fuel-meter receives and hands on deadband-filter 2. entropy-codec receives and hands on deadband-primitive 3. deadband-filter receives and hands on deadband-primitive 4. deadband-primitive receives and hands on deadband-filter\nREJECTED: conservation-core"
+ },
+ {
+  "model": "0.6b-capped",
+  "task": "T1-bounded-loop",
+  "cond": "f-twostage-recipe",
+  "seconds": 5.8,
+  "usage": {
+   "completion_tokens": 65,
+   "prompt_tokens": 1863,
+   "total_tokens": 1928,
+   "prompt_tokens_details": {
+    "cached_tokens": 1190
+   }
+  },
+  "stage1_picks": [
+   "fuel-meter",
+   "entropy-codec",
+   "deadband-filter",
+   "deadband-primitive"
+  ],
+  "stage1_output": "BRICKS: fuel-meter, entropy-codec, deadband-filter, deadband-primitive\nREJECTED: conservation-core",
+  "recipe_retrieved": "04",
+  "recipe_overlap": 2,
+  "recipe_handmatched": "01",
+  "stage1_usage": {
+   "completion_tokens": 26,
+   "prompt_tokens": 1159,
+   "total_tokens": 1185,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "entropy-codec",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 0.25,
+  "recall": 0.333,
+  "f1": 0.286,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 3.43,
+  "output": "BRICKS: entropy-codec, deadband-filter, deadband-primitive, fuel-meter  \nWIRING: 1. entropy-codec receives and sends data, 2. deadband-filter receives and sends data, 3. deadband-primitive receives and sends data.  \nREJECTED: conservation-core"
+ },
+ {
+  "model": "0.6b-capped",
+  "task": "T2-spectral-cert",
+  "cond": "e-twostage-contract",
+  "seconds": 11.3,
+  "usage": {
+   "completion_tokens": 74,
+   "prompt_tokens": 3290,
+   "total_tokens": 3364,
+   "prompt_tokens_details": {
+    "cached_tokens": 1138
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "deadband-filter",
+   "entropy-codec"
+  ],
+  "stage1_output": "BRICKS: conservation-core, deadband-filter, entropy-codec, spectal-gap\nREJECTED: proof-carrying-decision",
+  "contracts_fetched": [
+   "conservation-core",
+   "deadband-filter",
+   "entropy-codec"
+  ],
+  "contracts_missing": [
+   "deadband-filter"
+  ],
+  "stage1_usage": {
+   "completion_tokens": 29,
+   "prompt_tokens": 1142,
+   "total_tokens": 1171,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "deadband-filter",
+   "entropy-codec",
+   "spectal-gap"
+  ],
+  "invented": [
+   "spectal-gap"
+  ],
+  "precision": 0.333,
+  "recall": 0.333,
+  "f1": 0.333,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 2.67,
+  "output": "BRICKS: conservation-core, deadband-filter, entropy-codec, spectal-gap\nWIRING: conservation-core receives and hands on the graph, deadband-filter receives and hands on the entropy, entropy-codec receives and hands on the spectral gap, spectal-gap receives and hands on the audit. REJECTED: proof-carrying-decision."
+ },
+ {
+  "model": "0.6b-capped",
+  "task": "T2-spectral-cert",
+  "cond": "f-twostage-recipe",
+  "seconds": 5.6,
+  "usage": {
+   "completion_tokens": 60,
+   "prompt_tokens": 1832,
+   "total_tokens": 1892,
+   "prompt_tokens_details": {
+    "cached_tokens": 1176
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "deadband-filter",
+   "entropy-codec"
+  ],
+  "stage1_output": "BRICKS: conservation-core, deadband-filter, entropy-codec, spectal-gap\nREJECTED: proof-carrying-decision",
+  "recipe_retrieved": "04",
+  "recipe_overlap": 2,
+  "recipe_handmatched": "06",
+  "stage1_usage": {
+   "completion_tokens": 29,
+   "prompt_tokens": 1142,
+   "total_tokens": 1171,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "entropy-codec",
+   "deadband-filter",
+   "spectal-gap"
+  ],
+  "invented": [
+   "spectal-gap"
+  ],
+  "precision": 0.333,
+  "recall": 0.333,
+  "f1": 0.333,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 2.67,
+  "output": "BRICKS: conservation-core, entropy-codec, deadband-filter, spectal-gap\nWIRING: 1. conservation-core, 2. entropy-codec, 3. deadband-filter, 4. spectal-gap\nREJECTED: proof-carrying-decision"
+ },
+ {
+  "model": "0.6b-capped",
+  "task": "T3-conservation-audit",
+  "cond": "e-twostage-contract",
+  "seconds": 9.9,
+  "usage": {
+   "completion_tokens": 92,
+   "prompt_tokens": 3042,
+   "total_tokens": 3134,
+   "prompt_tokens_details": {
+    "cached_tokens": 1147
+   }
+  },
+  "stage1_picks": [
+   "fuel-meter",
+   "entropy-codec",
+   "deadband-filter",
+   "deadband-primitive"
+  ],
+  "stage1_output": "BRICKS: fuel-meter, entropy-codec, deadband-filter, deadband-primitive\nREJECTED: invariant-flow",
+  "contracts_fetched": [
+   "fuel-meter",
+   "entropy-codec",
+   "deadband-filter",
+   "deadband-primitive"
+  ],
+  "contracts_missing": [
+   "fuel-meter",
+   "deadband-filter"
+  ],
+  "stage1_usage": {
+   "completion_tokens": 26,
+   "prompt_tokens": 1151,
+   "total_tokens": 1177,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "fuel-meter",
+   "entropy-codec",
+   "deadband-filter",
+   "deadband-primitive"
+  ],
+  "invented": [],
+  "precision": 0.25,
+  "recall": 0.5,
+  "f1": 0.333,
+  "wiring": 0.5,
+  "rejected_ok": true,
+  "format_ok": false,
+  "total": 4.17,
+  "output": "BRICKS: fuel-meter, entropy-codec, deadband-filter, deadband-primitive\nWIRING: 1. fuel-meter, 2. entropy-codec, 3. deadband-filter, 4. deadband-primitive\nREJECTED: invariant-flow\n\nThe audit pipeline is complete. The budget is set up, the transform is executed, and the audit itself is kept under a hard spend budget that refuses overspend."
+ },
+ {
+  "model": "0.6b-capped",
+  "task": "T3-conservation-audit",
+  "cond": "f-twostage-recipe",
+  "seconds": 5.4,
+  "usage": {
+   "completion_tokens": 58,
+   "prompt_tokens": 1847,
+   "total_tokens": 1905,
+   "prompt_tokens_details": {
+    "cached_tokens": 1182
+   }
+  },
+  "stage1_picks": [
+   "fuel-meter",
+   "entropy-codec",
+   "deadband-filter",
+   "deadband-primitive"
+  ],
+  "stage1_output": "BRICKS: fuel-meter, entropy-codec, deadband-filter, deadband-primitive\nREJECTED: invariant-flow",
+  "recipe_retrieved": "04",
+  "recipe_overlap": 2,
+  "recipe_handmatched": "05",
+  "stage1_usage": {
+   "completion_tokens": 26,
+   "prompt_tokens": 1151,
+   "total_tokens": 1177,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "fuel-meter",
+   "entropy-codec",
+   "deadband-filter",
+   "deadband-primitive"
+  ],
+  "invented": [],
+  "precision": 0.25,
+  "recall": 0.5,
+  "f1": 0.333,
+  "wiring": 0.5,
+  "rejected_ok": true,
+  "format_ok": false,
+  "total": 4.17,
+  "output": "BRICKS: fuel-meter, entropy-codec, deadband-filter, deadband-primitive\nWIRING: 1. fuel-meter, 2. entropy-codec, 3. deadband-filter, 4. deadband-primitive\nREJECTED: invariant-flow"
+ },
+ {
+  "model": "0.6b-capped",
+  "task": "T4-snap-sensor",
+  "cond": "e-twostage-contract",
+  "seconds": 11.5,
+  "usage": {
+   "completion_tokens": 84,
+   "prompt_tokens": 3235,
+   "total_tokens": 3319,
+   "prompt_tokens_details": {
+    "cached_tokens": 1133
+   }
+  },
+  "stage1_picks": [
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "stage1_output": "BRICKS: fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap\nREJECTED: deadband-filter",
+  "contracts_fetched": [
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "contracts_missing": [
+   "fuel-meter",
+   "certified-spectral-gap"
+  ],
+  "stage1_usage": {
+   "completion_tokens": 27,
+   "prompt_tokens": 1137,
+   "total_tokens": 1164,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "invented": [],
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 1.5,
+  "output": "BRICKS: fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap\nWIRING: 1. fuel-meter receives and hands on the budget, 2. entropy-codec receives and hands on the entropy, 3. spectral-gap receives and hands on the spectral gap, 4. certified-spectral-gap receives and hands on the certified spectral gap. REJECTED: deadband-filter"
+ },
+ {
+  "model": "0.6b-capped",
+  "task": "T4-snap-sensor",
+  "cond": "f-twostage-recipe",
+  "seconds": 6.2,
+  "usage": {
+   "completion_tokens": 81,
+   "prompt_tokens": 1844,
+   "total_tokens": 1925,
+   "prompt_tokens_details": {
+    "cached_tokens": 1168
+   }
+  },
+  "stage1_picks": [
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "stage1_output": "BRICKS: fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap\nREJECTED: deadband-filter",
+  "recipe_retrieved": "06",
+  "recipe_overlap": 2,
+  "recipe_handmatched": "08",
+  "stage1_usage": {
+   "completion_tokens": 27,
+   "prompt_tokens": 1137,
+   "total_tokens": 1164,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "invented": [],
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 1.5,
+  "output": "BRICKS: fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap\nWIRING: 1. fuel-meter receives and hands on the budget, 2. entropy-codec receives and hands on the sensor, 3. spectral-gap receives and hands on the graph, 4. certified-spectral-gap receives and hands on the certificate. REJECTED: deadband-filter"
+ },
+ {
+  "model": "0.6b-capped",
+  "task": "T5-original-sensor-loop",
+  "cond": "e-twostage-contract",
+  "seconds": 11.6,
+  "usage": {
+   "completion_tokens": 94,
+   "prompt_tokens": 3354,
+   "total_tokens": 3448,
+   "prompt_tokens_details": {
+    "cached_tokens": 1161
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "deadband-filter",
+   "fuel-meter",
+   "entropy-codec"
+  ],
+  "stage1_output": "BRICKS: conservation-core, deadband-filter, fuel-meter, entropy-codec\nREJECTED: si-homomorphic-hash",
+  "contracts_fetched": [
+   "conservation-core",
+   "deadband-filter",
+   "fuel-meter",
+   "entropy-codec"
+  ],
+  "contracts_missing": [
+   "deadband-filter",
+   "fuel-meter"
+  ],
+  "stage1_usage": {
+   "completion_tokens": 27,
+   "prompt_tokens": 1165,
+   "total_tokens": 1192,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "deadband-filter",
+   "fuel-meter",
+   "entropy-codec"
+  ],
+  "invented": [],
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.857,
+  "wiring": 0.667,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 7.29,
+  "output": "BRICKS: conservation-core, deadband-filter, fuel-meter, entropy-codec\nWIRING: \n1. conservation-core receives and hands on the sensor reading, and logs an audit.\n2. deadband-filter holds the last sent value and sends only when change exceeds deadband.\n3. fuel-meter budgets the transmission and logs an audit.\n4. entropy-codec handles the entropy budget and logs an audit.\n\nREJECTED: si-homomorphic-hash"
+ },
+ {
+  "model": "0.6b-capped",
+  "task": "T5-original-sensor-loop",
+  "cond": "f-twostage-recipe",
+  "seconds": 5.3,
+  "usage": {
+   "completion_tokens": 54,
+   "prompt_tokens": 1876,
+   "total_tokens": 1930,
+   "prompt_tokens_details": {
+    "cached_tokens": 1197
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "deadband-filter",
+   "fuel-meter",
+   "entropy-codec"
+  ],
+  "stage1_output": "BRICKS: conservation-core, deadband-filter, fuel-meter, entropy-codec\nREJECTED: si-homomorphic-hash",
+  "recipe_retrieved": "04",
+  "recipe_overlap": 2,
+  "recipe_handmatched": "08",
+  "stage1_usage": {
+   "completion_tokens": 27,
+   "prompt_tokens": 1165,
+   "total_tokens": 1192,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "deadband-filter",
+   "fuel-meter",
+   "entropy-codec"
+  ],
+  "invented": [],
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.857,
+  "wiring": 0.667,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 7.29,
+  "output": "BRICKS: conservation-core, deadband-filter, fuel-meter, entropy-codec\nWIRING: 1. conservation-core 2. deadband-filter 3. fuel-meter 4. entropy-codec\nREJECTED: si-homomorphic-hash"
+ }
+]

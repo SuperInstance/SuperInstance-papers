@@ -469,6 +469,31 @@ Specification and implementations using TCL notation.
 
 ---
 
+## Constraint-Native Programme (section added 2026-12-27)
+
+**Location:** `constraint-native/` — consolidated copy of the constraint-native-papers programme (SuperInstance/constraint-native-papers), each paper's full tree intact: proposal, experiment package, results and adversarial reviews. Frame: declare the budget, put the feasible set in the construction, count refusals.
+
+**Papers:**
+- `constraint-native/papers/01-constraint-native/` — Constraint-native computation (umbrella frame)
+- `constraint-native/papers/02-snap-on-time/` — Snap-on-time: deciding and sampling at boundary crossings
+- `constraint-native/papers/03-splat-weave/` — Splat weave: mass budget + error countdown + snap for Gaussian splats
+- `constraint-native/papers/04-constraint-native-models/` — Constraint-native models: ledgers, liquid dynamics, diffusion, proof-carrying decisions
+- `constraint-native/papers/05-anytime-valid-fleets/` — Anytime-valid e-process monitoring for agent fleets
+- `constraint-native/papers/06-greenhorn/` — Greenhorn bootstrapping: recipes, not documents, for minimal agents
+- `constraint-native/papers/07-freecps-gpu/` — freecps on GPU, including the I4 negative result
+- `constraint-native/papers/08-esp32-constraint/` — Constraint-native edge sensing/linking on ESP32-class hardware (seed)
+- `constraint-native/papers/09-exact-training/` — Exact training on integer lattices; bit-identical cross-architecture runs (Q2 settled)
+- `constraint-native/papers/10-seeded-logic/` — Seeded logic: seed-picking as a learned, budgeted skill
+- `constraint-native/papers/11-tiny-companions/` — Tiny companion models: constraint-holding, t-minus-native shadows (seed)
+
+**Programme Documents:**
+- `constraint-native/DEEPER-WONDER.md` — The feasible set is not the declared set; memory as the least audited constraint
+- `constraint-native/POLYFORMAL-REVIEW-LENS.md` — Polyformal review lens: a checklist for paper iterations
+- `constraint-native/OPEN-QUESTIONS.md` — Open questions, master index for the programme
+- `constraint-native/README.md` — Programme home and method
+
+---
+
 **Last Updated:** 2026-03-10
 **Research Phase Status:** Completed white paper with ongoing enhancement
 **Production Readiness:** White paper final, code implementation ongoing

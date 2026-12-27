@@ -1,0 +1,1344 @@
+{
+ "catalog": {
+  "parts": 781,
+  "ready_for_agent_true": 27,
+  "status": {
+   "experimental": 382,
+   "canonical": 381,
+   "deprecated": 18
+  },
+  "recipes": 15,
+  "prompt_catalog_bricks": 24
+ },
+ "selector_tuned": {
+  "ORIGINAL": {
+   "top1": "5/5",
+   "top3": "5/5",
+   "verdicts": {
+    "PARTIAL": 3,
+    "ACCEPT": 2
+   },
+   "rows": [
+    {
+     "id": "T1",
+     "oracle": "01",
+     "top1": "01",
+     "top3": [
+      "01",
+      "04",
+      "08"
+     ],
+     "scores": [
+      0.6087,
+      0.1031,
+      0.0912
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "escrow-budget"
+    },
+    {
+     "id": "T2",
+     "oracle": "06",
+     "top1": "06",
+     "top3": [
+      "06",
+      "15",
+      "14"
+     ],
+     "scores": [
+      0.5809,
+      0.2375,
+      0.1003
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "proof-carrying-decision"
+    },
+    {
+     "id": "T3",
+     "oracle": "05",
+     "top1": "05",
+     "top3": [
+      "05",
+      "09",
+      "02"
+     ],
+     "scores": [
+      0.6015,
+      0.1555,
+      0.0935
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "escrow-budget"
+    },
+    {
+     "id": "T4",
+     "oracle": "08",
+     "top1": "08",
+     "top3": [
+      "08",
+      "14",
+      "04"
+     ],
+     "scores": [
+      0.6711,
+      0.1413,
+      0.1368
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "escrow-budget"
+    },
+    {
+     "id": "T5",
+     "oracle": "08",
+     "top1": "08",
+     "top3": [
+      "08",
+      "01",
+      "04"
+     ],
+     "scores": [
+      0.3371,
+      0.2223,
+      0.1559
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "evolving-state-ledger"
+    }
+   ]
+  },
+  "PARA": {
+   "top1": "15/15",
+   "top3": "15/15",
+   "verdicts": {
+    "PARTIAL": 7,
+    "ACCEPT": 8
+   },
+   "rows": [
+    {
+     "id": "P01",
+     "oracle": "01",
+     "top1": "01",
+     "top3": [
+      "01",
+      "05",
+      "04"
+     ],
+     "scores": [
+      0.3481,
+      0.167,
+      0.1428
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "conservation-core"
+    },
+    {
+     "id": "P02",
+     "oracle": "02",
+     "top1": "02",
+     "top3": [
+      "02",
+      "14",
+      "12"
+     ],
+     "scores": [
+      0.4531,
+      0.1276,
+      0.1123
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "fuel-meter"
+    },
+    {
+     "id": "P03",
+     "oracle": "03",
+     "top1": "03",
+     "top3": [
+      "03",
+      "13",
+      "14"
+     ],
+     "scores": [
+      0.367,
+      0.1156,
+      0.0498
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "west-african-math"
+    },
+    {
+     "id": "P04",
+     "oracle": "04",
+     "top1": "04",
+     "top3": [
+      "04",
+      "10",
+      "15"
+     ],
+     "scores": [
+      0.4445,
+      0.4028,
+      0.0703
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "ternary-entropy"
+    },
+    {
+     "id": "P05",
+     "oracle": "05",
+     "top1": "05",
+     "top3": [
+      "05",
+      "01",
+      "09"
+     ],
+     "scores": [
+      0.2287,
+      0.1368,
+      0.0957
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "evolving-state-ledger"
+    },
+    {
+     "id": "P06",
+     "oracle": "06",
+     "top1": "06",
+     "top3": [
+      "06",
+      "15",
+      "14"
+     ],
+     "scores": [
+      0.1992,
+      0.1347,
+      0.0984
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "deadband-primitive"
+    },
+    {
+     "id": "P07",
+     "oracle": "07",
+     "top1": "07",
+     "top3": [
+      "07",
+      "08",
+      "09"
+     ],
+     "scores": [
+      0.5743,
+      0.0802,
+      0.0451
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "west-african-math"
+    },
+    {
+     "id": "P08",
+     "oracle": "08",
+     "top1": "08",
+     "top3": [
+      "08",
+      "07",
+      "01"
+     ],
+     "scores": [
+      0.2345,
+      0.1002,
+      0.0106
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "conservation-core"
+    },
+    {
+     "id": "P09",
+     "oracle": "09",
+     "top1": "09",
+     "top3": [
+      "09",
+      "07",
+      "05"
+     ],
+     "scores": [
+      0.6003,
+      0.0519,
+      0.0403
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "escrow-budget"
+    },
+    {
+     "id": "P10",
+     "oracle": "10",
+     "top1": "10",
+     "top3": [
+      "10",
+      "04",
+      "13"
+     ],
+     "scores": [
+      0.5162,
+      0.3354,
+      0.1693
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "ternary-entropy"
+    },
+    {
+     "id": "P11",
+     "oracle": "11",
+     "top1": "11",
+     "top3": [
+      "11",
+      "09",
+      "05"
+     ],
+     "scores": [
+      0.6648,
+      0.0404,
+      0.0292
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "conservation-core"
+    },
+    {
+     "id": "P12",
+     "oracle": "12",
+     "top1": "12",
+     "top3": [
+      "12",
+      "05",
+      "14"
+     ],
+     "scores": [
+      0.5355,
+      0.2186,
+      0.1253
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "escrow-budget"
+    },
+    {
+     "id": "P13",
+     "oracle": "13",
+     "top1": "13",
+     "top3": [
+      "13",
+      "07",
+      "10"
+     ],
+     "scores": [
+      0.6387,
+      0.0884,
+      0.0616
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "sensor-geometry"
+    },
+    {
+     "id": "P14",
+     "oracle": "14",
+     "top1": "14",
+     "top3": [
+      "14",
+      "02",
+      "05"
+     ],
+     "scores": [
+      0.653,
+      0.1053,
+      0.1017
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "escrow-budget"
+    },
+    {
+     "id": "P15",
+     "oracle": "15",
+     "top1": "15",
+     "top3": [
+      "15",
+      "02",
+      "11"
+     ],
+     "scores": [
+      0.5504,
+      0.0863,
+      0.0703
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "escrow-budget"
+    }
+   ]
+  },
+  "NOMATCH": {
+   "top1": "0/0",
+   "top3": "0/0",
+   "verdicts": {
+    "REJECT": 4
+   },
+   "rows": [
+    {
+     "id": "N1",
+     "oracle": null,
+     "top1": "07",
+     "top3": [
+      "07",
+      "04",
+      "13"
+     ],
+     "scores": [
+      0.0156,
+      0.0128,
+      0.0124
+     ],
+     "verdict": "REJECT",
+     "routed_rejected": "conservation-core"
+    },
+    {
+     "id": "N2",
+     "oracle": null,
+     "top1": "11",
+     "top3": [
+      "11",
+      "12",
+      "01"
+     ],
+     "scores": [
+      0.0485,
+      0.0173,
+      0.0
+     ],
+     "verdict": "REJECT",
+     "routed_rejected": "conservation-core"
+    },
+    {
+     "id": "N3",
+     "oracle": null,
+     "top1": "10",
+     "top3": [
+      "10",
+      "13",
+      "04"
+     ],
+     "scores": [
+      0.0692,
+      0.0606,
+      0.0471
+     ],
+     "verdict": "REJECT",
+     "routed_rejected": "conservation-core"
+    },
+    {
+     "id": "N4",
+     "oracle": null,
+     "top1": "12",
+     "top3": [
+      "12",
+      "03",
+      "08"
+     ],
+     "scores": [
+      0.1024,
+      0.0753,
+      0.0415
+     ],
+     "verdict": "REJECT",
+     "routed_rejected": "conservation-core"
+    }
+   ]
+  }
+ },
+ "heldout_tasks_sha256": "eaa03176cf91681de433692dd0a037c9d36b8b8f2db1769f9f0cb88fe6d4ffc5",
+ "selector_heldout": {
+  "match": {
+   "top1": "15/15",
+   "top3": "15/15",
+   "verdicts": {
+    "PARTIAL": 13,
+    "REJECT": 2
+   },
+   "rows": [
+    {
+     "id": "H01",
+     "oracle": "01",
+     "top1": "01",
+     "top3": [
+      "01",
+      "14",
+      "09"
+     ],
+     "scores": [
+      0.3318,
+      0.1103,
+      0.1054
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "sensor-geometry"
+    },
+    {
+     "id": "H02",
+     "oracle": "02",
+     "top1": "02",
+     "top3": [
+      "02",
+      "12",
+      "14"
+     ],
+     "scores": [
+      0.3495,
+      0.1387,
+      0.085
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "fuel-meter"
+    },
+    {
+     "id": "H03",
+     "oracle": "03",
+     "top1": "03",
+     "top3": [
+      "03",
+      "13",
+      "10"
+     ],
+     "scores": [
+      0.1839,
+      0.0861,
+      0.0576
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "deadband-primitive"
+    },
+    {
+     "id": "H04",
+     "oracle": "04",
+     "top1": "04",
+     "top3": [
+      "04",
+      "10",
+      "12"
+     ],
+     "scores": [
+      0.0945,
+      0.0902,
+      0.0891
+     ],
+     "verdict": "REJECT",
+     "routed_rejected": "proof-carrying-decision"
+    },
+    {
+     "id": "H05",
+     "oracle": "05",
+     "top1": "05",
+     "top3": [
+      "05",
+      "11",
+      "03"
+     ],
+     "scores": [
+      0.2266,
+      0.1734,
+      0.0709
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "escrow-budget"
+    },
+    {
+     "id": "H06",
+     "oracle": "06",
+     "top1": "06",
+     "top3": [
+      "06",
+      "15",
+      "14"
+     ],
+     "scores": [
+      0.1116,
+      0.1018,
+      0.0698
+     ],
+     "verdict": "REJECT",
+     "routed_rejected": "deadband-primitive"
+    },
+    {
+     "id": "H07",
+     "oracle": "07",
+     "top1": "07",
+     "top3": [
+      "07",
+      "03",
+      "15"
+     ],
+     "scores": [
+      0.2402,
+      0.0687,
+      0.0647
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "si-homomorphic-hash"
+    },
+    {
+     "id": "H08",
+     "oracle": "08",
+     "top1": "08",
+     "top3": [
+      "08",
+      "14",
+      "01"
+     ],
+     "scores": [
+      0.1643,
+      0.1348,
+      0.078
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "evolving-state-ledger"
+    },
+    {
+     "id": "H09",
+     "oracle": "09",
+     "top1": "09",
+     "top3": [
+      "09",
+      "10",
+      "07"
+     ],
+     "scores": [
+      0.4217,
+      0.0685,
+      0.0457
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "proof-carrying-decision"
+    },
+    {
+     "id": "H10",
+     "oracle": "10",
+     "top1": "10",
+     "top3": [
+      "10",
+      "04",
+      "13"
+     ],
+     "scores": [
+      0.397,
+      0.1818,
+      0.0864
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "evolving-state-ledger"
+    },
+    {
+     "id": "H11",
+     "oracle": "11",
+     "top1": "11",
+     "top3": [
+      "11",
+      "03",
+      "14"
+     ],
+     "scores": [
+      0.2576,
+      0.0967,
+      0.046
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "west-african-math"
+    },
+    {
+     "id": "H12",
+     "oracle": "12",
+     "top1": "12",
+     "top3": [
+      "12",
+      "05",
+      "03"
+     ],
+     "scores": [
+      0.2398,
+      0.0484,
+      0.045
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "escrow-budget"
+    },
+    {
+     "id": "H13",
+     "oracle": "13",
+     "top1": "13",
+     "top3": [
+      "13",
+      "08",
+      "04"
+     ],
+     "scores": [
+      0.2554,
+      0.0965,
+      0.0509
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "sensor-geometry"
+    },
+    {
+     "id": "H14",
+     "oracle": "14",
+     "top1": "14",
+     "top3": [
+      "14",
+      "04",
+      "01"
+     ],
+     "scores": [
+      0.4241,
+      0.0787,
+      0.0637
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "escrow-budget"
+    },
+    {
+     "id": "H15",
+     "oracle": "15",
+     "top1": "15",
+     "top3": [
+      "15",
+      "10",
+      "01"
+     ],
+     "scores": [
+      0.4181,
+      0.0349,
+      0.0344
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "conservation-core"
+    }
+   ]
+  },
+  "traps": {
+   "top1": "1/2",
+   "top3": "2/2",
+   "verdicts": {
+    "PARTIAL": 1,
+    "ACCEPT": 1
+   },
+   "rows": [
+    {
+     "id": "X1",
+     "oracle": "14",
+     "top1": "08",
+     "top3": [
+      "08",
+      "14",
+      "02"
+     ],
+     "scores": [
+      0.4619,
+      0.1899,
+      0.0878
+     ],
+     "verdict": "PARTIAL",
+     "routed_rejected": "deadband-primitive"
+    },
+    {
+     "id": "X2",
+     "oracle": "15",
+     "top1": "15",
+     "top3": [
+      "15",
+      "06",
+      "11"
+     ],
+     "scores": [
+      0.3954,
+      0.1045,
+      0.0585
+     ],
+     "verdict": "ACCEPT",
+     "routed_rejected": "conservation-core"
+    }
+   ]
+  },
+  "nomatch": {
+   "top1": "-",
+   "top3": "-",
+   "verdicts": {
+    "REJECT": 4
+   },
+   "rows": [
+    {
+     "id": "N1",
+     "oracle": null,
+     "top1": "10",
+     "top3": [
+      "10",
+      "07",
+      "01"
+     ],
+     "scores": [
+      0.0528,
+      0.0149,
+      0.0
+     ],
+     "verdict": "REJECT",
+     "routed_rejected": "conservation-core"
+    },
+    {
+     "id": "N2",
+     "oracle": null,
+     "top1": "08",
+     "top3": [
+      "08",
+      "06",
+      "05"
+     ],
+     "scores": [
+      0.0457,
+      0.0285,
+      0.0169
+     ],
+     "verdict": "REJECT",
+     "routed_rejected": "conservation-core"
+    },
+    {
+     "id": "N3",
+     "oracle": null,
+     "top1": "09",
+     "top3": [
+      "09",
+      "01",
+      "02"
+     ],
+     "scores": [
+      0.0926,
+      0.0,
+      0.0
+     ],
+     "verdict": "REJECT",
+     "routed_rejected": "invariant-flow"
+    },
+    {
+     "id": "N4",
+     "oracle": null,
+     "top1": "08",
+     "top3": [
+      "08",
+      "05",
+      "12"
+     ],
+     "scores": [
+      0.0739,
+      0.028,
+      0.0245
+     ],
+     "verdict": "REJECT",
+     "routed_rejected": "escrow-budget"
+    }
+   ]
+  }
+ },
+ "selector_exact_match_recorded": true,
+ "cells": {
+  "guard-v1-0.6b.json": {
+   "oracle": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 8.2,
+    "per_task": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     5.0
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 12
+   },
+   "selector+guard": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 8.5,
+    "per_task": [
+     10.0,
+     9.0,
+     10.0,
+     9.0,
+     4.5
+    ],
+    "rejected_ok": "2/5",
+    "bricks_picked": 15
+   },
+   "wrong": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 3.4,
+    "per_task": [
+     3.0,
+     3.5,
+     2.5,
+     4.0,
+     4.0
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 14
+   },
+   "wrong+guard": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 3.7,
+    "per_task": [
+     4.0,
+     3.5,
+     4.0,
+     4.0,
+     3.0
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 14
+   }
+  },
+  "guard-v1-qwen4.json": {
+   "oracle": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 8.8,
+    "per_task": [
+     8.5,
+     9.0,
+     8.5,
+     9.0,
+     9.0
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 13
+   },
+   "selector+guard": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 8.758,
+    "per_task": [
+     10.0,
+     9.0,
+     8.5,
+     8.0,
+     8.29
+    ],
+    "rejected_ok": "2/5",
+    "bricks_picked": 15
+   },
+   "wrong": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 7.416,
+    "per_task": [
+     6.79,
+     7.5,
+     8.5,
+     6.0,
+     8.29
+    ],
+    "rejected_ok": "2/5",
+    "bricks_picked": 14
+   },
+   "wrong+guard": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 6.808,
+    "per_task": [
+     7.25,
+     7.5,
+     6.5,
+     4.5,
+     8.29
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 17
+   }
+  },
+  "guard-v2-0.6b.json": {
+   "selector+guard2": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 7.534,
+    "per_task": [
+     10.0,
+     9.0,
+     10.0,
+     6.0,
+     2.67
+    ],
+    "rejected_ok": "2/5",
+    "bricks_picked": 13
+   },
+   "wrong+guard2": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 3.4,
+    "per_task": [
+     4.0,
+     3.5,
+     4.0,
+     2.5,
+     3.0
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 14
+   }
+  },
+  "guard-v2-qwen4.json": {
+   "selector+guard2": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 8.758,
+    "per_task": [
+     10.0,
+     9.0,
+     8.5,
+     8.0,
+     8.29
+    ],
+    "rejected_ok": "2/5",
+    "bricks_picked": 15
+   },
+   "wrong+guard2": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 6.464,
+    "per_task": [
+     6.86,
+     7.5,
+     6.5,
+     3.17,
+     8.29
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 17
+   }
+  },
+  "heldout-0.6b-hint.json": {
+   "selected+hint": {
+    "n": 17,
+    "n_scored": 17,
+    "mean": 7.649,
+    "per_task": [
+     9.0,
+     9.0,
+     8.0,
+     4.5,
+     10.0,
+     4.22,
+     8.0,
+     9.0,
+     9.0,
+     8.0,
+     7.33,
+     10.0,
+     8.33,
+     9.0,
+     5.83,
+     5.0,
+     5.83
+    ],
+    "rejected_ok": "7/17",
+    "bricks_picked": 44
+   }
+  },
+  "heldout-0.6b-oracle-rescue.json": {
+   "oracle-rescue": {
+    "n": 3,
+    "n_scored": 3,
+    "mean": 6.167,
+    "per_task": [
+     6.5,
+     7.0,
+     5.0
+    ],
+    "rejected_ok": "0/3",
+    "bricks_picked": 7
+   }
+  },
+  "heldout-0.6b-reject.json": {
+   "reject+hint": {
+    "n": 4,
+    "n_scored": 0,
+    "mean": null,
+    "per_task": [],
+    "rejected_ok": "0/4",
+    "bricks_picked": 31
+   }
+  },
+  "heldout-0.6b-selected.json": {
+   "selected": {
+    "n": 17,
+    "n_scored": 17,
+    "mean": 7.239,
+    "per_task": [
+     9.0,
+     8.0,
+     8.0,
+     4.54,
+     9.0,
+     2.54,
+     9.0,
+     9.0,
+     9.0,
+     8.0,
+     7.33,
+     9.0,
+     8.0,
+     8.0,
+     4.83,
+     5.0,
+     4.83
+    ],
+    "rejected_ok": "1/17",
+    "bricks_picked": 57
+   }
+  },
+  "heldout-qwen4-selected.json": {
+   "selected": {
+    "n": 17,
+    "n_scored": 17,
+    "mean": 8.058,
+    "per_task": [
+     5.33,
+     10.0,
+     9.0,
+     8.0,
+     8.5,
+     3.67,
+     8.0,
+     10.0,
+     9.0,
+     8.33,
+     10.0,
+     8.5,
+     7.33,
+     10.0,
+     5.83,
+     6.5,
+     9.0
+    ],
+    "rejected_ok": "8/17",
+    "bricks_picked": 37
+   }
+  },
+  "retest-0.6b.json": {
+   "a-parts": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 3.794,
+    "per_task": [
+     3.0,
+     3.0,
+     5.86,
+     2.61,
+     4.5
+    ],
+    "rejected_ok": "0/5",
+    "bricks_picked": 27
+   },
+   "b-parts+contract": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 4.478,
+    "per_task": [
+     3.0,
+     5.86,
+     5.86,
+     3.17,
+     4.5
+    ],
+    "rejected_ok": "0/5",
+    "bricks_picked": 27
+   },
+   "c-parts+recipe": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 8.2,
+    "per_task": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     5.0
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 12
+   },
+   "d-parts+contract+recipe": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 8.0,
+    "per_task": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     4.0
+    ],
+    "rejected_ok": "0/5",
+    "bricks_picked": 12
+   }
+  },
+  "retest-9b.json": {
+   "c-parts+recipe": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 8.658,
+    "per_task": [
+     8.5,
+     9.0,
+     8.5,
+     9.0,
+     8.29
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 14
+   }
+  },
+  "twostage-0.6b-capped.json": {
+   "e-twostage-contract": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 3.812,
+    "per_task": [
+     3.43,
+     2.67,
+     4.17,
+     1.5,
+     7.29
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 20
+   },
+   "f-twostage-recipe": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 3.812,
+    "per_task": [
+     3.43,
+     2.67,
+     4.17,
+     1.5,
+     7.29
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 20
+   }
+  },
+  "twostage-0.6b.json": {
+   "e-twostage-contract": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 3.658,
+    "per_task": [
+     2.11,
+     7.29,
+     2.21,
+     2.68,
+     4.0
+    ],
+    "rejected_ok": "0/5",
+    "bricks_picked": 53
+   },
+   "f-twostage-recipe": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 3.748,
+    "per_task": [
+     3.11,
+     6.29,
+     4.33,
+     2.68,
+     2.33
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 59
+   },
+   "g1-nearmiss-parts": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 4.656,
+    "per_task": [
+     2.25,
+     3.67,
+     8.0,
+     4.5,
+     4.86
+    ],
+    "rejected_ok": "0/5",
+    "bricks_picked": 18
+   },
+   "g2-nearmiss-parts+recipe": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 8.2,
+    "per_task": [
+     10.0,
+     9.0,
+     9.0,
+     9.0,
+     4.0
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 12
+   },
+   "h-nearmiss-twostage-recipe": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 4.652,
+    "per_task": [
+     9.0,
+     6.33,
+     4.5,
+     0.0,
+     3.43
+    ],
+    "rejected_ok": "0/5",
+    "bricks_picked": 15
+   }
+  },
+  "twostage-qwen4.json": {
+   "c-parts+recipe": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 8.8,
+    "per_task": [
+     8.5,
+     9.0,
+     8.5,
+     9.0,
+     9.0
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 13
+   },
+   "e-twostage-contract": {
+    "n": 1,
+    "n_scored": 1,
+    "mean": 8.5,
+    "per_task": [
+     8.5
+    ],
+    "rejected_ok": "0/1",
+    "bricks_picked": 3
+   },
+   "f-twostage-recipe": {
+    "n": 5,
+    "n_scored": 5,
+    "mean": 7.8,
+    "per_task": [
+     9.0,
+     7.5,
+     8.5,
+     5.0,
+     9.0
+    ],
+    "rejected_ok": "1/5",
+    "bricks_picked": 12
+   }
+  }
+ }
+}

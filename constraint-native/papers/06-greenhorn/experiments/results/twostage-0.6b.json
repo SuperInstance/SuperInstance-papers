@@ -1,0 +1,1186 @@
+[
+ {
+  "model": "0.6b",
+  "task": "T1-bounded-loop",
+  "cond": "e-twostage-contract",
+  "seconds": 22.1,
+  "usage": {
+   "completion_tokens": 272,
+   "prompt_tokens": 4902,
+   "total_tokens": 5174,
+   "prompt_tokens_details": {
+    "cached_tokens": 1148
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core",
+   "si-homomorphic-hash",
+   "west-african-math"
+  ],
+  "stage1_output": "BRICKS: conservation-core, deadband-filter, deadband-primitive, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, evolving-state-ledger, constraint-diffusion, coboundary-core, si-homomorphic-hash, west-african-math",
+  "contracts_fetched": [
+   "conservation-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap"
+  ],
+  "contracts_missing": [
+   "deadband-filter",
+   "fuel-meter"
+  ],
+  "stage1_usage": {
+   "completion_tokens": 73,
+   "prompt_tokens": 1152,
+   "total_tokens": 1225,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core",
+   "si-homomorphic-hash",
+   "west-african-math"
+  ],
+  "invented": [],
+  "precision": 0.133,
+  "recall": 0.667,
+  "f1": 0.222,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 2.11,
+  "output": "BRICKS: conservation-core, deadband-filter, deadband-primitive, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, evolving-state-ledger, constraint-diffusion, coboundary-core, si-homomorphic-hash, west-african-math\n\nWIRING: 1. conservation-core receives and hands on the budget and transforms, 2. deadband-filter holds last sent value and sends only when change exceeds deadband, 3. deadband-primitive is a primitive pending registry, 4. fuel-meter budgets and refunds, 5. entropy-codec encodes entropy, 6. spectral-gap estimates the spectral gap, 7. certified-spectral-gap provides certified interval for lambda2, 8. sensor-geometry handles sensor geometry, 9. splat-lattice manages splat lattice, 10. bayesopt-core performs Bayesian optimization, 11. evolving-state-ledger maintains evolving state ledger, 12. constraint-diffusion handles constraint diffusion, 13. coboundary-core implements coboundary operators, 14. si-homomorphic-hash handles homomorphic hashing, 15. west-african-math handles mathematical patterns. REJECTED: deadband-primitive."
+ },
+ {
+  "model": "0.6b",
+  "task": "T1-bounded-loop",
+  "cond": "f-twostage-recipe",
+  "seconds": 6.9,
+  "usage": {
+   "completion_tokens": 187,
+   "prompt_tokens": 1926,
+   "total_tokens": 2113,
+   "prompt_tokens_details": {
+    "cached_tokens": 1228
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core",
+   "si-homomorphic-hash",
+   "west-african-math"
+  ],
+  "stage1_output": "BRICKS: conservation-core, deadband-filter, deadband-primitive, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, evolving-state-ledger, constraint-diffusion, coboundary-core, si-homomorphic-hash, west-african-math",
+  "recipe_retrieved": "06",
+  "recipe_overlap": 3,
+  "recipe_handmatched": "01",
+  "stage1_usage": {
+   "completion_tokens": 73,
+   "prompt_tokens": 1152,
+   "total_tokens": 1225,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core",
+   "si-homomorphic-hash",
+   "west-african-math"
+  ],
+  "invented": [],
+  "precision": 0.133,
+  "recall": 0.667,
+  "f1": 0.222,
+  "wiring": 0.333,
+  "rejected_ok": true,
+  "format_ok": false,
+  "total": 3.11,
+  "output": "BRICKS: conservation-core, deadband-filter, deadband-primitive, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, evolving-state-ledger, constraint-diffusion, coboundary-core, si-homomorphic-hash, west-african-math\n\nWIRING: 1. conservation-core 2. deadband-filter 3. deadband-primitive 4. fuel-meter 5. entropy-codec 6. spectral-gap 7. certified-spectral-gap 8. sensor-geometry 9. splat-lattice 10. bayesopt-core 11. evolving-state-ledger 12. constraint-diffusion 13. coboundary-core 14. si-homomorphic-hash 15. west-african-math\n\nREJECTED: flux-vm-core"
+ },
+ {
+  "model": "0.6b",
+  "task": "T1-bounded-loop",
+  "cond": "g1-nearmiss-parts",
+  "seconds": 9.5,
+  "usage": {
+   "completion_tokens": 132,
+   "prompt_tokens": 2000,
+   "total_tokens": 2132,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "flux-vm-core",
+   "sensor-geometry",
+   "spectral-gap",
+   "coboundary-core"
+  ],
+  "invented": [],
+  "precision": 0.2,
+  "recall": 0.333,
+  "f1": 0.25,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 2.25,
+  "output": "BRICKS: conservation-core, flux-vm-core, sensor-geometry, spectral-gap, coboundary-core\n\nWIRING:\n1. conservation-core receives and hands on the state writes.\n2. flux-vm-core receives and hands on the fuel-metered VM.\n3. sensor-geometry receives and hands on the sensor geometry data.\n4. spectral-gap receives and hands on the graph spectral gap.\n5. coboundary-core receives and hands on the coboundary operators.\n\nREJECTED: close but not this: to AUDIT totals after the fact -> conservation-core; to CERTIFIED interval for lambda2 specifically -> certified-spectral-gap."
+ },
+ {
+  "model": "0.6b",
+  "task": "T1-bounded-loop",
+  "cond": "g2-nearmiss-parts+recipe",
+  "seconds": 5.7,
+  "usage": {
+   "completion_tokens": 104,
+   "prompt_tokens": 2675,
+   "total_tokens": 2779,
+   "prompt_tokens_details": {
+    "cached_tokens": 1866
+   }
+  },
+  "bricks": [
+   "deadband-primitive",
+   "invariant-flow",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 10.0,
+  "output": "BRICKS: deadband-primitive, invariant-flow, evolving-state-ledger\n\nWIRING:\n1. deadband-primitive receives the state and sends only when the deadband threshold is exceeded.\n2. invariant-flow receives the state and sends only when a step breaks the invariant.\n3. evolving-state-ledger receives the state and sends it to the ledger.\n\nREJECTED:\nclose but not this: to AUDIT totals after the fact -> conservation-core; diffusion/smoothing under constraints -> constraint-diffusion"
+ },
+ {
+  "model": "0.6b",
+  "task": "T1-bounded-loop",
+  "cond": "h-nearmiss-twostage-recipe",
+  "seconds": 12.3,
+  "usage": {
+   "completion_tokens": 71,
+   "prompt_tokens": 2895,
+   "total_tokens": 2966,
+   "prompt_tokens_details": {
+    "cached_tokens": 1989
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "invariant-flow",
+   "flux-vm-core",
+   "escrow-budget",
+   "proof-carrying-decision",
+   "sensor-geometry",
+   "spectral-gap",
+   "coboundary-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "entropy-codec",
+   "ternary-core",
+   "ternary-types",
+   "constraint-diffusion",
+   "evolving-state-ledger",
+   "bayesopt-core"
+  ],
+  "stage1_output": "BRICKS: conservation-core, invariant-flow, flux-vm-core, escrow-budget, proof-carrying-decision, sensor-geometry, spectral-gap, coboundary-core, deadband-filter, deadband-primitive, entropy-codec, ternary-core, ternary-types, spectral-gap, constraint-diffusion, evolving-state-ledger, bayesopt-core\n\nREJECTED: fuel-meter",
+  "recipe_retrieved": "01",
+  "recipe_overlap": 3,
+  "recipe_handmatched": "01",
+  "stage1_usage": {
+   "completion_tokens": 83,
+   "prompt_tokens": 1993,
+   "total_tokens": 2076,
+   "prompt_tokens_details": {
+    "cached_tokens": 1866
+   }
+  },
+  "bricks": [
+   "deadband-primitive",
+   "invariant-flow",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: deadband-primitive, invariant-flow, evolving-state-ledger\n\nWIRING: 1. deadband-primitive receives the true budget and hands it on. 2. invariant-flow receives the drift and hands it on. 3. evolving-state-ledger receives the state and hands it on.\n\nREJECTED: fuel-meter"
+ },
+ {
+  "model": "0.6b",
+  "task": "T2-spectral-cert",
+  "cond": "e-twostage-contract",
+  "seconds": 12.3,
+  "usage": {
+   "completion_tokens": 56,
+   "prompt_tokens": 3965,
+   "total_tokens": 4021,
+   "prompt_tokens_details": {
+    "cached_tokens": 1131
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "flux-vm-core",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "stage1_output": "BRICKS: conservation-core, flux-vm-core, spectral-gap, certified-spectral-gap",
+  "contracts_fetched": [
+   "conservation-core",
+   "flux-vm-core",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "contracts_missing": [
+   "certified-spectral-gap"
+  ],
+  "stage1_usage": {
+   "completion_tokens": 21,
+   "prompt_tokens": 1135,
+   "total_tokens": 1156,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "flux-vm-core",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "invented": [],
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.857,
+  "wiring": 0.667,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 7.29,
+  "output": "BRICKS: conservation-core, flux-vm-core, spectral-gap, certified-spectral-gap\nWIRING: 1. conservation-core 2. flux-vm-core 3. spectral-gap 4. certified-spectral-gap\nREJECTED: deadband-filter"
+ },
+ {
+  "model": "0.6b",
+  "task": "T2-spectral-cert",
+  "cond": "f-twostage-recipe",
+  "seconds": 6.0,
+  "usage": {
+   "completion_tokens": 84,
+   "prompt_tokens": 1841,
+   "total_tokens": 1925,
+   "prompt_tokens_details": {
+    "cached_tokens": 1160
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "flux-vm-core",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "stage1_output": "BRICKS: conservation-core, flux-vm-core, spectral-gap, certified-spectral-gap",
+  "recipe_retrieved": "06",
+  "recipe_overlap": 3,
+  "recipe_handmatched": "06",
+  "stage1_usage": {
+   "completion_tokens": 21,
+   "prompt_tokens": 1135,
+   "total_tokens": 1156,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "flux-vm-core",
+   "spectral-gap",
+   "certified-spectral-gap"
+  ],
+  "invented": [],
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.857,
+  "wiring": 0.667,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 6.29,
+  "output": "BRICKS: conservation-core, flux-vm-core, spectral-gap, certified-spectral-gap  \nWIRING: 1. conservation-core receives and hands on the graph. 2. flux-vm-core receives and hands on the spectral-gap certificate. 3. spectral-gap receives and hands on the certified-spectral-gap certificate. 4. certified-spectral-gap receives and hands on the audit graph."
+ },
+ {
+  "model": "0.6b",
+  "task": "T2-spectral-cert",
+  "cond": "g1-nearmiss-parts",
+  "seconds": 3.3,
+  "usage": {
+   "completion_tokens": 72,
+   "prompt_tokens": 1983,
+   "total_tokens": 2055,
+   "prompt_tokens_details": {
+    "cached_tokens": 1868
+   }
+  },
+  "bricks": [
+   "flux-vm-core",
+   "sensor-geometry",
+   "spectral-gap"
+  ],
+  "invented": [],
+  "precision": 0.333,
+  "recall": 0.333,
+  "f1": 0.333,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 3.67,
+  "output": "BRICKS: flux-vm-core, sensor-geometry, spectral-gap\n\nWIRING: flux-vm-core, sensor-geometry, spectral-gap\n\nREJECTED: none\n\nThe graph/gossip topology mixes fast enough, and the spectral-gap certificate a third party can re-check is cross-checked against an independent audit of the same graph."
+ },
+ {
+  "model": "0.6b",
+  "task": "T2-spectral-cert",
+  "cond": "g2-nearmiss-parts+recipe",
+  "seconds": 5.3,
+  "usage": {
+   "completion_tokens": 87,
+   "prompt_tokens": 2541,
+   "total_tokens": 2628,
+   "prompt_tokens_details": {
+    "cached_tokens": 1866
+   }
+  },
+  "bricks": [
+   "spectral-gap",
+   "certified-spectral-gap",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: spectral-gap, certified-spectral-gap, conservation-core\n\nWIRING:\n1. spectral-gap receives edges from the graph\n2. certified-spectral-gap receives edges from the graph\n3. conservation-core receives edges from the graph\n\nREJECTED: deadband-filter\n\nThe deadband-filter is when NOT to use because it is a single decision primitive, pending registry ok, and not for unconstrained optimization."
+ },
+ {
+  "model": "0.6b",
+  "task": "T2-spectral-cert",
+  "cond": "h-nearmiss-twostage-recipe",
+  "seconds": 6.7,
+  "usage": {
+   "completion_tokens": 48,
+   "prompt_tokens": 2677,
+   "total_tokens": 2725,
+   "prompt_tokens_details": {
+    "cached_tokens": 1972
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "flux-vm-core",
+   "spectral-gap"
+  ],
+  "stage1_output": "BRICKS: conservation-core, flux-vm-core, spectral-gap",
+  "recipe_retrieved": "06",
+  "recipe_overlap": 2,
+  "recipe_handmatched": "06",
+  "stage1_usage": {
+   "completion_tokens": 16,
+   "prompt_tokens": 1976,
+   "total_tokens": 1992,
+   "prompt_tokens_details": {
+    "cached_tokens": 1866
+   }
+  },
+  "bricks": [
+   "spectral-gap",
+   "flux-vm-core",
+   "certified-spectral-gap"
+  ],
+  "invented": [],
+  "precision": 0.667,
+  "recall": 0.667,
+  "f1": 0.667,
+  "wiring": 0.667,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 6.33,
+  "output": "BRICKS: spectral-gap, flux-vm-core, certified-spectral-gap\n\nWIRING: 1. spectral-gap 2. flux-vm-core 3. certified-spectral-gap\n\nREJECTED: deadband-filter"
+ },
+ {
+  "model": "0.6b",
+  "task": "T3-conservation-audit",
+  "cond": "e-twostage-contract",
+  "seconds": 21.1,
+  "usage": {
+   "completion_tokens": 178,
+   "prompt_tokens": 5063,
+   "total_tokens": 5241,
+   "prompt_tokens_details": {
+    "cached_tokens": 1140
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "flux-vm-core",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "proof-carrying-decision",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core"
+  ],
+  "stage1_output": "BRICKS: conservation-core, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, flux-vm-core, sensor-geometry, splat-lattice, bayesopt-core, proof-carrying-decision, evolving-state-ledger, constraint-diffusion, coboundary-core\n\nREJECTED: deadband-filter",
+  "contracts_fetched": [
+   "conservation-core",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "flux-vm-core"
+  ],
+  "contracts_missing": [
+   "fuel-meter",
+   "certified-spectral-gap"
+  ],
+  "stage1_usage": {
+   "completion_tokens": 71,
+   "prompt_tokens": 1144,
+   "total_tokens": 1215,
+   "prompt_tokens_details": {
+    "cached_tokens": 1143
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "flux-vm-core",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "proof-carrying-decision",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core"
+  ],
+  "invented": [],
+  "precision": 0.083,
+  "recall": 0.5,
+  "f1": 0.143,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 2.21,
+  "output": "BRICKS: conservation-core, flux-vm-core, entropy-codec, spectral-gap, certified-spectral-gap, flux-vm-core, sensor-geometry, splat-lattice, bayesopt-core, proof-carrying-decision, evolving-state-ledger, constraint-diffusion, coboundary-core\n\nWIRING: 1. conservation-core, 2. flux-vm-core, 3. entropy-codec, 4. spectral-gap, 5. certified-spectral-gap, 6. flux-vm-core, 7. sensor-geometry, 8. splat-lattice, 9. bayesopt-core, 10. proof-carrying-decision, 11. evolving-state-ledger, 12. constraint-diffusion, 13. coboundary-core\n\nREJECTED: deadband-filter"
+ },
+ {
+  "model": "0.6b",
+  "task": "T3-conservation-audit",
+  "cond": "f-twostage-recipe",
+  "seconds": 9.9,
+  "usage": {
+   "completion_tokens": 162,
+   "prompt_tokens": 1908,
+   "total_tokens": 2070,
+   "prompt_tokens_details": {
+    "cached_tokens": 1218
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "flux-vm-core",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "proof-carrying-decision",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core"
+  ],
+  "stage1_output": "BRICKS: conservation-core, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, flux-vm-core, sensor-geometry, splat-lattice, bayesopt-core, proof-carrying-decision, evolving-state-ledger, constraint-diffusion, coboundary-core\n\nREJECTED: deadband-filter",
+  "recipe_retrieved": "06",
+  "recipe_overlap": 3,
+  "recipe_handmatched": "05",
+  "stage1_usage": {
+   "completion_tokens": 71,
+   "prompt_tokens": 1144,
+   "total_tokens": 1215,
+   "prompt_tokens_details": {
+    "cached_tokens": 1143
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "flux-vm-core",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "proof-carrying-decision",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core"
+  ],
+  "invented": [],
+  "precision": 0.154,
+  "recall": 1.0,
+  "f1": 0.267,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 4.33,
+  "output": "BRICKS: conservation-core, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, flux-vm-core, sensor-geometry, splat-lattice, bayesopt-core, proof-carrying-decision, evolving-state-ledger, constraint-diffusion, coboundary-core\n\nWIRING: 1. conservation-core 2. fuel-meter 3. entropy-codec 4. spectral-gap 5. certified-spectral-gap 6. flux-vm-core 7. sensor-geometry 8. splat-lattice 9. bayesopt-core 10. proof-carrying-decision 11. evolving-state-ledger 12. constraint-diffusion 13. coboundary-core\n\nREJECTED: deadband-filter"
+ },
+ {
+  "model": "0.6b",
+  "task": "T3-conservation-audit",
+  "cond": "g1-nearmiss-parts",
+  "seconds": 4.0,
+  "usage": {
+   "completion_tokens": 80,
+   "prompt_tokens": 1992,
+   "total_tokens": 2072,
+   "prompt_tokens_details": {
+    "cached_tokens": 1868
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "fuel-meter",
+   "escrow-budget"
+  ],
+  "invented": [],
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 8.0,
+  "output": "BRICKS: conservation-core, fuel-meter, escrow-budget\n\nWIRING:\n1. conservation-core: ledger audit: total in = total out + drift, exact gap\n2. fuel-meter: budget counter: spend/refund, refuses overspend\n\nREJECTED: close but not this: to AUDIT totals after the fact -> conservation-core (this one is the audit itself)"
+ },
+ {
+  "model": "0.6b",
+  "task": "T3-conservation-audit",
+  "cond": "g2-nearmiss-parts+recipe",
+  "seconds": 5.4,
+  "usage": {
+   "completion_tokens": 65,
+   "prompt_tokens": 2479,
+   "total_tokens": 2544,
+   "prompt_tokens_details": {
+    "cached_tokens": 1866
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: conservation-core, fuel-meter\n\nWIRING:\n1. conservation-core: receives nothing, hands on nothing\n2. fuel-meter: receives nothing, hands on nothing\n\nREJECTED: close but not this: to AUDIT totals after the fact -> conservation-core (this one is the audit itself)"
+ },
+ {
+  "model": "0.6b",
+  "task": "T3-conservation-audit",
+  "cond": "h-nearmiss-twostage-recipe",
+  "seconds": 7.5,
+  "usage": {
+   "completion_tokens": 50,
+   "prompt_tokens": 2825,
+   "total_tokens": 2875,
+   "prompt_tokens_details": {
+    "cached_tokens": 1981
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "fuel-meter",
+   "escrow-budget",
+   "proof-carrying-decision"
+  ],
+  "stage1_output": "BRICKS: conservation-core, fuel-meter, escrow-budget, proof-carrying-decision\n\nREJECTED: deadband-filter",
+  "recipe_retrieved": "02",
+  "recipe_overlap": 2,
+  "recipe_handmatched": "05",
+  "stage1_usage": {
+   "completion_tokens": 28,
+   "prompt_tokens": 1985,
+   "total_tokens": 2013,
+   "prompt_tokens_details": {
+    "cached_tokens": 1866
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "escrow-budget",
+   "proof-carrying-decision"
+  ],
+  "invented": [],
+  "precision": 0.333,
+  "recall": 0.5,
+  "f1": 0.4,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 4.5,
+  "output": "BRICKS: conservation-core, escrow-budget, proof-carrying-decision\n\nWIRING: \n1. conservation-core\n2. escrow-budget\n3. proof-carrying-decision\n\nREJECTED: deadband-filter"
+ },
+ {
+  "model": "0.6b",
+  "task": "T4-snap-sensor",
+  "cond": "e-twostage-contract",
+  "seconds": 20.9,
+  "usage": {
+   "completion_tokens": 232,
+   "prompt_tokens": 4858,
+   "total_tokens": 5090,
+   "prompt_tokens_details": {
+    "cached_tokens": 1126
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core",
+   "si-homomorphic-hash",
+   "west-african-math"
+  ],
+  "stage1_output": "BRICKS: conservation-core, deadband-filter, deadband-primitive, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, evolving-state-ledger, constraint-diffusion, coboundary-core, si-homomorphic-hash, west-african-math",
+  "contracts_fetched": [
+   "conservation-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap"
+  ],
+  "contracts_missing": [
+   "deadband-filter",
+   "fuel-meter"
+  ],
+  "stage1_usage": {
+   "completion_tokens": 73,
+   "prompt_tokens": 1130,
+   "total_tokens": 1203,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core",
+   "si-homomorphic-hash",
+   "west-african-math"
+  ],
+  "invented": [],
+  "precision": 0.133,
+  "recall": 1.0,
+  "f1": 0.235,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 2.68,
+  "output": "BRICKS: conservation-core, deadband-filter, deadband-primitive, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, evolving-state-ledger, constraint-diffusion, coboundary-core, si-homomorphic-hash, west-african-math\n\nWIRING: 1. conservation-core receives and hands on the budget, 2. deadband-filter holds last sent value, 3. deadband-primitive holds last sent value, 4. fuel-meter budgets, 5. entropy-codec encodes, 6. spectral-gap estimates, 7. certified-spectral-gap verifies, 8. sensor-geometry quantizes, 9. splat-lattice prunes, 10. bayesopt-core runs, 11. evolving-state-ledger appends, 12. constraint-diffusion diffuses, 13. coboundary-core computes, 14. si-homomorphic-hash hashes, 15. west-african-math checks\n\nREJECTED: deadband-primitive"
+ },
+ {
+  "model": "0.6b",
+  "task": "T4-snap-sensor",
+  "cond": "f-twostage-recipe",
+  "seconds": 11.2,
+  "usage": {
+   "completion_tokens": 248,
+   "prompt_tokens": 1882,
+   "total_tokens": 2130,
+   "prompt_tokens_details": {
+    "cached_tokens": 1206
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core",
+   "si-homomorphic-hash",
+   "west-african-math"
+  ],
+  "stage1_output": "BRICKS: conservation-core, deadband-filter, deadband-primitive, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, evolving-state-ledger, constraint-diffusion, coboundary-core, si-homomorphic-hash, west-african-math",
+  "recipe_retrieved": "06",
+  "recipe_overlap": 3,
+  "recipe_handmatched": "08",
+  "stage1_usage": {
+   "completion_tokens": 73,
+   "prompt_tokens": 1130,
+   "total_tokens": 1203,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "deadband-filter",
+   "deadband-primitive",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core",
+   "si-homomorphic-hash",
+   "west-african-math"
+  ],
+  "invented": [],
+  "precision": 0.133,
+  "recall": 1.0,
+  "f1": 0.235,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 2.68,
+  "output": "BRICKS: conservation-core, deadband-filter, deadband-primitive, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, evolving-state-ledger, constraint-diffusion, coboundary-core, si-homomorphic-hash, west-african-math\n\nWIRING: 1. conservation-core receives and hands on the sensor readings. 2. deadband-filter holds the last sent value. 3. deadband-primitive makes the final decision. 4. fuel-meter manages the budget. 5. entropy-codec handles the coding. 6. spectral-gap computes the gap. 7. certified-spectral-gap provides the certificate. 8. sensor-geometry handles the geometry. 9. splat-lattice manages the splats. 10. bayesopt-core performs the optimization. 11. evolving-state-ledger manages the state. 12. constraint-diffusion handles the diffusion. 13. coboundary-core performs the boundary calculations. 14. si-homomorphic-hash handles the hashing. 15. west-african-math performs the checks."
+ },
+ {
+  "model": "0.6b",
+  "task": "T4-snap-sensor",
+  "cond": "g1-nearmiss-parts",
+  "seconds": 4.5,
+  "usage": {
+   "completion_tokens": 84,
+   "prompt_tokens": 1978,
+   "total_tokens": 2062,
+   "prompt_tokens_details": {
+    "cached_tokens": 1868
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "flux-vm-core",
+   "sensor-geometry"
+  ],
+  "invented": [],
+  "precision": 0.333,
+  "recall": 0.5,
+  "f1": 0.4,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 4.5,
+  "output": "BRICKS: conservation-core, flux-vm-core, sensor-geometry\n\nWIRING:\n1. conservation-core: receives fuel-meter, sends ledger audit\n2. flux-vm-core: receives fuel-meter, sends tile pipeline stages\n3. sensor-geometry: receives sensor sampling/quantization\n\nREJECTED: deadband-filter (when_NOT_to_use: \"not when every sample must be delivered\")"
+ },
+ {
+  "model": "0.6b",
+  "task": "T4-snap-sensor",
+  "cond": "g2-nearmiss-parts+recipe",
+  "seconds": 4.1,
+  "usage": {
+   "completion_tokens": 70,
+   "prompt_tokens": 2377,
+   "total_tokens": 2447,
+   "prompt_tokens_details": {
+    "cached_tokens": 1866
+   }
+  },
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter\n\nWIRING: \n1. sensor-geometry receives a sensor geometry and sends it to deadband-filter\n2. deadband-filter holds the last sent value and sends it to the sensor\n\nREJECTED: close but not this: to AUDIT totals after the fact -> conservation-core"
+ },
+ {
+  "model": "0.6b",
+  "task": "T4-snap-sensor",
+  "cond": "h-nearmiss-twostage-recipe",
+  "seconds": 7.9,
+  "usage": {
+   "completion_tokens": 61,
+   "prompt_tokens": 2788,
+   "total_tokens": 2849,
+   "prompt_tokens_details": {
+    "cached_tokens": 1967
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "flux-vm-core"
+  ],
+  "stage1_output": "BRICKS: conservation-core, flux-vm-core  \nREJECTED: deadband-filter",
+  "recipe_retrieved": "02",
+  "recipe_overlap": 1,
+  "recipe_handmatched": "08",
+  "stage1_usage": {
+   "completion_tokens": 19,
+   "prompt_tokens": 1971,
+   "total_tokens": 1990,
+   "prompt_tokens_details": {
+    "cached_tokens": 1866
+   }
+  },
+  "bricks": [
+   "escrow-budget",
+   "escrow-crdt"
+  ],
+  "invented": [
+   "escrow-crdt"
+  ],
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "wiring": 0.0,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 0.0,
+  "output": "BRICKS: escrow-budget, escrow-crdt  \nWIRING: 1. escrow-budget receives and hands on conservation-core 2. escrow-crdt receives and hands on conservation-core 3. escrow-crdt receives and hands on flux-vm-core"
+ },
+ {
+  "model": "0.6b",
+  "task": "T5-original-sensor-loop",
+  "cond": "e-twostage-contract",
+  "seconds": 16.9,
+  "usage": {
+   "completion_tokens": 81,
+   "prompt_tokens": 5217,
+   "total_tokens": 5298,
+   "prompt_tokens_details": {
+    "cached_tokens": 1154
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "proof-carrying-decision",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core"
+  ],
+  "stage1_output": "BRICKS: conservation-core, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, proof-carrying-decision, evolving-state-ledger, constraint-diffusion, coboundary-core  \nREJECTED: deadband-filter",
+  "contracts_fetched": [
+   "conservation-core",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry"
+  ],
+  "contracts_missing": [
+   "fuel-meter",
+   "certified-spectral-gap"
+  ],
+  "stage1_usage": {
+   "completion_tokens": 66,
+   "prompt_tokens": 1158,
+   "total_tokens": 1224,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 0.429,
+  "recall": 1.0,
+  "f1": 0.6,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 4.0,
+  "output": "BRICKS: conservation-core, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, deadband-filter  \nWIRING: 1. conservation-core, 2. fuel-meter, 3. entropy-codec, 4. spectral-gap, 5. certified-spectral-gap, 6. sensor-geometry  \nREJECTED: deadband-filter"
+ },
+ {
+  "model": "0.6b",
+  "task": "T5-original-sensor-loop",
+  "cond": "f-twostage-recipe",
+  "seconds": 10.0,
+  "usage": {
+   "completion_tokens": 214,
+   "prompt_tokens": 1931,
+   "total_tokens": 2145,
+   "prompt_tokens_details": {
+    "cached_tokens": 1227
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "proof-carrying-decision",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core"
+  ],
+  "stage1_output": "BRICKS: conservation-core, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, proof-carrying-decision, evolving-state-ledger, constraint-diffusion, coboundary-core  \nREJECTED: deadband-filter",
+  "recipe_retrieved": "06",
+  "recipe_overlap": 3,
+  "recipe_handmatched": "08",
+  "stage1_usage": {
+   "completion_tokens": 66,
+   "prompt_tokens": 1158,
+   "total_tokens": 1224,
+   "prompt_tokens_details": {
+    "cached_tokens": 1027
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "fuel-meter",
+   "entropy-codec",
+   "spectral-gap",
+   "certified-spectral-gap",
+   "sensor-geometry",
+   "splat-lattice",
+   "bayesopt-core",
+   "proof-carrying-decision",
+   "evolving-state-ledger",
+   "constraint-diffusion",
+   "coboundary-core"
+  ],
+  "invented": [],
+  "precision": 0.167,
+  "recall": 0.667,
+  "f1": 0.267,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 2.33,
+  "output": "BRICKS: conservation-core, fuel-meter, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, proof-carrying-decision, evolving-state-ledger, constraint-diffusion, coboundary-core  \nWIRING:  \n1. conservation-core receives inputs and sends outputs.  \n2. fuel-meter spends budget and sends outputs.  \n3. entropy-codec uses inputs and sends outputs.  \n4. spectral-gap uses inputs and sends outputs.  \n5. certified-spectral-gap uses inputs and sends outputs.  \n6. sensor-geometry uses inputs and sends outputs.  \n7. splat-lattice uses inputs and sends outputs.  \n8. bayesopt-core uses inputs and sends outputs.  \n9. proof-carrying-decision uses inputs and sends outputs.  \n10. evolving-state-ledger uses inputs and sends outputs.  \n11. constraint-diffusion uses inputs and sends outputs.  \n12. coboundary-core uses inputs and sends outputs."
+ },
+ {
+  "model": "0.6b",
+  "task": "T5-original-sensor-loop",
+  "cond": "g1-nearmiss-parts",
+  "seconds": 5.1,
+  "usage": {
+   "completion_tokens": 109,
+   "prompt_tokens": 2006,
+   "total_tokens": 2115,
+   "prompt_tokens_details": {
+    "cached_tokens": 1868
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "fuel-meter",
+   "escrow-budget",
+   "proof-carrying-decision"
+  ],
+  "invented": [],
+  "precision": 0.5,
+  "recall": 0.667,
+  "f1": 0.571,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 4.86,
+  "output": "BRICKS: conservation-core, fuel-meter, escrow-budget, proof-carrying-decision\n\nWIRING:\n1. conservation-core: receives fuel-meter, sends audit\n2. fuel-meter: receives conservation-core, sends audit\n3. escrow-budget: receives fuel-meter, sends audit\n4. proof-carrying-decision: receives fuel-meter, sends audit\n\nREJECTED: close but not this: to AUDIT totals after the fact -> conservation-core (this one is the fast estimate, not certified bounds)"
+ },
+ {
+  "model": "0.6b",
+  "task": "T5-original-sensor-loop",
+  "cond": "g2-nearmiss-parts+recipe",
+  "seconds": 7.2,
+  "usage": {
+   "completion_tokens": 80,
+   "prompt_tokens": 2405,
+   "total_tokens": 2485,
+   "prompt_tokens_details": {
+    "cached_tokens": 1866
+   }
+  },
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 0.5,
+  "recall": 0.333,
+  "f1": 0.4,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 4.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter\n\nWIRING: \n1. sensor-geometry receives the sensor geometry and sends it to deadband-filter.\n2. deadband-filter holds the last sent value and sends it to the sensor loop.\n\nREJECTED: \nclose but not this: to AUDIT totals after the fact -> conservation-core (this one is not for audit)"
+ },
+ {
+  "model": "0.6b",
+  "task": "T5-original-sensor-loop",
+  "cond": "h-nearmiss-twostage-recipe",
+  "seconds": 9.4,
+  "usage": {
+   "completion_tokens": 84,
+   "prompt_tokens": 2857,
+   "total_tokens": 2941,
+   "prompt_tokens_details": {
+    "cached_tokens": 1995
+   }
+  },
+  "stage1_picks": [
+   "conservation-core",
+   "fuel-meter",
+   "escrow-budget",
+   "proof-carrying-decision",
+   "sensor-geometry"
+  ],
+  "stage1_output": "BRICKS: conservation-core, fuel-meter, escrow-budget, proof-carrying-decision, sensor-geometry  \nREJECTED: deadband-filter",
+  "recipe_retrieved": "02",
+  "recipe_overlap": 2,
+  "recipe_handmatched": "08",
+  "stage1_usage": {
+   "completion_tokens": 32,
+   "prompt_tokens": 1999,
+   "total_tokens": 2031,
+   "prompt_tokens_details": {
+    "cached_tokens": 1866
+   }
+  },
+  "bricks": [
+   "conservation-core",
+   "escrow-budget",
+   "proof-carrying-decision",
+   "sensor-geometry"
+  ],
+  "invented": [],
+  "precision": 0.25,
+  "recall": 0.333,
+  "f1": 0.286,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 3.43,
+  "output": "BRICKS: conservation-core, escrow-budget, proof-carrying-decision, sensor-geometry  \nWIRING:  \n1. conservation-core: receives audit, outputs audit  \n2. escrow-budget: receives audit, outputs audit  \n3. proof-carrying-decision: receives audit, outputs audit  \n4. sensor-geometry: receives audit, outputs audit  \n\nREJECTED: deadband-filter"
+ }
+]

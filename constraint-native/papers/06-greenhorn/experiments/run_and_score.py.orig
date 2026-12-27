@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Greenhorn retest runner+scorer. Runs on Thor against llama-server :18099 (0.6B CPU)
+or Ollama :11434 (9B). Deterministic scoring, temp 0."""
+import json, re, sys, time, urllib.request, pathlib
+D = pathlib.Path(__file__).parent
+CATALOG = set()
+for line in json.loads((D/"prompts.json").read_text())[0]["prompt"].splitlines():
+    if line.startswith('{"name"'):
+        CATALOG.add(json.loads(line)["name"])
+
+def chat_06b(prompt):
+    body = json.dumps({"messages": [{"role": "user", "content": prompt}],
+                       "temperature": 0, "max_tokens": 420,
+                       "chat_template_kwargs": {"enable_thinking": False}}).encode()
+    req = urllib.request.Request("http://127.0.0.1:18099/v1/chat/completions", data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=900) as r:
+        d = json.load(r)
+    return d["choices"][0]["message"]["content"], d.get("usage", {})
+
+def chat_ollama(prompt, model):
+    body = json.dumps({"model": model, "think": False, "stream": False,
+                       "messages": [{"role": "user", "content": prompt}],
+                       "options": {"temperature": 0, "num_predict": 420, "num_ctx": 8192}}).encode()
+    req = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=900) as r:
+        d = json.load(r)
+    return d["message"]["content"], {"prompt_tokens": d.get("prompt_eval_count"),
+                                     "completion_tokens": d.get("eval_count")}
+
+def score(item, text):
+    text_clean = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+    m = re.search(r"BRICKS:\s*(.+?)(?=\n\s*WIRING:|\Z)", text_clean, flags=re.S | re.I)
+    bricks_raw = m.group(1) if m else ""
+    bricks = []
+    for tok in re.split(r"[,\n;]", bricks_raw):
+        tok = tok.strip().strip("`*-•0123456789. ").lower()
+        tok = re.split(r"\s|\(|:|—|-{2}", tok)[0].strip("`")
+        if tok and tok not in bricks:
+            bricks.append(tok)
+    invented = [b for b in bricks if b not in CATALOG]
+    known = [b for b in bricks if b in CATALOG]
+    # recall: core slots covered; precision: known bricks that fill a slot (first per slot counts)
+    covered, useful = 0, 0
+    for slot in item["core"]:
+        hits = [b for b in known if b in slot]
+        if hits:
+            covered += 1
+            useful += 1
+    recall = covered / len(item["core"])
+    precision = useful / len(known) if known else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    wm = re.search(r"WIRING:\s*(.+?)(?=\n\s*REJECTED:|\Z)", text_clean, flags=re.S | re.I)
+    wiring = (wm.group(1) if wm else "").lower()
+    # wiring: core slots named in wiring, in expected relative order
+    positions = []
+    for slot in item["core"]:
+        ps = [wiring.find(b) for b in slot if wiring.find(b) >= 0]
+        positions.append(min(ps) if ps else -1)
+    present = [p for p in positions if p >= 0]
+    coverage = len(present) / len(item["core"])
+    pairs = [(positions[i], positions[j]) for i in range(len(positions))
+             for j in range(i + 1, len(positions)) if positions[i] >= 0 and positions[j] >= 0]
+    order = (sum(1 for a, b in pairs if a < b) / len(pairs)) if pairs else (1.0 if present else 0.0)
+    wiring_score = coverage * (0.5 + 0.5 * order)
+    rm = re.search(r"REJECTED:\s*(.+)", text_clean, flags=re.S | re.I)
+    rejected_text = (rm.group(1) if rm else "").lower()
+    rejected_ok = any(r in rejected_text for r in item["rejected"]) and \
+        not any(r in known for r in item["rejected"] if r in rejected_text)
+    fmt = 1.0 if (m and wm and rm and not invented and len(known) <= len(item["core"]) + 1) else 0.0
+    total = round(5 * f1 + 3 * wiring_score + (1 if rejected_ok else 0) + fmt, 2)
+    return dict(bricks=bricks, invented=invented, precision=round(precision, 3),
+                recall=round(recall, 3), f1=round(f1, 3), wiring=round(wiring_score, 3),
+                rejected_ok=bool(rejected_ok), format_ok=bool(fmt), total=total)
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "0.6b"
+    cond_filter = sys.argv[2] if len(sys.argv) > 2 else None
+    items = json.loads((D/"prompts.json").read_text())
+    if cond_filter:
+        items = [i for i in items if i["cond"] == cond_filter]
+    results = []
+    for it in items:
+        t0 = time.time()
+        try:
+            if mode == "0.6b":
+                text, usage = chat_06b(it["prompt"])
+            else:
+                text, usage = chat_ollama(it["prompt"], mode)
+            err = None
+        except Exception as e:
+            text, usage, err = "", {}, repr(e)
+        s = score(it, text)
+        rec = dict(model=mode, task=it["task"], cond=it["cond"], seconds=round(time.time()-t0, 1),
+                   usage=usage, error=err, **s, output=text)
+        results.append(rec)
+        print(f"{it['cond']:24s} {it['task']:26s} total={s['total']:5.2f} P={s['precision']:.2f} "
+              f"R={s['recall']:.2f} wire={s['wiring']:.2f} rej={int(s['rejected_ok'])} "
+              f"bricks={len(s['bricks'])} {rec['seconds']}s", flush=True)
+        (D/f"results-{mode.replace(':','_').replace('/','_')}.json").write_text(json.dumps(results, indent=1))
+    print("DONE", len(results))
+
+if __name__ == "__main__":
+    main()

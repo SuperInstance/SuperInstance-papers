@@ -61,6 +61,80 @@ Defines a third layer of an agent's processing by locus, latency and function: e
 - Definitions 16–17, Propositions 12–15: the predictive attestation — the forward-looking counterpart of the receipt
 - Definitions 18–20, Propositions 16–18: the two-test conformance requirement (forecast-relative and specification-relative)
 
+## Constraint-Native Programme (consolidated 2026-12-27)
+
+The constraint-native papers programme — *declare the budget, put the feasible set in the construction, count refusals* — is consolidated here under `constraint-native/`, with each paper's full tree intact: proposal, experiment package, results and adversarial reviews. Programme home: `constraint-native/README.md`. It also continues to live in its own repo, [constraint-native-papers](https://github.com/SuperInstance/constraint-native-papers).
+
+### 6. Constraint-Native Computation (Umbrella)
+**File:** `constraint-native/papers/01-constraint-native/PAPER.md`
+
+The frame for the whole programme: budget, law and floor as one construction across allocation, sensing, training and decisions — feasible by construction, with refusals counted as the primary signal.
+
+### 7. Snap-on-Time
+**File:** `constraint-native/papers/02-snap-on-time/PAPER.md`
+
+Decide, sample and check at boundary crossings instead of at a fixed rate; where it wins (bursty worlds, level-triggered tells) and where it loses (uniform, smooth worlds).
+
+### 8. Splat Weave
+**File:** `constraint-native/papers/03-splat-weave/PAPER.md`
+
+Mass budget, error countdown (t-minus), origin frames and snap woven into one dynamic Gaussian-splat pipeline, measured at equal bytes and equal updates.
+
+### 9. Constraint-Native Models
+**File:** `constraint-native/papers/04-constraint-native-models/PAPER.md`
+
+The umbrella frame applied to models themselves: LiquidAI state ledgers, liquid dynamics, diffusion projection and proof-carrying decisions.
+
+### 10. Anytime-Valid Fleets
+**File:** `constraint-native/papers/05-anytime-valid-fleets/PAPER.md`
+
+E-process monitoring for agent fleets: peek continuously, stay valid, carry the proof — with a shared family false-alarm budget and budget-typed stopping.
+
+### 11. Greenhorn Bootstrapping
+**File:** `constraint-native/papers/06-greenhorn/PAPER.md`
+
+Progressive disclosure works for minimal agents only when the disclosed unit is an assembly recipe chosen by deterministic code, not a document chosen by a model.
+
+### 12. freecps on GPU, Including the I4 Negative
+**File:** `constraint-native/papers/07-freecps-gpu/PAPER.md`
+
+Exact Wick enumeration shows the I4 bias claim is false for this ensemble, not merely under-budgeted; the reduced pipeline without Haar QR runs 2.5–3.7× faster.
+
+### 13. Constraint-Native Edge Sensing on ESP32-Class Hardware
+**File:** `constraint-native/papers/08-esp32-constraint/PAPER.md`
+
+Deadband, snap and ledger pipelines for CSI sensing and low-bandwidth linking on ESP32-class hardware; seed stage, with host-simulation results and an on-device ladder still owed.
+
+### 14. Exact Training
+**File:** `constraint-native/papers/09-exact-training/README.md`
+
+Training on exact integer lattices: bit-identical runs across x86 and ARM, counted refusals, and the Adam second-moment underflow wall found and fixed in the Q2 experiment.
+
+### 15. Seeded Logic
+**File:** `constraint-native/papers/10-seeded-logic/README.md`
+
+The seed as a constraint object; seed-picking as a learned, budgeted, refusal-counted skill that improves season over season only when the seed space has real geometry.
+
+### 16. Tiny Companion Models
+**File:** `constraint-native/papers/11-tiny-companions/PROPOSAL.md`
+
+Small constraint-holding, t-minus-native shadow models that check a big model's proposed moves before they commit and refuse with certificates; seed proposal with a working toy prototype.
+
+### 17. Deeper Wonder: The Feasible Set Is Not the Declared Set
+**File:** `constraint-native/DEEPER-WONDER.md`
+
+Refusal trajectories, four drift mechanisms, and memory as the least audited constraint in any constraint-native system — with counterweights and a wipe test.
+
+### 18. Polyformal Review Lens
+**File:** `constraint-native/POLYFORMAL-REVIEW-LENS.md`
+
+A review checklist that reinvents the programme's ideas in distant languages and traditions, exposing what the home formalism hides; candidate primitives from twelve traditions.
+
+### 19. Open Questions — Master Index
+**File:** `constraint-native/OPEN-QUESTIONS.md`
+
+Every open question across the programme, per paper and cross-cutting, each stated with the experiment or kill criterion that would settle it.
+
 ## Repositories Analyzed
 
 How the proofs reach the fleet — each paper draws on repos that implement its math:

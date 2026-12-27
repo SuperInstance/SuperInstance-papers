@@ -1,0 +1,94 @@
+[
+ {
+  "model": "0.6b",
+  "task": "N1",
+  "cond": "reject+hint",
+  "oracle": null,
+  "chosen": null,
+  "verdict": "REJECT",
+  "seconds": 5.6,
+  "usage": {
+   "completion_tokens": 278,
+   "prompt_tokens": 1220,
+   "total_tokens": 1498,
+   "prompt_tokens_details": {
+    "cached_tokens": 1029
+   }
+  },
+  "error": null,
+  "bricks": [],
+  "invented": [],
+  "total": null,
+  "note": "nomatch-qualitative",
+  "output": "BRICKS: conservation-core, deadband-filter, deadband-primitive, flux-vm-core, entropy-codec, spectral-gap, certified-spectral-gap, sensor-geometry, splat-lattice, bayesopt-core, proof-carrying-decision, evolving-state-ledger, constraint-diffusion\n\nWIRING: \n1. conservation-core: receives recorded harbour radio calls, hands on to label who spoke when\n2. deadband-filter: holds last sent value, sends only when change exceeds deadband\n3. deadband-primitive: single deadband decision primitive, pending registry\n4. flux-vm-core: fuel-metered bytecode VM core\n5. entropy-codec: Huffman/LZ coding choice by measured entropy\n6. spectral-gap: spectral gap / lambda2 estimate for graphs\n7. certified-spectral-gap: certified interval for lambda2\n8. sensor-geometry: exact-integer sensor geometry, quantization\n9. splat-lattice: gaussian splat lattice, mass-budget pruning\n10. bayesopt-core: gaussian-process bayesian optimization\n11. proof-carrying-decision: decision with checkable certificate\n12. evolving-state-ledger: append-only evolving state ledger\n13. constraint-diffusion: diffusion under constraints, refusal on violation\n\nREJECTED: none."
+ },
+ {
+  "model": "0.6b",
+  "task": "N2",
+  "cond": "reject+hint",
+  "oracle": null,
+  "chosen": null,
+  "verdict": "REJECT",
+  "seconds": 2.7,
+  "usage": {
+   "completion_tokens": 67,
+   "prompt_tokens": 1225,
+   "total_tokens": 1292,
+   "prompt_tokens_details": {
+    "cached_tokens": 1122
+   }
+  },
+  "error": null,
+  "bricks": [],
+  "invented": [],
+  "total": null,
+  "note": "nomatch-qualitative",
+  "output": "BRICKS: conservation-core, flux-vm-core, entropy-codec, spectral-gap, certified-spectral-gap\n\nWIRING:\n1. conservation-core: ledger audit: total in = total out + drift, exact gap\n2. flux-vm-core: fuel-metered bytecode VM core\n\nREJECTED: none"
+ },
+ {
+  "model": "0.6b",
+  "task": "N3",
+  "cond": "reject+hint",
+  "oracle": null,
+  "chosen": null,
+  "verdict": "REJECT",
+  "seconds": 4.5,
+  "usage": {
+   "completion_tokens": 199,
+   "prompt_tokens": 1217,
+   "total_tokens": 1416,
+   "prompt_tokens_details": {
+    "cached_tokens": 1088
+   }
+  },
+  "error": null,
+  "bricks": [],
+  "invented": [],
+  "total": null,
+  "note": "nomatch-qualitative",
+  "output": "BRICKS: conservation-core, deadband-filter, deadband-primitive, fuel-meter, entropy-codec, flux-vm-core, spectral-gap, certified-spectral-gap\nWIRING: \n1. conservation-core: receives ledger audit, hands on total in = total out + drift, exact gap\n2. deadband-filter: receives last sent value, hands on hold last sent value\n3. deadband-primitive: receives deadband decision primitive, hands on pending registry\n4. fuel-meter: receives budget counter, hands on spend/refund\n5. entropy-codec: receives Huffman/LZ coding choice, hands on measured entropy\n6. flux-vm-core: receives fuel-metered bytecode VM core, hands on budget counter\n7. spectral-gap: receives spectral gap / lambda2 estimate, hands on certified interval\n8. certified-spectral-gap: receives certified interval for lambda2, hands on lambda2 estimate\nREJECTED: invariant-flow"
+ },
+ {
+  "model": "0.6b",
+  "task": "N4",
+  "cond": "reject+hint",
+  "oracle": null,
+  "chosen": null,
+  "verdict": "REJECT",
+  "seconds": 3.3,
+  "usage": {
+   "completion_tokens": 111,
+   "prompt_tokens": 1221,
+   "total_tokens": 1332,
+   "prompt_tokens_details": {
+    "cached_tokens": 1088
+   }
+  },
+  "error": null,
+  "bricks": [],
+  "invented": [],
+  "total": null,
+  "note": "nomatch-qualitative",
+  "output": "BRICKS: evolving-state-ledger, flux-vm-core, sensor-geometry, spectral-gap, certified-spectral-gap\n\nWIRING:  \n1. evolving-state-ledger: receives fuel-meter, hands on  \n2. flux-vm-core: receives fuel-meter, hands on  \n3. sensor-geometry: receives sensor-geometry, hands on  \n4. spectral-gap: receives certified-spectral-gap, hands on  \n\nREJECTED: escrow-budget \u2014 when_NOT_to_use: \"not single-agent loop budget\"."
+ }
+]

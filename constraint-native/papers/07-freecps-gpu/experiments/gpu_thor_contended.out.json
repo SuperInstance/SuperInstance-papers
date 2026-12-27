@@ -1,0 +1,58 @@
+98 %
+{
+ "device": "NVIDIA Thor",
+ "rows": [
+  {
+   "full_mean_m2_m4_m6": [
+    2.00182,
+    7.01055,
+    30.05404
+   ],
+   "full_s_per_trial": 0.06994,
+   "n": 256,
+   "reduced_mean_m2_m4_m6": [
+    2.00155,
+    7.00626,
+    30.0269
+   ],
+   "reduced_s_per_trial": 0.01377,
+   "speedup_reduced": 5.08,
+   "trials": 32
+  },
+  {
+   "full_mean_m2_m4_m6": [
+    2.00093,
+    7.00253,
+    30.00515
+   ],
+   "full_s_per_trial": 0.33562,
+   "n": 512,
+   "reduced_mean_m2_m4_m6": [
+    1.99861,
+    6.991,
+    29.94864
+   ],
+   "reduced_s_per_trial": 0.10791,
+   "speedup_reduced": 3.11,
+   "trials": 16
+  },
+  {
+   "full_mean_m2_m4_m6": [
+    2.00263,
+    7.01793,
+    30.10521
+   ],
+   "full_s_per_trial": 2.12957,
+   "n": 1024,
+   "reduced_mean_m2_m4_m6": [
+    1.99924,
+    6.99321,
+    29.95617
+   ],
+   "reduced_s_per_trial": 0.91587,
+   "speedup_reduced": 2.33,
+   "trials": 4
+  }
+ ],
+ "torch": "2.11.0"
+}

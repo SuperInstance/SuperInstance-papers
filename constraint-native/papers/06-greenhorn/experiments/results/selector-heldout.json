@@ -1,0 +1,527 @@
+{
+ "match": [
+  {
+   "id": "H01",
+   "oracle": "01",
+   "top3": [
+    "01",
+    "14",
+    "09"
+   ],
+   "scores": [
+    0.3318,
+    0.1103,
+    0.1054
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.2215,
+   "uncovered": [
+    "A harbour tide-gate controller updates its gate state in a loop. The total water volume it accounts for must stay exactly conserved, it should stay asleep through readings that barely moved"
+   ],
+   "routed_rejected": "sensor-geometry",
+   "chosen_bricks": [
+    "deadband-primitive",
+    "invariant-flow",
+    "evolving-state-ledger"
+   ]
+  },
+  {
+   "id": "H02",
+   "oracle": "02",
+   "top3": [
+    "02",
+    "12",
+    "14"
+   ],
+   "scores": [
+    0.3495,
+    0.1387,
+    0.085
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.2108,
+   "uncovered": [
+    "A research lead hands portions of one shared compute allowance to three helper programs. Helpers may crash and retry, the network may split for an hour",
+    "a helper may report completion twice",
+    "the allowance must still never be spent beyond its total"
+   ],
+   "routed_rejected": "fuel-meter",
+   "chosen_bricks": [
+    "escrow-budget",
+    "escrow-crdt",
+    "conservation-core"
+   ]
+  },
+  {
+   "id": "H03",
+   "oracle": "03",
+   "top3": [
+    "03",
+    "13",
+    "10"
+   ],
+   "scores": [
+    0.1839,
+    0.0861,
+    0.0576
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.0978,
+   "uncovered": [
+    "A clinic dashboard watches incoming trial outcomes and re-tests dozens of candidate effects after every single patient arrives. It must be allowed to stop the moment evidence is decisive while keeping its false-discovery risk honest despite all that repeated looking."
+   ],
+   "routed_rejected": "deadband-primitive",
+   "chosen_bricks": [
+    "e-process",
+    "seqe-guard",
+    "proof-carrying-decision"
+   ]
+  },
+  {
+   "id": "H04",
+   "oracle": "04",
+   "top3": [
+    "04",
+    "10",
+    "12"
+   ],
+   "scores": [
+    0.0945,
+    0.0902,
+    0.0891
+   ],
+   "verdict": "REJECT",
+   "margin": 0.0043,
+   "uncovered": [
+    "A buoy on a satellite link should radio home only when its measurements actually shifted, work out how much information its message stream genuinely carries"
+   ],
+   "routed_rejected": "proof-carrying-decision",
+   "chosen_bricks": [
+    "harmonic-entropy",
+    "entropy-codec",
+    "deadband-filter"
+   ]
+  },
+  {
+   "id": "H05",
+   "oracle": "05",
+   "top3": [
+    "05",
+    "11",
+    "03"
+   ],
+   "scores": [
+    0.2266,
+    0.1734,
+    0.0709
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.0532,
+   "uncovered": [
+    "A warehouse transforms inventory records through several stages. Declare the starting total, run every stage",
+    "afterwards show that what came out plus the exact discrepancy equals what went in",
+    "the checking process itself gets a strict allowance it may not exceed"
+   ],
+   "routed_rejected": "escrow-budget",
+   "chosen_bricks": [
+    "conservation-core",
+    "fuel-meter"
+   ]
+  },
+  {
+   "id": "H06",
+   "oracle": "06",
+   "top3": [
+    "06",
+    "15",
+    "14"
+   ],
+   "scores": [
+    0.1116,
+    0.1018,
+    0.0698
+   ],
+   "verdict": "REJECT",
+   "margin": 0.0098,
+   "uncovered": [
+    "Twelve harbour buoys gossip readings to neighbours. Decide whether news spreads through this network quickly enough",
+    "produce evidence about the spreading rate that an outside auditor can independently re-verify rather than taking our word for it"
+   ],
+   "routed_rejected": "deadband-primitive",
+   "chosen_bricks": [
+    "spectral-gap",
+    "spectral-gap-cert",
+    "conservation-core"
+   ]
+  },
+  {
+   "id": "H07",
+   "oracle": "07",
+   "top3": [
+    "07",
+    "03",
+    "15"
+   ],
+   "scores": [
+    0.2402,
+    0.0687,
+    0.0647
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.1715,
+   "uncovered": [
+    "A handheld compass unit integrates many small heading and tilt steps over a whole season. Its orientation length must not slowly drift away from one, the arithmetic should be exact whole-number work",
+    "running out of numeric room must surface as an explicit error"
+   ],
+   "routed_rejected": "si-homomorphic-hash",
+   "chosen_bricks": [
+    "sensor-geometry",
+    "gaussian-eisenstein"
+   ]
+  },
+  {
+   "id": "H08",
+   "oracle": "08",
+   "top3": [
+    "08",
+    "14",
+    "01"
+   ],
+   "scores": [
+    0.1643,
+    0.1348,
+    0.078
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.0295,
+   "uncovered": [
+    "minor wobbles should not be reported"
+   ],
+   "routed_rejected": "evolving-state-ledger",
+   "chosen_bricks": [
+    "sensor-geometry",
+    "deadband-filter"
+   ]
+  },
+  {
+   "id": "H09",
+   "oracle": "09",
+   "top3": [
+    "09",
+    "10",
+    "07"
+   ],
+   "scores": [
+    0.4217,
+    0.0685,
+    0.0457
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.3532,
+   "uncovered": [
+    "make the same input always produce the same cut"
+   ],
+   "routed_rejected": "proof-carrying-decision",
+   "chosen_bricks": [
+    "splat-lattice",
+    "conservation-core"
+   ]
+  },
+  {
+   "id": "H10",
+   "oracle": "10",
+   "top3": [
+    "10",
+    "04",
+    "13"
+   ],
+   "scores": [
+    0.397,
+    0.1818,
+    0.0864
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.2152,
+   "uncovered": [
+    "if the archive is too small to estimate from, say so instead of guessing"
+   ],
+   "routed_rejected": "evolving-state-ledger",
+   "chosen_bricks": [
+    "entropy-codec",
+    "entropy-estimators",
+    "harmonic-entropy"
+   ]
+  },
+  {
+   "id": "H11",
+   "oracle": "11",
+   "top3": [
+    "11",
+    "03",
+    "14"
+   ],
+   "scores": [
+    0.2576,
+    0.0967,
+    0.046
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.1609,
+   "uncovered": [
+    "A library ingests short knowledge cards from many contributors. Each card must be checked, rated, checked for duplicates",
+    "filed, while its identity and where it came from stay attached to it through every stage"
+   ],
+   "routed_rejected": "west-african-math",
+   "chosen_bricks": [
+    "plato-tile-core"
+   ]
+  },
+  {
+   "id": "H12",
+   "oracle": "12",
+   "top3": [
+    "12",
+    "05",
+    "03"
+   ],
+   "scores": [
+    0.2398,
+    0.0484,
+    0.045
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.1914,
+   "uncovered": [
+    "the program must be stopped rather than allowed to run past what it was given"
+   ],
+   "routed_rejected": "escrow-budget",
+   "chosen_bricks": [
+    "flux-vm-core",
+    "fuel-meter"
+   ]
+  },
+  {
+   "id": "H13",
+   "oracle": "13",
+   "top3": [
+    "13",
+    "08",
+    "04"
+   ],
+   "scores": [
+    0.2554,
+    0.0965,
+    0.0509
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.1589,
+   "uncovered": [
+    "Two lookout posts report compass directions toward a vessel. Estimate where the vessel is only if the geometry of those direction lines actually pins it down",
+    "when it does not, return an explicit refusal with the uncertainty instead of a made-up point"
+   ],
+   "routed_rejected": "sensor-geometry",
+   "chosen_bricks": [
+    "bearing-uncertainty",
+    "e-process"
+   ]
+  },
+  {
+   "id": "H14",
+   "oracle": "14",
+   "top3": [
+    "14",
+    "04",
+    "01"
+   ],
+   "scores": [
+    0.4241,
+    0.0787,
+    0.0637
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.3454,
+   "uncovered": [
+    "stay within its looking allowance"
+   ],
+   "routed_rejected": "escrow-budget",
+   "chosen_bricks": [
+    "agent-perception",
+    "deadband-filter",
+    "fuel-meter"
+   ]
+  },
+  {
+   "id": "H15",
+   "oracle": "15",
+   "top3": [
+    "15",
+    "10",
+    "01"
+   ],
+   "scores": [
+    0.4181,
+    0.0349,
+    0.0344
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.3832,
+   "uncovered": [
+    "Three committees rank harbour projects and their pairwise preferences go in a circle: A over B, B over C, C over A. Before anyone runs a voting protocol, measure how much of this disagreement is a genuine cycle that no assignment of scores could explain."
+   ],
+   "routed_rejected": "conservation-core",
+   "chosen_bricks": [
+    "obstruction-consensus",
+    "spectral-gap"
+   ]
+  }
+ ],
+ "traps": [
+  {
+   "id": "X1",
+   "oracle": "14",
+   "top3": [
+    "08",
+    "14",
+    "02"
+   ],
+   "scores": [
+    0.4619,
+    0.1899,
+    0.0878
+   ],
+   "verdict": "PARTIAL",
+   "margin": 0.272,
+   "uncovered": [
+    "A sensor-equipped agent samples a fish hold and each sample costs from a fixed budget. The hard part is not taking samples but deciding when a sample is worth paying for: skip while readings sit inside a quiet band, sample at once when a tell snaps",
+    "force a sample before the last picture goes stale"
+   ],
+   "routed_rejected": "deadband-primitive",
+   "chosen_bricks": [
+    "sensor-geometry",
+    "deadband-filter"
+   ]
+  },
+  {
+   "id": "X2",
+   "oracle": "15",
+   "top3": [
+    "15",
+    "06",
+    "11"
+   ],
+   "scores": [
+    0.3954,
+    0.1045,
+    0.0585
+   ],
+   "verdict": "ACCEPT",
+   "margin": 0.2909,
+   "uncovered": [],
+   "routed_rejected": "conservation-core",
+   "chosen_bricks": [
+    "obstruction-consensus",
+    "spectral-gap"
+   ]
+  }
+ ],
+ "nomatch": [
+  {
+   "id": "N1",
+   "oracle": null,
+   "top3": [
+    "10",
+    "07",
+    "01"
+   ],
+   "scores": [
+    0.0528,
+    0.0149,
+    0.0
+   ],
+   "verdict": "REJECT",
+   "margin": 0.0379,
+   "uncovered": [
+    "Transcribe a folder of recorded harbour radio calls into text and label who spoke when."
+   ],
+   "routed_rejected": "conservation-core",
+   "chosen_bricks": [
+    "entropy-codec",
+    "entropy-estimators",
+    "harmonic-entropy"
+   ]
+  },
+  {
+   "id": "N2",
+   "oracle": null,
+   "top3": [
+    "08",
+    "06",
+    "05"
+   ],
+   "scores": [
+    0.0457,
+    0.0285,
+    0.0169
+   ],
+   "verdict": "REJECT",
+   "margin": 0.0172,
+   "uncovered": [
+    "Lay out a printed tide calendar for next year with holidays, sunrise times",
+    "a photograph on each page"
+   ],
+   "routed_rejected": "conservation-core",
+   "chosen_bricks": [
+    "sensor-geometry",
+    "deadband-filter"
+   ]
+  },
+  {
+   "id": "N3",
+   "oracle": null,
+   "top3": [
+    "09",
+    "01",
+    "02"
+   ],
+   "scores": [
+    0.0926,
+    0.0,
+    0.0
+   ],
+   "verdict": "REJECT",
+   "margin": 0.0926,
+   "uncovered": [
+    "Translate a maintenance manual from English into Spanish, keeping the diagrams and page numbers aligned."
+   ],
+   "routed_rejected": "invariant-flow",
+   "chosen_bricks": [
+    "splat-lattice",
+    "conservation-core"
+   ]
+  },
+  {
+   "id": "N4",
+   "oracle": null,
+   "top3": [
+    "08",
+    "05",
+    "12"
+   ],
+   "scores": [
+    0.0739,
+    0.028,
+    0.0245
+   ],
+   "verdict": "REJECT",
+   "margin": 0.0459,
+   "uncovered": [
+    "Book ferry tickets and a hotel for four people travelling to a conference next month within a travel allowance."
+   ],
+   "routed_rejected": "escrow-budget",
+   "chosen_bricks": [
+    "sensor-geometry",
+    "deadband-filter"
+   ]
+  }
+ ]
+}

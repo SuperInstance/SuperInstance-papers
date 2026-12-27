@@ -1,0 +1,122 @@
+{
+  "lfm": {
+    "conv_layers": 30,
+    "total_layers": 40,
+    "conv_state_bytes": 368640,
+    "kv_bytes_per_token": 20480,
+    "kv_bytes_128k": 2684354560
+  },
+  "ledger": {
+    "seed7": {
+      "final_norm": 0.9486832980505141,
+      "unconstrained_norm": 200.20695108595658,
+      "cosine": 0.9920457062176076,
+      "writes": 12991,
+      "projected": 12880
+    },
+    "seed8": {
+      "final_norm": 0.9486832980505131,
+      "unconstrained_norm": 200.03864067374352,
+      "cosine": 0.9922038466619221,
+      "writes": 13021,
+      "projected": 12909
+    },
+    "seed9": {
+      "final_norm": 0.9486832980505139,
+      "unconstrained_norm": 200.21826934557706,
+      "cosine": 0.9936997294583466,
+      "writes": 13021,
+      "projected": 12903
+    }
+  },
+  "ledger_drop_deadband_seed7": {
+    "final_norm": 0.9486832980505132,
+    "unconstrained_norm": 200.20695108595658,
+    "cosine": 0.7679639916221466,
+    "writes": 1978,
+    "projected": 1295
+  },
+  "ledger_no_deadband_seed7": {
+    "final_norm": 0.9486832980505139,
+    "unconstrained_norm": 200.20695108595658,
+    "cosine": 0.9919460762934288,
+    "writes": 100000,
+    "projected": 99159
+  },
+  "liquid": {
+    "euler": {
+      "final_H": 3439.794158594593,
+      "max_drift_sampled": 3428.3947616313117,
+      "inflation_vs_C": 429.9742698243241
+    },
+    "cayley": {
+      "final_H": 7.999999999999829,
+      "max_drift_sampled": 2.6645352591003757e-13,
+      "inflation_vs_C": 0.9999999999999786
+    },
+    "rk4_projected": {
+      "final_H": 8.000000000000005,
+      "max_drift_sampled": 5.329070518200751e-15,
+      "inflation_vs_C": 1.0000000000000007
+    },
+    "unconstrained_euler": {
+      "final_H": 8.802394012216785,
+      "max_drift_sampled": 14.247207915776553,
+      "inflation_vs_C": 1.1002992515270982
+    }
+  },
+  "diffusion": {
+    "unconstrained": {
+      "mean_mass_drift": 0.01939505900728573,
+      "mean_endpoint_err": 0.02645686677086548,
+      "nonconverged_inner": 0,
+      "violation_rate": 1.0
+    },
+    "project_each_step": {
+      "mean_mass_drift": 2.3499720687899147e-16,
+      "mean_endpoint_err": 0.017836317265761847,
+      "nonconverged_inner": 0,
+      "violation_rate": 0.0
+    },
+    "penalty_lam1": {
+      "mean_mass_drift": 0.000977441149535585,
+      "mean_endpoint_err": 0.021173479272722076,
+      "nonconverged_inner": 0,
+      "violation_rate": 1.0
+    },
+    "iterate_projection": {
+      "mean_mass_drift": 0.00010228290390664197,
+      "mean_endpoint_err": 0.07989032823954563,
+      "nonconverged_inner": 5956,
+      "violation_rate": 1.0
+    }
+  },
+  "decision": {
+    "kkt": {
+      "mean_payoff": 33.30232388062975,
+      "regret_vs_oracle": 0.8838049248930631,
+      "violation_rate": 0.0,
+      "mean_violation_mag": 1.0864198429771931e-14
+    },
+    "penalty_lam1": {
+      "mean_payoff": 33.33349579416976,
+      "regret_vs_oracle": 0.8526330113530562,
+      "violation_rate": 0.39975,
+      "mean_violation_mag": 0.014972599643090721
+    },
+    "penalty_lam01": {
+      "mean_payoff": 33.3420820537929,
+      "regret_vs_oracle": 0.8440467517299126,
+      "violation_rate": 0.39975,
+      "mean_violation_mag": 0.13152722773678324
+    },
+    "unconstrained": {
+      "mean_payoff": 32.95053622773458,
+      "regret_vs_oracle": 1.235592577788232,
+      "violation_rate": 0.98725,
+      "mean_violation_mag": 17.388642136988242
+    },
+    "oracle_mean_payoff": 34.18612880552281,
+    "python_verify_us_per_cert_n8": 19.638535900048737
+  }
+}

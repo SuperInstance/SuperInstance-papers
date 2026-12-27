@@ -1,0 +1,18 @@
+{
+ "lattice": {
+  "sec": 0.043,
+  "loss": 5.988169571995527e-06,
+  "checksum": "bf90598496366e1a",
+  "applied": 0,
+  "refused": 0,
+  "max_digits": 6
+ },
+ "lattice_deadband": {
+  "sec": 0.042,
+  "loss": 5.988169571995527e-06,
+  "checksum": "bf90598496366e1a",
+  "applied": 2394,
+  "refused": 6,
+  "max_digits": 6
+ }
+}

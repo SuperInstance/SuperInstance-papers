@@ -1,0 +1,10 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+spent 100
+single_spend: OK
+double_spend: compile failed as claimed
+error[E0382]: use of moved value: `b`
+error[E0382]: use of moved value: `b`
+ --> double_spend.rs:4:68
+  |
+4 | fn main() { let b = Budget(100); println!("{} {}", spend(b), spend(b)); }
+  |                 -                                        -         ^ value used here after move

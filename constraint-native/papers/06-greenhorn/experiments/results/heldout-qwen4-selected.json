@@ -1,0 +1,468 @@
+[
+ {
+  "model": "qwen4",
+  "task": "H01",
+  "cond": "selected",
+  "oracle": "01",
+  "chosen": "01",
+  "verdict": "PARTIAL",
+  "seconds": 34.1,
+  "usage": {
+   "prompt_tokens": 1898,
+   "completion_tokens": 230
+  },
+  "error": null,
+  "bricks": [
+   "conservation-core",
+   "deadband-filter",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 0.667,
+  "recall": 0.667,
+  "f1": 0.667,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 5.33,
+  "output": "BRICKS: conservation-core, deadband-filter, evolving-state-ledger\n\nWIRING:\n1. **conservation-core** receives the total water volume ledger (inflow and outflow events); it audits that total_in = total_out + drift and reports the exact gap, guaranteeing the volume accounting never silently diverges.\n2. **deadband-filter** receives each raw tide-gate sensor reading; it holds the last committed value and only passes through a reading when the change exceeds the deadband threshold, keeping the controller asleep through negligible fluctuations.\n3. **evolving-state-ledger** receives each committed gate-state vector (only those that survive the deadband filter); it appends every write to a permanent, append-only record for full auditability.\n\nREJECTED: **invariant-flow** \u2014 its when_NOT_to_use says \"not for unconstrained optimization,\" but more critically the task does not require projecting a state vector onto a constraint manifold at each integration step; conservation-core already enforces the exact conservation invariant at the accounting level, making invariant-flow's tangent-projection machinery unnecessary overhead for this job."
+ },
+ {
+  "model": "qwen4",
+  "task": "H02",
+  "cond": "selected",
+  "oracle": "02",
+  "chosen": "02",
+  "verdict": "PARTIAL",
+  "seconds": 17.2,
+  "usage": {
+   "prompt_tokens": 1893,
+   "completion_tokens": 293
+  },
+  "error": null,
+  "bricks": [
+   "escrow-budget",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 10.0,
+  "output": "BRICKS: escrow-budget, conservation-core\n\nWIRING:\n1. **escrow-budget** \u2014 Instantiate a ledger with the total compute allowance (e.g., 10 000 units) owned by the research lead. Register the three helper programs as agents. The lead calls `reserve` to carve out sub-budgets for each helper; each helper calls `sub_reserve` if it needs to further delegate. Helpers call `settle` on completion. Idempotent settle and CRDT merge handle crash-retry and partition recovery without double-spend. The ledger hands its spent/held totals to conservation-core for independent audit.\n2. **conservation-core** \u2014 Receives the final spent and held balances from escrow-budget. It asserts the conservation law `total_in = total_out + drift` (i.e., spent + held == allowance). If any partition merge or retry caused an accounting gap, the audit fails loudly. It does not decide actions; it only certifies that the invariant holds.\n\nREJECTED: **fuel-meter** \u2014 its `when_NOT_to_use` says \"not single-agent loop budget\" is fine, but the real disqualifier is that it is a single-process counter with no concept of delegated sub-budgets, CRDT merge for partitions, or idempotent settle for duplicate completions. It cannot represent escrowed grants across multiple agents that may crash and retry."
+ },
+ {
+  "model": "qwen4",
+  "task": "H03",
+  "cond": "selected",
+  "oracle": "03",
+  "chosen": "03",
+  "verdict": "PARTIAL",
+  "seconds": 19.4,
+  "usage": {
+   "prompt_tokens": 1971,
+   "completion_tokens": 343
+  },
+  "error": null,
+  "bricks": [
+   "e-process",
+   "seqe-guard",
+   "proof-carrying-decision"
+  ],
+  "invented": [
+   "seqe-guard"
+  ],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": false,
+  "total": 9.0,
+  "output": "BRICKS: e-process, seqe-guard, proof-carrying-decision\n\nWIRING:\n1. **e-process** receives each incoming trial outcome (Bernoulli observation in [0,1]) via `MeanTest::observe`; it accumulates an e-value that is valid under any stopping time, so peeking after every patient does not inflate Type-I error. It hands the current e-value to the monitor.\n2. **e-process** `Monitor` receives the e-value after every observation; it applies the chosen alpha-spending rule and emits `Verdict::Reject { at }` the instant evidence crosses the threshold, enabling early stopping without error inflation. It hands the stopping index and e-value downstream.\n3. **seqe-guard** receives the sequence of p-values (or e-value-derived decisions) across all dozens of hypotheses; it calibrates them (e.g., `Calibrator::Kappa`) and maintains a running bound on the false discovery proportion. It hands the FDP upper bound and discovery count to the certificate.\n4. **proof-carrying-decision** receives the FDP bound, discovery count, and budget spec; it issues a `Certificate` that a downstream verifier can independently check, making the \"we stopped and we are honest about FDR\" claim auditable without trusting the dashboard's own arithmetic.\n\nREJECTED: **ternary-entropy** \u2014 its `when_NOT_to_use` says \"not general alphabet; no smoothing,\" and the clinic's outcomes are continuous or binary (not a ternary \u00b11/0/+1 distribution), so it cannot measure the divergence needed to detect a shift in trial rates."
+ },
+ {
+  "model": "qwen4",
+  "task": "H04",
+  "cond": "selected",
+  "oracle": "04",
+  "chosen": null,
+  "verdict": "REJECT",
+  "seconds": 11.9,
+  "usage": {
+   "prompt_tokens": 1190,
+   "completion_tokens": 238
+  },
+  "error": null,
+  "bricks": [
+   "deadband-filter",
+   "ternary-entropy",
+   "entropy-codec"
+  ],
+  "invented": [],
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 8.0,
+  "output": "BRICKS: deadband-filter, ternary-entropy, entropy-codec\n\nWIRING:\n1. **deadband-filter** receives raw buoy measurements; holds last sent value and emits only when change exceeds the deadband threshold \u2014 this is the \"radio home only when measurements actually shifted\" gate.\n2. **ternary-entropy** receives the ternary (+1/0/-1) stream of shift-direction events from deadband-filter (shifted-up, no-shift, shifted-down); computes entropy/divergence over a sliding trace to quantify how much information the message stream genuinely carries.\n3. **entropy-codec** receives the message payload and the measured entropy from ternary-entropy; selects Huffman vs LZ coding based on that measured entropy, so the coding wastefulness (redundancy ratio) is derived from observed statistics rather than assumed.\n\nREJECTED: **deadband-primitive** \u2014 its `when_NOT_to_use` says \"prefer deadband-filter if published dep required,\" and deadband-filter is canonical while deadband-primitive is experimental; no reason to take on experimental status when the canonical brick does the same job."
+ },
+ {
+  "model": "qwen4",
+  "task": "H05",
+  "cond": "selected",
+  "oracle": "05",
+  "chosen": "05",
+  "verdict": "PARTIAL",
+  "seconds": 11.6,
+  "usage": {
+   "prompt_tokens": 1698,
+   "completion_tokens": 203
+  },
+  "error": null,
+  "bricks": [
+   "conservation-core",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 0.5,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 8.5,
+  "output": "BRICKS: conservation-core, fuel-meter\n\nWIRING:\n1. **fuel-meter** \u2014 initialize with a strict allowance (the budget for the checking process itself); every audit operation charges against it and it refuses any overspend, enforcing the hard cap on the verification cost.\n2. **conservation-core** \u2014 create a `Ledger` seeded with the declared starting inventory totals; snapshot before running the warehouse transform stages; after all stages complete, call `audit` against the snapshot to prove `total_in == total_out + drift` with the exact gap reported; the audit call itself is charged to the fuel-meter so the checking process cannot exceed its allowance.\n\nREJECTED: **escrow-budget** \u2014 its `when_NOT_to_use` states \"not single-agent loop budget,\" and this task is a single-agent pipeline where one process both runs and audits; the escrow pattern is designed for delegated multi-agent scenarios where budget must be held apart from the agent that spends it."
+ },
+ {
+  "model": "qwen4",
+  "task": "H06",
+  "cond": "selected",
+  "oracle": "06",
+  "chosen": null,
+  "verdict": "REJECT",
+  "seconds": 17.8,
+  "usage": {
+   "prompt_tokens": 1189,
+   "completion_tokens": 346
+  },
+  "error": null,
+  "bricks": [
+   "ternary-core",
+   "e-process",
+   "proof-carrying-decision"
+  ],
+  "invented": [],
+  "precision": 0.333,
+  "recall": 0.333,
+  "f1": 0.333,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 3.67,
+  "output": "BRICKS: ternary-core, e-process, proof-carrying-decision\n\nWIRING:\n1. **ternary-core** receives each buoy's gossip event as a trit (+1 = positive reading, -1 = negative reading, 0 = no update). It maintains a sliding trace of the three-valued signal across the 12-buoy network and computes ternary entropy/divergence to detect whether the gossip distribution is shifting toward consensus (rapid spread) or stagnating (slow spread). It hands the observed trit sequence to e-process.\n\n2. **e-process** receives the trit sequence and runs an anytime-valid sequential test of the null hypothesis \"news does not spread faster than the minimum rate.\" Because it is peek-proof, the auditor can stop collection at any time without invalidating the p-value. It hands the resulting e-value / test statistic to proof-carrying-decision.\n\n3. **proof-carrying-decision** receives the e-process output and wraps the verdict (\"spreading rate is/isn't sufficient\") with a checkable certificate \u2014 the raw trit trace, the e-process parameters, and the decision rule \u2014 so an outside auditor can independently re-run the test and confirm the conclusion without trusting us.\n\nREJECTED: **spectral-gap** \u2014 considered because the second-smallest Laplacian eigenvalue (\u03bb\u2082) directly measures algebraic connectivity and thus gossip convergence speed. However, its `when_NOT_to_use` says \"not certified bounds,\" and the task explicitly demands evidence an auditor can independently re-verify rather than take our word for it. A spectral-gap estimate without certification cannot serve as auditable evidence."
+ },
+ {
+  "model": "qwen4",
+  "task": "H07",
+  "cond": "selected",
+  "oracle": "07",
+  "chosen": "07",
+  "verdict": "PARTIAL",
+  "seconds": 10.1,
+  "usage": {
+   "prompt_tokens": 1662,
+   "completion_tokens": 194
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "gaussian-eisenstein"
+  ],
+  "invented": [
+   "gaussian-eisenstein"
+  ],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 8.0,
+  "output": "BRICKS: sensor-geometry, gaussian-eisenstein\n\nWIRING:\n1. **sensor-geometry** receives raw integer heading/tilt increments from the compass; its exact-integer rotor arithmetic maintains orientation with zero norm drift (norm stays exactly 1 by construction). When numeric room is exhausted (overflow), it surfaces an explicit typed error rather than silently wrapping or drifting.\n2. **gaussian-eisenstein** receives the integer rotor components; it provides exact Gaussian-integer factorization and norm computation, guaranteeing that the multiplicative structure of the rotors is preserved without floating-point rounding. Overflow in the Eisenstein/Gaussian domain is likewise a typed error, not silent loss.\n\nREJECTED: **ternary-core** \u2014 its `when_NOT_to_use` states \"not arithmetic,\" which rules it out because the task demands exact whole-number arithmetic (rotor multiplication, norm preservation), not three-valued logic or consensus."
+ },
+ {
+  "model": "qwen4",
+  "task": "H08",
+  "cond": "selected",
+  "oracle": "08",
+  "chosen": "08",
+  "verdict": "PARTIAL",
+  "seconds": 12.2,
+  "usage": {
+   "prompt_tokens": 1616,
+   "completion_tokens": 214
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 10.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter\n\nWIRING:\n1. **sensor-geometry** receives the raw water-level reading and the gradation quantum (the marked interval height). It quantizes the reading, detects boundary crossings (Snapped outcomes), enforces the hard seasonal recording ceiling, and emits a `next_sample_hint` telling the system how long to sleep before the next expected boundary crossing \u2014 replacing the fixed-clock poll with event-driven wake.\n2. **deadband-filter** receives each snapped value from sensor-geometry and holds the last reported value, emitting a report only when the change exceeds the deadband threshold (set to suppress minor wobbles). It hands on only the filtered, report-worthy readings.\n\nREJECTED: **ternary-entropy** \u2014 its `when_NOT_to_use` says \"not general numerics,\" and a river gauge produces continuous-valued water levels, not a +1/0/\u22121 ternary distribution. It cannot handle the quantization or boundary-crossing logic needed here."
+ },
+ {
+  "model": "qwen4",
+  "task": "H09",
+  "cond": "selected",
+  "oracle": "09",
+  "chosen": "09",
+  "verdict": "PARTIAL",
+  "seconds": 11.7,
+  "usage": {
+   "prompt_tokens": 1714,
+   "completion_tokens": 202
+  },
+  "error": null,
+  "bricks": [
+   "splat-lattice",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: splat-lattice, conservation-core\n\nWIRING:\n1. **splat-lattice** receives the raw harbour scan splats (position, covariance, opacity). Compute `splat_mass` for each splat, then call `budget_select(&masses, max_count)` to deterministically select exactly `max_count` splats by highest visual mass. Output: pruned splat set.\n2. **conservation-core** receives the full input mass ledger and the pruned output mass ledger. It audits that `total_in = total_out + drift`, reporting the exact mass gap (dropped mass) so the caller can verify the cut is accounted for and deterministic.\n\nREJECTED: **plato-tile-core** \u2014 its `when_NOT_to_use` says \"not numeric signal processing,\" and Gaussian splat mass computation and budget selection is precisely a numeric signal-processing task (evaluating continuous-valued covariance/opacity to score and rank splats)."
+ },
+ {
+  "model": "qwen4",
+  "task": "H10",
+  "cond": "selected",
+  "oracle": "10",
+  "chosen": "10",
+  "verdict": "PARTIAL",
+  "seconds": 14.4,
+  "usage": {
+   "prompt_tokens": 1724,
+   "completion_tokens": 268
+  },
+  "error": null,
+  "bricks": [
+   "entropy-codec",
+   "e-process"
+  ],
+  "invented": [],
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1": 0.667,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 8.33,
+  "output": "BRICKS: entropy-codec, e-process\n\nWIRING:\n1. **entropy-codec** receives the raw log bytes; ranks available compression schemes by measured redundancy against the empirical symbol distribution; hands on the ranked list (codec name, bits-per-symbol, H0, redundancy) to step 2.\n2. **e-process** receives the per-symbol bit-cost sequence produced by entropy-codec's ranking; performs an anytime-valid sequential test to determine whether the sample size is sufficient for a trustworthy entropy estimate; if the test has not crossed the evidence threshold it refuses and emits \"archive too thin \u2014 collect more data\" instead of reporting a spurious winner; if it passes, it hands on a validated entropy estimate to step 3.\n3. **entropy-codec** (second call, or same call gated by step 2's verdict) receives the validated entropy estimate; selects the codec whose measured redundancy is lowest (least waste) and emits the final choice, or propagates the refusal from step 2.\n\nREJECTED: **ternary-entropy** \u2014 its `when_NOT_to_use` states \"not general alphabet\"; log files use a full byte alphabet, not a ternary {+1, 0, \u22121} distribution, so this part cannot measure their information content."
+ },
+ {
+  "model": "qwen4",
+  "task": "H11",
+  "cond": "selected",
+  "oracle": "11",
+  "chosen": "11",
+  "verdict": "PARTIAL",
+  "seconds": 10.7,
+  "usage": {
+   "prompt_tokens": 1521,
+   "completion_tokens": 203
+  },
+  "error": null,
+  "bricks": [
+   "plato-tile-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 10.0,
+  "output": "BRICKS: plato-tile-core\n\nWIRING:\n1. **plato-tile-core** \u2014 Ingest each incoming knowledge card as a `Tile` (carrying its identity string, content, source attribution, and version). The pipeline runs four stages in sequence: `Validate` checks structural integrity and required fields; `Score` rates the card (e.g., end-to-end quality); `Dedup` rejects exact/Jaccard duplicates against already-stored tiles; `Store` files the card. Identity and provenance fields travel on the `Tile` struct through every stage untouched.\n\nREJECTED: **evolving-state-ledger** \u2014 considered because it is an append-only ledger that could file cards with provenance, but its `when_NOT_to_use` (\"not a database\") rules it out here: the task requires a full validate\u2192score\u2192dedup\u2192store pipeline with identity preservation, which is exactly what the Tile Pipeline recipe provides in one coherent brick."
+ },
+ {
+  "model": "qwen4",
+  "task": "H12",
+  "cond": "selected",
+  "oracle": "12",
+  "chosen": "12",
+  "verdict": "PARTIAL",
+  "seconds": 15.9,
+  "usage": {
+   "prompt_tokens": 1594,
+   "completion_tokens": 319
+  },
+  "error": null,
+  "bricks": [
+   "flux-vm-core",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 0.5,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 8.5,
+  "output": "BRICKS: flux-vm-core, fuel-meter\n\nWIRING:\n1. **fuel-meter** \u2014 host creates a `Fuel` with the total execution allowance (e.g. `Fuel::new(N)`). This is the parent budget that caps everything.\n2. **fuel-meter** \u2014 host calls `fuel.split(allowance)` to carve out a child budget for the stranger's program. The child can never spend the parent's reserve; overspend is refused.\n3. **flux-vm-core** \u2014 the stranger's bytecode (`[Instr]`) is handed to `run(&program, &[], Profile::MINI)`. The VM executes in a sandbox with no host syscalls, network, or GPU access. Before execution the host charges the child fuel for the program length (`job.charge(program.len())`), so the program is stopped rather than allowed to run past its allowance.\n4. **fuel-meter** \u2014 after the VM halts (or is stopped), the host calls `job.finish(&mut fuel)` to refund unused allowance back to the parent. The parent's `fuel.remaining()` reflects exactly what was consumed.\n\nREJECTED: **escrow-budget** \u2014 its `when_NOT_to_use` says \"not single-agent loop budget.\" This job is a single host delegating to one sandboxed child, which is exactly the single-agent pattern `fuel-meter` already handles via `split`/`finish`. Escrow-budget is experimental and designed for multi-party trust scenarios, not this straightforward parent-child allowance split."
+ },
+ {
+  "model": "qwen4",
+  "task": "H13",
+  "cond": "selected",
+  "oracle": "13",
+  "chosen": "13",
+  "verdict": "PARTIAL",
+  "seconds": 14.6,
+  "usage": {
+   "prompt_tokens": 1672,
+   "completion_tokens": 255
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "e-process"
+  ],
+  "invented": [],
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1": 0.667,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 7.33,
+  "output": "BRICKS: sensor-geometry, e-process\n\nWIRING:\n1. **sensor-geometry** receives the two lookout post positions (exact-integer coordinates) and the two compass bearing measurements (with their quantization/precision). It computes the intersection geometry of the two direction lines and determines whether the system is well-conditioned (two non-parallel lines pin a unique point) or degenerate (parallel/collinear \u2192 range unobservable). It hands on: the geometric verdict (well-conditioned vs. refusal) and, when well-conditioned, the estimated position; when degenerate, a typed refusal carrying the uncertainty description.\n2. **e-process** receives the bearing measurements as a sequential stream and produces an anytime-valid confidence interval on the underlying quantity. It hands on: a confidence interval (or refusal to stop early) that quantifies residual uncertainty even in the well-conditioned case, ensuring the estimate is not over-confident.\n\nREJECTED: **ternary-core** \u2014 considered because compass directions could be discretized into +1/0/\u22121 trits, but its `when_NOT_to_use` (\"not arithmetic\") rules it out: we need actual angle arithmetic and intersection computation, not three-valued logic consensus."
+ },
+ {
+  "model": "qwen4",
+  "task": "H14",
+  "cond": "selected",
+  "oracle": "14",
+  "chosen": "14",
+  "verdict": "PARTIAL",
+  "seconds": 14.6,
+  "usage": {
+   "prompt_tokens": 1670,
+   "completion_tokens": 236
+  },
+  "error": null,
+  "bricks": [
+   "deadband-filter",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 10.0,
+  "output": "BRICKS: deadband-filter, fuel-meter\n\nWIRING:\n1. **deadband-filter** receives the latest sensor reading each tick; it holds the last sent value and only emits a \"report\" when the new reading exceeds the configured half-width threshold \u2014 this implements the \"skip when nothing changed enough\" rule.\n2. **fuel-meter** receives a charge of 1 each time the robot decides to look; it refuses any charge that would exceed the total looking allowance \u2014 this implements the hard budget cap.\n3. The scheduling logic (trivial glue, not a brick) combines them: if a warning tell fires \u2192 look immediately (bypass deadband); if the last look age exceeds the staleness deadline \u2192 look immediately; otherwise consult deadband-filter's report flag and fuel-meter's remaining balance to decide skip vs. look.\n\nREJECTED: **e-process** \u2014 its when_NOT_to_use says \"not fixed-horizon p-values,\" but more fundamentally it is a sequential hypothesis test for deciding whether a distribution has changed, not a scheduling gate; the job needs a simple threshold + budget, not a statistical stopping rule."
+ },
+ {
+  "model": "qwen4",
+  "task": "H15",
+  "cond": "selected",
+  "oracle": "15",
+  "chosen": "15",
+  "verdict": "PARTIAL",
+  "seconds": 6.5,
+  "usage": {
+   "prompt_tokens": 1649,
+   "completion_tokens": 115
+  },
+  "error": null,
+  "bricks": [
+   "spectral-gap"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 0.5,
+  "f1": 0.667,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 5.83,
+  "output": "BRICKS: spectral-gap\n\nWIRING:\n1. **spectral-gap** \u2014 receives the pairwise preference graph (3 nodes, directed edges A\u2192B, B\u2192C, C\u2192A with unit weights); computes the spectral gap / \u03bb\u2082 estimate to quantify whether the disagreement structure is a genuine cycle that no score assignment can resolve.\n\nREJECTED: **ternary-core** \u2014 its `when_NOT_to_use` says \"not graph consensus directly,\" and the task is precisely a graph-consensus measurement, not a three-valued logic operation."
+ },
+ {
+  "model": "qwen4",
+  "task": "X1",
+  "cond": "selected",
+  "oracle": "14",
+  "chosen": "08",
+  "verdict": "PARTIAL",
+  "seconds": 16.6,
+  "usage": {
+   "prompt_tokens": 1626,
+   "completion_tokens": 301
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 6.5,
+  "output": "BRICKS: sensor-geometry, deadband-filter, fuel-meter\n\nWIRING:\n1. **fuel-meter** receives a budget cap at init; each proposed sample calls `spend()` which returns Ok or refuses (overspend). It hands on a go/no-go gate to step 2.\n2. **sensor-geometry** receives the raw sensor reading and a quantum; it classifies each observation as quiet or a boundary-crossing snap (`SampleOutcome::Snapped`). It hands on the snapped/quiet signal to step 3.\n3. **deadband-filter** receives every snapped value from step 2; it holds the last sent value and only emits a report when the change exceeds the deadband threshold. It hands on the final \"worth paying for\" decision to step 1, which either spends budget or skips.\n4. A staleness timer (not a brick\u2014plain logic) forces a sample when the elapsed time since the last deadband-filter report exceeds a configured horizon, bypassing the deadband gate but still passing through fuel-meter's budget check.\n\nREJECTED: **e-process** \u2014 its when_NOT_to_use says \"not fixed-horizon p-values,\" but the task here is not hypothesis testing at all; it is a sampling-decision problem. e-process would be the wrong tool because there is no null hypothesis to test; the decision rule is threshold-based (deadband + budget), not statistical-significance-based."
+ },
+ {
+  "model": "qwen4",
+  "task": "X2",
+  "cond": "selected",
+  "oracle": "15",
+  "chosen": "15",
+  "verdict": "ACCEPT",
+  "seconds": 15.1,
+  "usage": {
+   "prompt_tokens": 1644,
+   "completion_tokens": 277
+  },
+  "error": null,
+  "bricks": [
+   "spectral-gap",
+   "ternary-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: spectral-gap, ternary-core\n\nWIRING:\n1. **spectral-gap** receives the pairwise-preference graph (nodes + directed edges with weights). It estimates \u03bb\u2082 (spectral gap). A near-zero \u03bb\u2082 confirms the graph topology mixes poorly or has structural disconnection \u2014 but here the task says messages mix quickly, so \u03bb\u2082 > 0 is expected. This rules out \"the graph is disconnected\" as the cause and points toward a value-level obstruction (cycles in preferences, not in connectivity).\n2. **ternary-core** receives the pairwise preference signs (+1 / 0 / \u22121) between each node pair. It runs Kleene three-valued consensus (Trit) to detect whether the signed preference structure contains a directed cycle that no consistent scalar ranking can explain. If the consensus cannot resolve to a consistent ordering, the obstruction is confirmed: no score assignment exists that reproduces all pairwise preferences, and no consensus protocol can fix it.\n\nREJECTED: **ternary-entropy** \u2014 its `when_NOT_to_use` says \"not general alphabet; no smoothing,\" but more critically it measures entropy/divergence of ternary distributions, not whether a cyclic obstruction exists in the preference structure. It would tell you the distribution is disordered, not that the preferences are structurally unexplainable by scores."
+ }
+]

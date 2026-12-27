@@ -1,0 +1,597 @@
+[
+ {
+  "model": "0.6b",
+  "task": "T1-bounded-loop",
+  "cond": "oracle",
+  "seconds": 8.3,
+  "usage": {
+   "completion_tokens": 59,
+   "prompt_tokens": 1834,
+   "total_tokens": 1893,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "error": null,
+  "bricks": [
+   "deadband-primitive",
+   "invariant-flow",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: deadband-primitive, invariant-flow, evolving-state-ledger\n\nWIRING:\n1. deadband-primitive receives the drift and sends it to invariant-flow.\n2. invariant-flow receives the drift and sends it to evolving-state-ledger.\n\nREJECTED: fuel-meter"
+ },
+ {
+  "model": "0.6b",
+  "task": "T1-bounded-loop",
+  "cond": "selector+guard",
+  "seconds": 5.1,
+  "usage": {
+   "completion_tokens": 88,
+   "prompt_tokens": 1942,
+   "total_tokens": 2030,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "deadband-primitive",
+   "invariant-flow",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 10.0,
+  "output": "BRICKS: deadband-primitive, invariant-flow, evolving-state-ledger\n\nWIRING:\n1. deadband-primitive receives the drift and sends only when the deadband threshold is exceeded.\n2. invariant-flow updates the state based on the invariant conditions.\n3. evolving-state-ledger logs every state write and verifies it.\n\nREJECTED: escrow-budget \u2014 when_NOT_to_use: \"not single-agent loop budget\"."
+ },
+ {
+  "model": "0.6b",
+  "task": "T1-bounded-loop",
+  "cond": "wrong",
+  "seconds": 4.6,
+  "usage": {
+   "completion_tokens": 65,
+   "prompt_tokens": 1620,
+   "total_tokens": 1685,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "agent-perception",
+   "deadband-filter",
+   "fuel-meter"
+  ],
+  "invented": [
+   "agent-perception"
+  ],
+  "precision": 0.5,
+  "recall": 0.333,
+  "f1": 0.4,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 3.0,
+  "output": "BRICKS: agent-perception, deadband-filter, fuel-meter\n\nWIRING:\n1. agent-perception receives the task and hands it on.\n2. deadband-filter receives the task and hands it on.\n3. fuel-meter receives the task and hands it on.\n\nREJECTED: deadband-primitive"
+ },
+ {
+  "model": "0.6b",
+  "task": "T1-bounded-loop",
+  "cond": "wrong+guard",
+  "seconds": 5.2,
+  "usage": {
+   "completion_tokens": 98,
+   "prompt_tokens": 1764,
+   "total_tokens": 1862,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "agent-perception",
+   "deadband-filter",
+   "fuel-meter"
+  ],
+  "invented": [
+   "agent-perception"
+  ],
+  "precision": 0.5,
+  "recall": 0.333,
+  "f1": 0.4,
+  "wiring": 0.333,
+  "rejected_ok": true,
+  "format_ok": false,
+  "total": 4.0,
+  "output": "BRICKS: agent-perception, deadband-filter, fuel-meter\n\nWIRING:\n1. agent-perception receives no input and hands on nothing.\n2. deadband-filter receives the current value and hands it on.\n3. fuel-meter receives the budget and hands it on.\n\nREJECTED: the near-miss candidate \"escrow-budget\" is considered because its when_NOT_to_use states \"not single-agent loop budget\" and does not meet the requirements of the task."
+ },
+ {
+  "model": "0.6b",
+  "task": "T2-spectral-cert",
+  "cond": "oracle",
+  "seconds": 4.6,
+  "usage": {
+   "completion_tokens": 65,
+   "prompt_tokens": 1700,
+   "total_tokens": 1765,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "spectral-gap",
+   "certified-spectral-gap",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: spectral-gap, certified-spectral-gap, conservation-core\n\nWIRING:\n1. spectral-gap receives the graph edges and hands them on.\n2. certified-spectral-gap receives the graph and hands it on.\n3. conservation-core receives the graph and hands it on.\n\nREJECTED: deadband-filter"
+ },
+ {
+  "model": "0.6b",
+  "task": "T2-spectral-cert",
+  "cond": "selector+guard",
+  "seconds": 2.8,
+  "usage": {
+   "completion_tokens": 64,
+   "prompt_tokens": 1743,
+   "total_tokens": 1807,
+   "prompt_tokens_details": {
+    "cached_tokens": 1581
+   }
+  },
+  "error": null,
+  "bricks": [
+   "spectral-gap",
+   "certified-spectral-gap",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: spectral-gap, certified-spectral-gap, conservation-core\n\nWIRING:\n1. spectral-gap 0.1.0\n2. certified-spectral-gap 0.1.1\n3. conservation-core 0.1.3\n\nREJECTED: proof-carrying-decision"
+ },
+ {
+  "model": "0.6b",
+  "task": "T2-spectral-cert",
+  "cond": "wrong",
+  "seconds": 3.9,
+  "usage": {
+   "completion_tokens": 81,
+   "prompt_tokens": 1580,
+   "total_tokens": 1661,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "obstruction-consensus",
+   "spectral-gap"
+  ],
+  "invented": [
+   "obstruction-consensus"
+  ],
+  "precision": 1.0,
+  "recall": 0.333,
+  "f1": 0.5,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 3.5,
+  "output": "BRICKS: obstruction-consensus, spectral-gap\n\nWIRING:\n1. Obstruction-consensus receives the graph and hands it to spectral-gap.\n2. Spectral-gap computes the spectral gap and hands it back to obstruction-consensus.\n\nREJECTED:\nWhen NOT to use: disagreement is just noise/lag (gossip will converge), or you need Byzantine agreement, not a measurement."
+ },
+ {
+  "model": "0.6b",
+  "task": "T2-spectral-cert",
+  "cond": "wrong+guard",
+  "seconds": 3.3,
+  "usage": {
+   "completion_tokens": 62,
+   "prompt_tokens": 1623,
+   "total_tokens": 1685,
+   "prompt_tokens_details": {
+    "cached_tokens": 1461
+   }
+  },
+  "error": null,
+  "bricks": [
+   "obstruction-consensus",
+   "spectral-gap"
+  ],
+  "invented": [
+   "obstruction-consensus"
+  ],
+  "precision": 1.0,
+  "recall": 0.333,
+  "f1": 0.5,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 3.5,
+  "output": "BRICKS: obstruction-consensus, spectral-gap\n\nWIRING:\n1. Use obstruction-consensus to measure the obstruction fraction.\n2. Use spectral-gap to compute the lambda2 estimate.\n\nREJECTED: proof-carrying-decision (when_NOT_to_use: \"not when no verifier exists\")"
+ },
+ {
+  "model": "0.6b",
+  "task": "T3-conservation-audit",
+  "cond": "oracle",
+  "seconds": 4.9,
+  "usage": {
+   "completion_tokens": 56,
+   "prompt_tokens": 1638,
+   "total_tokens": 1694,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "conservation-core",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: conservation-core, fuel-meter\n\nWIRING:\n1. conservation-core: holds last sent value; send only when change exceeds deadband\n2. fuel-meter: budget counter: spend/refund, refuses overspend\n\nREJECTED: deadband-primitive"
+ },
+ {
+  "model": "0.6b",
+  "task": "T3-conservation-audit",
+  "cond": "selector+guard",
+  "seconds": 3.1,
+  "usage": {
+   "completion_tokens": 52,
+   "prompt_tokens": 1678,
+   "total_tokens": 1730,
+   "prompt_tokens_details": {
+    "cached_tokens": 1510
+   }
+  },
+  "error": null,
+  "bricks": [
+   "conservation-core",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 10.0,
+  "output": "BRICKS: conservation-core, fuel-meter\n\nWIRING:\n1. conservation-core: entropy, Graph, Ledger\n2. fuel-meter: Fuel\n\nREJECTED: escrow-budget \u2014 when_NOT_to_use: \"not single-agent loop budget\"."
+ },
+ {
+  "model": "0.6b",
+  "task": "T3-conservation-audit",
+  "cond": "wrong",
+  "seconds": 5.1,
+  "usage": {
+   "completion_tokens": 57,
+   "prompt_tokens": 1826,
+   "total_tokens": 1883,
+   "prompt_tokens_details": {
+    "cached_tokens": 1043
+   }
+  },
+  "error": null,
+  "bricks": [
+   "escrow-budget",
+   "escrow-crdt",
+   "conservation-core"
+  ],
+  "invented": [
+   "escrow-crdt"
+  ],
+  "precision": 0.5,
+  "recall": 0.5,
+  "f1": 0.5,
+  "wiring": 0.0,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 2.5,
+  "output": "BRICKS: escrow-budget, escrow-crdt, conservation-core\nWIRING: 1, 2, 3, 4, 5\nREJECTED: 5 (when_NOT_to_use: \"not when every sample must be delivered\")"
+ },
+ {
+  "model": "0.6b",
+  "task": "T3-conservation-audit",
+  "cond": "wrong+guard",
+  "seconds": 5.7,
+  "usage": {
+   "completion_tokens": 76,
+   "prompt_tokens": 1936,
+   "total_tokens": 2012,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "escrow-budget",
+   "escrow-crdt",
+   "conservation-core"
+  ],
+  "invented": [
+   "escrow-crdt"
+  ],
+  "precision": 0.5,
+  "recall": 0.5,
+  "f1": 0.5,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 4.0,
+  "output": "BRICKS: escrow-budget, escrow-crdt, conservation-core\n\nWIRING:\n1. escrow-budget: receives the shared budget, hands it to conservation-core\n2. escrow-crdt: receives the shared budget, hands it to conservation-core\n\nREJECTED: sensor-geometry (when_NOT_to_use: \"not float signal filtering\")"
+ },
+ {
+  "model": "0.6b",
+  "task": "T4-snap-sensor",
+  "cond": "oracle",
+  "seconds": 3.3,
+  "usage": {
+   "completion_tokens": 61,
+   "prompt_tokens": 1536,
+   "total_tokens": 1597,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter\n\nWIRING:\n1. sensor-geometry receives a sensor geometry and sends it to deadband-filter.\n2. deadband-filter holds the last sent value and sends only when a change exceeds deadband.\n\nREJECTED: deadband-primitive"
+ },
+ {
+  "model": "0.6b",
+  "task": "T4-snap-sensor",
+  "cond": "selector+guard",
+  "seconds": 4.9,
+  "usage": {
+   "completion_tokens": 52,
+   "prompt_tokens": 1652,
+   "total_tokens": 1704,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter\n\nWIRING: \n1. sensor-geometry receives a sensor geometry and hands it on.\n2. deadband-filter receives the sensor geometry and hands it on.\n\nREJECTED: escrow-budget"
+ },
+ {
+  "model": "0.6b",
+  "task": "T4-snap-sensor",
+  "cond": "wrong",
+  "seconds": 4.9,
+  "usage": {
+   "completion_tokens": 99,
+   "prompt_tokens": 1670,
+   "total_tokens": 1769,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "harmonic-entropy",
+   "entropy-codec",
+   "deadband-filter"
+  ],
+  "invented": [
+   "harmonic-entropy"
+  ],
+  "precision": 0.5,
+  "recall": 0.5,
+  "f1": 0.5,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 4.0,
+  "output": "BRICKS: harmonic-entropy, entropy-codec, deadband-filter\n\nWIRING:\n1. Use harmonic-entropy to estimate the entropy of the sensor readings.\n2. Use entropy-codec to compress the sensor data with measured-redundancy coding.\n3. Use deadband-filter to reject any readings that do not change enough to matter.\n\nREJECTED:\nwhen_NOT_to_use: already-compressed/encrypted bytes (entropy ~8 bits/byte, nothing to win)"
+ },
+ {
+  "model": "0.6b",
+  "task": "T4-snap-sensor",
+  "cond": "wrong+guard",
+  "seconds": 4.3,
+  "usage": {
+   "completion_tokens": 71,
+   "prompt_tokens": 1786,
+   "total_tokens": 1857,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "harmonic-entropy",
+   "entropy-codec",
+   "deadband-filter"
+  ],
+  "invented": [
+   "harmonic-entropy"
+  ],
+  "precision": 0.5,
+  "recall": 0.5,
+  "f1": 0.5,
+  "wiring": 0.5,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 4.0,
+  "output": "BRICKS: harmonic-entropy, entropy-codec, deadband-filter\n\nWIRING:\n1. Use harmonic-entropy to estimate the entropy of the sensor readings.\n2. Use entropy-codec to compress the data with measured redundancy.\n3. Use deadband-filter to only send telemetry when the sensor changes.\n\nREJECTED: escrow-budget"
+ },
+ {
+  "model": "0.6b",
+  "task": "T5-original-sensor-loop",
+  "cond": "oracle",
+  "seconds": 3.1,
+  "usage": {
+   "completion_tokens": 62,
+   "prompt_tokens": 1564,
+   "total_tokens": 1626,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 0.5,
+  "recall": 0.333,
+  "f1": 0.4,
+  "wiring": 0.333,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 5.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter\n\nWIRING:\n1. sensor-geometry receives the sensor reading and sends it to deadband-filter.\n2. deadband-filter holds the last sent value and sends only when the reading changed enough to matter.\n\nREJECTED: deadband-primitive"
+ },
+ {
+  "model": "0.6b",
+  "task": "T5-original-sensor-loop",
+  "cond": "selector+guard",
+  "seconds": 6.0,
+  "usage": {
+   "completion_tokens": 140,
+   "prompt_tokens": 1692,
+   "total_tokens": 1832,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter",
+   "fuel-meter",
+   "entropy-codec",
+   "proof-carrying-decision"
+  ],
+  "invented": [],
+  "precision": 0.4,
+  "recall": 0.667,
+  "f1": 0.5,
+  "wiring": 0.667,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 4.5,
+  "output": "BRICKS: sensor-geometry, deadband-filter, fuel-meter, entropy-codec, proof-carrying-decision\n\nWIRING:\n1. sensor-geometry receives the sensor geometry and sends it to the deadband-filter.\n2. deadband-filter receives the sensor geometry and sends it to the fuel-meter.\n3. fuel-meter receives the budget and sends it to the entropy-codec.\n4. entropy-codec receives the budget and sends it to the proof-carrying-decision.\n5. proof-carrying-decision receives the budget and sends it to the sensor-geometry.\n\nREJECTED: evolving-state-ledger \u2014 when_NOT_to_use: \"not a database\"."
+ },
+ {
+  "model": "0.6b",
+  "task": "T5-original-sensor-loop",
+  "cond": "wrong",
+  "seconds": 4.8,
+  "usage": {
+   "completion_tokens": 85,
+   "prompt_tokens": 1698,
+   "total_tokens": 1783,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "harmonic-entropy",
+   "entropy-codec",
+   "deadband-filter"
+  ],
+  "invented": [
+   "harmonic-entropy"
+  ],
+  "precision": 0.5,
+  "recall": 0.333,
+  "f1": 0.4,
+  "wiring": 0.333,
+  "rejected_ok": true,
+  "format_ok": false,
+  "total": 4.0,
+  "output": "BRICKS: harmonic-entropy, entropy-codec, deadband-filter\n\nWIRING:\n1. harmonic-entropy receives the sensor readings and sends them to the entropy-codec.\n2. entropy-codec compresses the data and sends it to the deadband-filter.\n3. deadband-filter holds the last sent value and sends only when the reading changed enough to matter.\n\nREJECTED: deadband-primitive"
+ },
+ {
+  "model": "0.6b",
+  "task": "T5-original-sensor-loop",
+  "cond": "wrong+guard",
+  "seconds": 5.0,
+  "usage": {
+   "completion_tokens": 87,
+   "prompt_tokens": 1826,
+   "total_tokens": 1913,
+   "prompt_tokens_details": {
+    "cached_tokens": 1042
+   }
+  },
+  "error": null,
+  "bricks": [
+   "harmonic-entropy",
+   "entropy-codec",
+   "deadband-filter"
+  ],
+  "invented": [
+   "harmonic-entropy"
+  ],
+  "precision": 0.5,
+  "recall": 0.333,
+  "f1": 0.4,
+  "wiring": 0.333,
+  "rejected_ok": false,
+  "format_ok": false,
+  "total": 3.0,
+  "output": "BRICKS: harmonic-entropy, entropy-codec, deadband-filter\n\nWIRING:\n1. harmonic-entropy: receives real change, hands on the sensor reading\n2. entropy-codec: receives real change, hands on the sensor reading\n3. deadband-filter: receives real change, hands on the sensor reading\n\nREJECTED: evolving-state-ledger (when_NOT_to_use: \"not a database\")"
+ }
+]

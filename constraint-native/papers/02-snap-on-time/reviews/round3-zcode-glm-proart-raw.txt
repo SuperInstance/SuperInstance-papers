@@ -1,0 +1,61 @@
+ZCode Built-in skipped (not-due)
+ProviderBusinessError: [1113][Insufficient balance or no resource package. Please recharge.][20261228012546bbcc647d26d744a0]
+    at detectProviderBusinessError (/home/proart/.nvm/versions/node/v24.21.0/lib/node_modules/zcode-app-cli/vendor/zcode.cjs:2292:15882)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Object.fetch (/home/proart/.nvm/versions/node/v24.21.0/lib/node_modules/zcode-app-cli/vendor/zcode.cjs:2292:14657)
+    at async /home/proart/.nvm/versions/node/v24.21.0/lib/node_modules/zcode-app-cli/vendor/zcode.cjs:2272:4554
+    at async postToApi (/home/proart/.nvm/versions/node/v24.21.0/lib/node_modules/zcode-app-cli/vendor/zcode.cjs:2217:22182)
+    at async $_a.doStream (/home/proart/.nvm/versions/node/v24.21.0/lib/node_modules/zcode-app-cli/vendor/zcode.cjs:2218:51046)
+    at async fn (/home/proart/.nvm/versions/node/v24.21.0/lib/node_modules/zcode-app-cli/vendor/zcode.cjs:2324:15514)
+    at async /home/proart/.nvm/versions/node/v24.21.0/lib/node_modules/zcode-app-cli/vendor/zcode.cjs:2319:964
+    at async _retryWithExponentialBackoff (/home/proart/.nvm/versions/node/v24.21.0/lib/node_modules/zcode-app-cli/vendor/zcode.cjs:2319:5143)
+    at async streamStep (/home/proart/.nvm/versions/node/v24.21.0/lib/node_modules/zcode-app-cli/vendor/zcode.cjs:2324:14638) {
+  code: 'PROVIDER_BUSINESS_ERROR',
+  isProviderBusinessError: true,
+  providerCode: '1113',
+  providerId: 'account:zai-individual-coding-plan',
+  providerKind: 'anthropic',
+  providerMessage: '[1113][Insufficient balance or no resource package. Please recharge.][20261228012546bbcc647d26d744a0]',
+  providerRequestId: '20261228012546bbcc647d26d744a0',
+  responseBodySummary: {
+    keys: [ 'type', 'error', 'request_id' ],
+    success: undefined,
+    code: undefined,
+    error_code: undefined,
+    msg: undefined,
+    message: undefined,
+    request_id: '20261228012546bbcc647d26d744a0',
+    requestId: undefined,
+    error: {
+      keys: [Array],
+      code: '1113',
+      error_code: undefined,
+      msg: undefined,
+      message: '[1113][Insufficient balance or no resource package. Please recharge.][20261228012546bbcc647d26d744a0]',
+      request_id: undefined,
+      requestId: undefined,
+      type: 'rate_limit_error'
+    }
+  },
+  responseHeaders: {
+    connection: 'keep-alive',
+    'content-type': 'application/json',
+    date: 'Sun, 27 Dec 2026 17:25:46 GMT',
+    eagleid: '2ff6179d17983923462162679d',
+    server: 'ESA',
+    'set-cookie': 'visitor_id=8d4aadce-021a-11f2-bfe4-c2db94b71759; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax',
+    'strict-transport-security': 'max-age=31536000; includeSubDomains',
+    'timing-allow-origin': '*',
+    'transfer-encoding': 'chunked',
+    vary: 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers',
+    via: 'ens-cache9.l2eo166-17[642,0,DP], ens-cache52.l2su121-10[666,0,DP], ens-cache29.l2hk12[669,0,DP], ens-cache9.us22[832,0,DP], ens-cache9.us22[833,0]',
+    'x-content-type-options': 'nosniff',
+    'x-log-id': '2026122801254643a52175291c51a1',
+    'x-process-time': '0.472937',
+    'x-request-id': '202612271725468bf83f21e96317d51ae9',
+    'x-site-cache-status': 'DYNAMIC'
+  },
+  responseStatus: 429,
+  statusCode: undefined
+}
+Error: Turn execution failed (traceId: 985c52b7-f34e-47c5-968e-c4420b11a72e)

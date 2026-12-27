@@ -1,0 +1,447 @@
+{
+ "original": [
+  {
+   "id": "T1",
+   "oracle": "01",
+   "top3": [
+    "01",
+    "04",
+    "08"
+   ],
+   "scores": [
+    0.6098,
+    0.1031,
+    0.0912
+   ],
+   "verdict": "PARTIAL",
+   "uncovered": [
+    "wakes only on real change, not every tick"
+   ],
+   "routed_rejected": "escrow-budget"
+  },
+  {
+   "id": "T2",
+   "oracle": "06",
+   "top3": [
+    "06",
+    "15",
+    "14"
+   ],
+   "scores": [
+    0.5507,
+    0.2347,
+    0.1106
+   ],
+   "verdict": "ACCEPT",
+   "uncovered": [],
+   "routed_rejected": "proof-carrying-decision"
+  },
+  {
+   "id": "T3",
+   "oracle": "05",
+   "top3": [
+    "05",
+    "09",
+    "02"
+   ],
+   "scores": [
+    0.6028,
+    0.155,
+    0.0933
+   ],
+   "verdict": "ACCEPT",
+   "uncovered": [],
+   "routed_rejected": "escrow-budget"
+  },
+  {
+   "id": "T4",
+   "oracle": "08",
+   "top3": [
+    "08",
+    "14",
+    "04"
+   ],
+   "scores": [
+    0.6711,
+    0.1408,
+    0.1368
+   ],
+   "verdict": "PARTIAL",
+   "uncovered": [
+    "Sample a sensor on boundary crossings under a hard sample budget instead of polling on a fixed clock"
+   ],
+   "routed_rejected": "escrow-budget"
+  },
+  {
+   "id": "T5",
+   "oracle": "08",
+   "top3": [
+    "08",
+    "01",
+    "04"
+   ],
+   "scores": [
+    0.3393,
+    0.2162,
+    0.1555
+   ],
+   "verdict": "PARTIAL",
+   "uncovered": [
+    "proves total drift from the true signal stays bounded,",
+    "cannot spend more than a fixed transmission budget",
+    "logs an audit that inputs and outputs balance"
+   ],
+   "routed_rejected": "evolving-state-ledger"
+  }
+ ],
+ "paraphrase": [
+  {
+   "id": "P01",
+   "oracle": "01",
+   "top3": [
+    "01",
+    "05",
+    "04"
+   ],
+   "scores": [
+    0.3487,
+    0.1668,
+    0.1428
+   ],
+   "verdict": "PARTIAL",
+   "uncovered": [
+    "must record every change in an append-only log"
+   ],
+   "routed_rejected": "conservation-core"
+  },
+  {
+   "id": "P02",
+   "oracle": "02",
+   "top3": [
+    "02",
+    "14",
+    "12"
+   ],
+   "scores": [
+    0.4531,
+    0.1271,
+    0.1122
+   ],
+   "verdict": "PARTIAL",
+   "uncovered": [
+    "retries and network partitions and late replies must never let them spend the same allowance twice"
+   ],
+   "routed_rejected": "fuel-meter"
+  },
+  {
+   "id": "P03",
+   "oracle": "03",
+   "top3": [
+    "03",
+    "13",
+    "14"
+   ],
+   "scores": [
+    0.3622,
+    0.1142,
+    0.0618
+   ],
+   "verdict": "PARTIAL",
+   "uncovered": [
+    "Watch a stream of observations and test many hypotheses, checking after each new data point, stopping as soon as the evidence is strong without inflating the false-alarm rate."
+   ],
+   "routed_rejected": "west-african-math"
+  },
+  {
+   "id": "P04",
+   "oracle": "04",
+   "top3": [
+    "04",
+    "10",
+    "15"
+   ],
+   "scores": [
+    0.4445,
+    0.402,
+    0.0703
+   ],
+   "verdict": "ACCEPT",
+   "uncovered": [],
+   "routed_rejected": "ternary-entropy"
+  },
+  {
+   "id": "P05",
+   "oracle": "05",
+   "top3": [
+    "05",
+    "01",
+    "09"
+   ],
+   "scores": [
+    0.2242,
+    0.1345,
+    0.094
+   ],
+   "verdict": "ACCEPT",
+   "uncovered": [],
+   "routed_rejected": "evolving-state-ledger"
+  },
+  {
+   "id": "P06",
+   "oracle": "06",
+   "top3": [
+    "06",
+    "15",
+    "14"
+   ],
+   "scores": [
+    0.1927,
+    0.1347,
+    0.0981
+   ],
+   "verdict": "PARTIAL",
+   "uncovered": [
+    "Tell whether a gossip network converges quickly enough, producing a re-checkable certificate of the mixing rate that an outsider can verify."
+   ],
+   "routed_rejected": "deadband-primitive"
+  },
+  {
+   "id": "P07",
+   "oracle": "07",
+   "top3": [
+    "07",
+    "08",
+    "09"
+   ],
+   "scores": [
+    0.5743,
+    0.0802,
+    0.0451
+   ],
+   "verdict": "PARTIAL",
+   "uncovered": [
+    "Track orientation heading and tilt exactly with integer arithmetic so the norm never drifts, with overflow reported as an error instead of silent error."
+   ],
+   "routed_rejected": "west-african-math"
+  },
+  {
+   "id": "P08",
+   "oracle": "08",
+   "top3": [
+    "08",
+    "07",
+    "01"
+   ],
+   "scores": [
+    0.2345,
+    0.1002,
+    0.0107
+   ],
+   "verdict": "ACCEPT",
+   "uncovered": [],
+   "routed_rejected": "conservation-core"
+  },
+  {
+   "id": "P09",
+   "oracle": "09",
+   "top3": [
+    "09",
+    "07",
+    "05"
+   ],
+   "scores": [
+    0.6003,
+    0.0519,
+    0.0402
+   ],
+   "verdict": "ACCEPT",
+   "uncovered": [],
+   "routed_rejected": "escrow-budget"
+  },
+  {
+   "id": "P10",
+   "oracle": "10",
+   "top3": [
+    "10",
+    "04",
+    "13"
+   ],
+   "scores": [
+    0.5378,
+    0.3501,
+    0.1771
+   ],
+   "verdict": "ACCEPT",
+   "uncovered": [],
+   "routed_rejected": "ternary-entropy"
+  },
+  {
+   "id": "P11",
+   "oracle": "11",
+   "top3": [
+    "11",
+    "09",
+    "05"
+   ],
+   "scores": [
+    0.6648,
+    0.0404,
+    0.0291
+   ],
+   "verdict": "ACCEPT",
+   "uncovered": [],
+   "routed_rejected": "conservation-core"
+  },
+  {
+   "id": "P12",
+   "oracle": "12",
+   "top3": [
+    "12",
+    "05",
+    "14"
+   ],
+   "scores": [
+    0.5349,
+    0.2183,
+    0.1248
+   ],
+   "verdict": "ACCEPT",
+   "uncovered": [],
+   "routed_rejected": "escrow-budget"
+  },
+  {
+   "id": "P13",
+   "oracle": "13",
+   "top3": [
+    "13",
+    "07",
+    "10"
+   ],
+   "scores": [
+    0.6403,
+    0.0884,
+    0.0615
+   ],
+   "verdict": "PARTIAL",
+   "uncovered": [
+    "otherwise return a typed refusal with uncertainty"
+   ],
+   "routed_rejected": "sensor-geometry"
+  },
+  {
+   "id": "P14",
+   "oracle": "14",
+   "top3": [
+    "14",
+    "02",
+    "05"
+   ],
+   "scores": [
+    0.6505,
+    0.1053,
+    0.1016
+   ],
+   "verdict": "ACCEPT",
+   "uncovered": [],
+   "routed_rejected": "escrow-budget"
+  },
+  {
+   "id": "P15",
+   "oracle": "15",
+   "top3": [
+    "15",
+    "02",
+    "11"
+   ],
+   "scores": [
+    0.5504,
+    0.0863,
+    0.0703
+   ],
+   "verdict": "PARTIAL",
+   "uncovered": [
+    "Before running consensus, measure whether agents' disagreement forms a real cycle that no score assignment can explain."
+   ],
+   "routed_rejected": "escrow-budget"
+  }
+ ],
+ "nomatch": [
+  {
+   "id": "N1",
+   "oracle": null,
+   "top3": [
+    "07",
+    "04",
+    "13"
+   ],
+   "scores": [
+    0.0156,
+    0.0128,
+    0.0124
+   ],
+   "verdict": "REJECT",
+   "uncovered": [
+    "Resize and re-encode a folder of JPEG photos to web thumbnails with EXIF stripped."
+   ],
+   "routed_rejected": "conservation-core"
+  },
+  {
+   "id": "N2",
+   "oracle": null,
+   "top3": [
+    "11",
+    "12",
+    "01"
+   ],
+   "scores": [
+    0.0485,
+    0.0173,
+    0.0
+   ],
+   "verdict": "REJECT",
+   "uncovered": [
+    "Migrate a SQL database schema: rename columns, backfill defaults",
+    "add indexes without downtime"
+   ],
+   "routed_rejected": "conservation-core"
+  },
+  {
+   "id": "N3",
+   "oracle": null,
+   "top3": [
+    "10",
+    "13",
+    "04"
+   ],
+   "scores": [
+    0.0691,
+    0.0607,
+    0.0471
+   ],
+   "verdict": "REJECT",
+   "uncovered": [
+    "Train a gradient-boosted classifier on labelled churn data and tune its hyperparameters."
+   ],
+   "routed_rejected": "conservation-core"
+  },
+  {
+   "id": "N4",
+   "oracle": null,
+   "top3": [
+    "12",
+    "03",
+    "08"
+   ],
+   "scores": [
+    0.1023,
+    0.0754,
+    0.0415
+   ],
+   "verdict": "REJECT",
+   "uncovered": [
+    "Parse free-form natural-language dates like 'next Tuesday after lunch' into ISO timestamps."
+   ],
+   "routed_rejected": "conservation-core"
+  }
+ ]
+}

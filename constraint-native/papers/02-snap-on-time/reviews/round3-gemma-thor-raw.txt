@@ -1,0 +1,23 @@
+MODEL: wide4-gemma3-sft2:latest
+VERDICT: Reject—the paper offers no genuine insight and relies on dubious assertions.
+
+MAJOR ISSUES:
+1.  Claim: snap only where stillness exists; level tell, paced deadline. This is a very vague assertion. The paper doesn’t explain *why* these mechanisms are expected to work, it just lists them. Evidence would settle it by providing a theoretical justification for these approaches (e.g., a queuing argument, a bound on the change in signal level), or showing a clear connection to a known problem the paper is trying to solve.
+2.  Claim: snap improves .014 (budget slack). This number needs context. It’s unclear what the ‘budget slack’ refers to, nor how that slack is actually used to determine when to ‘snap.’
+3.  Claim: rate-adaptive poor everywhere; AIMD never beats fixed in bursty. The phrasing is ambiguous. What is meant by "rate-adaptive"? Does this include mechanisms that adjust the frequency at which decisions are made?
+4.  Claim: H1 bursty >=2x win confirmed 6.7x; H2 uniform loss confirmed; H3 missed tells worse than fixed confirmed stronger; H4 deadline insurance partially falsified (bankruptcy); H5 adaptive safe-middle falsified. The data presented are not sufficient to support these claims. The numbers presented (e.g., "6.7x") are meaningless without knowing the baseline, the decision rules, or how "win" is defined. The reference to bankruptcy is unclear and needs context.
+
+MINOR ISSUES:
+1.  The "toy stale-sign metric" is not well-defined.
+2.  The definition of "budget slack" is missing.
+3.  “PSNR proxy” should be clearly explained. What is being proxied, and what’s the range of the proxy?
+4.  The comparison to fixed is not always clear. For instance, “snap does not” need to be followed by what the reader is expected to understand.
+5.  The numbers are not always labeled appropriately, reducing the utility of the tables.
+
+WHAT WOULD FALSIFY THE CONTRACT:
+Run the entire experiment with a fixed budget and see if the performance of “snap” is demonstrably worse than fixed, in the same conditions where “snap” was claimed to be an improvement. This tests the validity of the contract’s assumption that a fixed budget is always the fallback.
+
+OPEN QUESTIONS TO ADD:
+1.  Can the authors provide a detailed description of the algorithm used for “rate-adaptive” decisions, including the specific parameters that are adjusted and how they are adjusted?
+2.  Could the authors provide a full set of the numerical results from the pre-pilot additions that were disclosed, including the exact values for level tells and the pacing of deadlines?
+

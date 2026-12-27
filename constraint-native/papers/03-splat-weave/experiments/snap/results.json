@@ -1,0 +1,379 @@
+{
+ "exp1": [
+  {
+   "delta": 0.0025,
+   "snap_cov": false,
+   "psnr": 47.33,
+   "bytes_snapped": 8.0,
+   "saving_pct": 77.8
+  },
+  {
+   "delta": 0.0025,
+   "snap_cov": true,
+   "psnr": 41.76,
+   "bytes_snapped": 8.0,
+   "saving_pct": 77.8
+  },
+  {
+   "delta": 0.005,
+   "snap_cov": false,
+   "psnr": 41.61,
+   "bytes_snapped": 7.5,
+   "saving_pct": 79.2
+  },
+  {
+   "delta": 0.005,
+   "snap_cov": true,
+   "psnr": 37.51,
+   "bytes_snapped": 7.5,
+   "saving_pct": 79.2
+  },
+  {
+   "delta": 0.01,
+   "snap_cov": false,
+   "psnr": 35.44,
+   "bytes_snapped": 7.0,
+   "saving_pct": 80.6
+  },
+  {
+   "delta": 0.01,
+   "snap_cov": true,
+   "psnr": 32.37,
+   "bytes_snapped": 7.0,
+   "saving_pct": 80.6
+  },
+  {
+   "delta": 0.02,
+   "snap_cov": false,
+   "psnr": 29.93,
+   "bytes_snapped": 6.75,
+   "saving_pct": 81.2
+  },
+  {
+   "delta": 0.02,
+   "snap_cov": true,
+   "psnr": 27.11,
+   "bytes_snapped": 6.75,
+   "saving_pct": 81.2
+  },
+  {
+   "delta": 0.04,
+   "snap_cov": false,
+   "psnr": 24.34,
+   "bytes_snapped": 6.25,
+   "saving_pct": 82.6
+  },
+  {
+   "delta": 0.04,
+   "snap_cov": true,
+   "psnr": 22.47,
+   "bytes_snapped": 6.25,
+   "saving_pct": 82.6
+  },
+  {
+   "delta": 0.08,
+   "snap_cov": false,
+   "psnr": 18.68,
+   "bytes_snapped": 5.75,
+   "saving_pct": 84.0
+  },
+  {
+   "delta": 0.08,
+   "snap_cov": true,
+   "psnr": 17.62,
+   "bytes_snapped": 5.75,
+   "saving_pct": 84.0
+  }
+ ],
+ "exp2": [
+  {
+   "delta": 0.01,
+   "snap": {
+    "psnr": 33.67,
+    "updates_per_frame": 109.53,
+    "max_center_err": 0.007,
+    "n": 220
+   },
+   "snap_exact": {
+    "psnr": 34.32,
+    "updates_per_frame": 109.53,
+    "max_center_err": 0.0129,
+    "n": 220
+   },
+   "snap_exact_periodic": {
+    "psnr": 34.65,
+    "updates_per_frame": 110.0,
+    "max_center_err": 0.0132,
+    "n": 220
+   },
+   "periodic": {
+    "psnr": 34.65,
+    "updates_per_frame": 110.0,
+    "max_center_err": 0.0132,
+    "n": 220
+   },
+   "period": 2,
+   "err_bound_theory": 0.0071
+  },
+  {
+   "delta": 0.02,
+   "snap": {
+    "psnr": 27.88,
+    "updates_per_frame": 59.5,
+    "max_center_err": 0.0141,
+    "n": 220
+   },
+   "snap_exact": {
+    "psnr": 27.58,
+    "updates_per_frame": 59.5,
+    "max_center_err": 0.0269,
+    "n": 220
+   },
+   "snap_exact_periodic": {
+    "psnr": 28.0,
+    "updates_per_frame": 60.0,
+    "max_center_err": 0.0395,
+    "n": 220
+   },
+   "periodic": {
+    "psnr": 28.0,
+    "updates_per_frame": 60.0,
+    "max_center_err": 0.0395,
+    "n": 220
+   },
+   "period": 4,
+   "err_bound_theory": 0.0141
+  },
+  {
+   "delta": 0.04,
+   "snap": {
+    "psnr": 22.56,
+    "updates_per_frame": 30.63,
+    "max_center_err": 0.0281,
+    "n": 220
+   },
+   "snap_exact": {
+    "psnr": 22.78,
+    "updates_per_frame": 30.63,
+    "max_center_err": 0.0538,
+    "n": 220
+   },
+   "snap_exact_periodic": {
+    "psnr": 23.37,
+    "updates_per_frame": 31.0,
+    "max_center_err": 0.0791,
+    "n": 220
+   },
+   "periodic": {
+    "psnr": 23.37,
+    "updates_per_frame": 31.0,
+    "max_center_err": 0.0791,
+    "n": 220
+   },
+   "period": 7,
+   "err_bound_theory": 0.0283
+  }
+ ],
+ "exp3": {
+  "noise_sigma_over_delta=0.00": {
+   "plain": {
+    "psnr": 27.88,
+    "updates_per_frame": 59.5,
+    "max_center_err": 0.0141,
+    "n": 220
+   },
+   "hysteresis025": {
+    "psnr": 26.55,
+    "updates_per_frame": 46.88,
+    "max_center_err": 0.0211,
+    "n": 220
+   },
+   "confirm2": {
+    "psnr": 26.7,
+    "updates_per_frame": 49.18,
+    "max_center_err": 0.0236,
+    "n": 220
+   },
+   "confirm2_samecell": {
+    "psnr": 26.05,
+    "updates_per_frame": 48.23,
+    "max_center_err": 0.0757,
+    "n": 220
+   }
+  },
+  "noise_sigma_over_delta=0.10": {
+   "plain": {
+    "psnr": 27.5,
+    "updates_per_frame": 75.2,
+    "max_center_err": 0.0202,
+    "n": 220
+   },
+   "hysteresis025": {
+    "psnr": 26.47,
+    "updates_per_frame": 48.33,
+    "max_center_err": 0.0302,
+    "n": 220
+   },
+   "confirm2": {
+    "psnr": 26.51,
+    "updates_per_frame": 50.98,
+    "max_center_err": 0.025,
+    "n": 220
+   },
+   "confirm2_samecell": null
+  },
+  "noise_sigma_over_delta=0.25": {
+   "plain": {
+    "psnr": 25.85,
+    "updates_per_frame": 116.95,
+    "max_center_err": 0.0288,
+    "n": 220
+   },
+   "hysteresis025": {
+    "psnr": 26.18,
+    "updates_per_frame": 60.72,
+    "max_center_err": 0.0536,
+    "n": 220
+   },
+   "confirm2": {
+    "psnr": 25.56,
+    "updates_per_frame": 57.08,
+    "max_center_err": 0.0326,
+    "n": 220
+   },
+   "confirm2_samecell": {
+    "psnr": 23.87,
+    "updates_per_frame": 43.43,
+    "max_center_err": 0.147,
+    "n": 220
+   }
+  },
+  "noise_sigma_over_delta=0.33": {
+   "plain": {
+    "psnr": 24.73,
+    "updates_per_frame": 140.27,
+    "max_center_err": 0.0363,
+    "n": 220
+   },
+   "hysteresis025": {
+    "psnr": 25.31,
+    "updates_per_frame": 77.58,
+    "max_center_err": 0.0536,
+    "n": 220
+   },
+   "confirm2": {
+    "psnr": 24.63,
+    "updates_per_frame": 63.35,
+    "max_center_err": 0.0363,
+    "n": 220
+   },
+   "confirm2_samecell": null
+  },
+  "noise_sigma_over_delta=0.50": {
+   "plain": {
+    "psnr": 22.88,
+    "updates_per_frame": 170.08,
+    "max_center_err": 0.0461,
+    "n": 220
+   },
+   "hysteresis025": {
+    "psnr": 23.39,
+    "updates_per_frame": 113.38,
+    "max_center_err": 0.0461,
+    "n": 220
+   },
+   "confirm2": {
+    "psnr": 23.01,
+    "updates_per_frame": 76.58,
+    "max_center_err": 0.0511,
+    "n": 220
+   },
+   "confirm2_samecell": null
+  },
+  "noise_sigma_over_delta=1.00": {
+   "plain": {
+    "psnr": 19.52,
+    "updates_per_frame": 203.95,
+    "max_center_err": 0.0931,
+    "n": 220
+   },
+   "hysteresis025": {
+    "psnr": 19.69,
+    "updates_per_frame": 164.5,
+    "max_center_err": 0.0937,
+    "n": 220
+   },
+   "confirm2": {
+    "psnr": 19.83,
+    "updates_per_frame": 97.52,
+    "max_center_err": 0.0949,
+    "n": 220
+   },
+   "confirm2_samecell": null
+  },
+  "vscale=1": {
+   "snap": {
+    "psnr": 27.88,
+    "updates_per_frame": 59.5,
+    "max_center_err": 0.0141,
+    "n": 220
+   },
+   "periodic": {
+    "psnr": 28.0,
+    "updates_per_frame": 60.0,
+    "max_center_err": 0.0395,
+    "n": 220
+   },
+   "period": 4,
+   "mean_speed_per_frame": 0.005
+  },
+  "vscale=3": {
+   "snap": {
+    "psnr": 27.72,
+    "updates_per_frame": 145.9,
+    "max_center_err": 0.0141,
+    "n": 220
+   },
+   "periodic": {
+    "psnr": 28.04,
+    "updates_per_frame": 146.0,
+    "max_center_err": 0.0395,
+    "n": 220
+   },
+   "period": 2,
+   "mean_speed_per_frame": 0.015
+  },
+  "vscale=10": {
+   "snap": {
+    "psnr": 27.74,
+    "updates_per_frame": 207.0,
+    "max_center_err": 0.0141,
+    "n": 220
+   },
+   "periodic": {
+    "psnr": 29.7,
+    "updates_per_frame": 207.0,
+    "max_center_err": 0.1318,
+    "n": 220
+   },
+   "period": 1,
+   "mean_speed_per_frame": 0.0501
+  },
+  "vscale=30": {
+   "snap": {
+    "psnr": 27.04,
+    "updates_per_frame": 217.77,
+    "max_center_err": 0.0141,
+    "n": 220
+   },
+   "periodic": {
+    "psnr": 36.23,
+    "updates_per_frame": 218.0,
+    "max_center_err": 0.3953,
+    "n": 220
+   },
+   "period": 1,
+   "mean_speed_per_frame": 0.1504
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "ORIGINAL": [
+  [
+   "T1",
+   "01",
+   "Build a control/state loop that (1) cannot blow up \u2014 a stated invariant/budget is conserved, (2) wakes only on real change, not every tick, and (3) ledgers every state write so it can be verified later."
+  ],
+  [
+   "T2",
+   "06",
+   "Decide whether a graph/gossip topology mixes fast enough, with a spectral-gap certificate a third party can re-check, cross-checked against an independent audit of the same graph."
+  ],
+  [
+   "T3",
+   "05",
+   "Audit a transform pipeline: declare the budget up front, run the transform, prove nothing leaked (total in = total out + exact drift), and keep the audit itself under a hard spend budget that refuses overspend."
+  ],
+  [
+   "T4",
+   "08",
+   "Sample a sensor on boundary crossings under a hard sample budget instead of polling on a fixed clock, and only report readings that changed enough to matter."
+  ],
+  [
+   "T5",
+   "08",
+   "Build a sensor loop that (1) only transmits when the reading changed enough to matter, (2) proves total drift from the true signal stays bounded, (3) cannot spend more than a fixed transmission budget, and (4) logs an audit that inputs and outputs balance."
+  ]
+ ],
+ "PARA": [
+  [
+   "P01",
+   "01",
+   "A state updater that must never violate its conserved quantity, should skip ticks where nothing really moved, and must record every change in an append-only log."
+  ],
+  [
+   "P02",
+   "02",
+   "Split a shared allowance among worker agents; retries and network partitions and late replies must never let them spend the same allowance twice."
+  ],
+  [
+   "P03",
+   "03",
+   "Watch a stream of observations and test many hypotheses, checking after each new data point, stopping as soon as the evidence is strong without inflating the false-alarm rate."
+  ],
+  [
+   "P04",
+   "04",
+   "Ship telemetry over a thin link: send only when values move, estimate how much entropy the stream really has, and pick a compression coding that matches the measured redundancy."
+  ],
+  [
+   "P05",
+   "05",
+   "Check a data transform end to end: state the total up front, run it, show input total equals output total plus exact drift, with the checking itself capped by a spend limit."
+  ],
+  [
+   "P06",
+   "06",
+   "Tell whether a gossip network converges quickly enough, producing a re-checkable certificate of the mixing rate that an outsider can verify."
+  ],
+  [
+   "P07",
+   "07",
+   "Track orientation heading and tilt exactly with integer arithmetic so the norm never drifts, with overflow reported as an error instead of silent error."
+  ],
+  [
+   "P08",
+   "08",
+   "Take sensor readings when the signal crosses quantization boundaries, capped by a maximum number of samples, rather than on a timer, reporting only meaningful changes."
+  ],
+  [
+   "P09",
+   "09",
+   "Shrink a gaussian splat scene to fit a hard splat-count budget, choosing which splats to keep deterministically by mass."
+  ],
+  [
+   "P10",
+   "10",
+   "Pick between compression codecs using an honest entropy estimate of the data, refusing to choose when there is too little data to estimate from."
+  ],
+  [
+   "P11",
+   "11",
+   "Ingest knowledge tiles: validate, score, deduplicate and store them while conserving identity and provenance of each tile."
+  ],
+  [
+   "P12",
+   "12",
+   "Execute untrusted bytecode in a sandbox VM where execution fuel is a conserved budget that can be split and refunded."
+  ],
+  [
+   "P13",
+   "13",
+   "Estimate a position from bearing measurements only when the geometry actually supports an estimate; otherwise return a typed refusal with uncertainty."
+  ],
+  [
+   "P14",
+   "14",
+   "Decide when an agent should spend budget to look at the world again: skip if nothing changed, check tells, enforce a staleness deadline, stay under budget."
+  ],
+  [
+   "P15",
+   "15",
+   "Before running consensus, measure whether agents' disagreement forms a real cycle that no score assignment can explain."
+  ]
+ ],
+ "NOMATCH": [
+  [
+   "N1",
+   null,
+   "Resize and re-encode a folder of JPEG photos to web thumbnails with EXIF stripped."
+  ],
+  [
+   "N2",
+   null,
+   "Migrate a SQL database schema: rename columns, backfill defaults, and add indexes without downtime."
+  ],
+  [
+   "N3",
+   null,
+   "Train a gradient-boosted classifier on labelled churn data and tune its hyperparameters."
+  ],
+  [
+   "N4",
+   null,
+   "Parse free-form natural-language dates like 'next Tuesday after lunch' into ISO timestamps."
+  ]
+ ]
+}

@@ -1,0 +1,359 @@
+{
+  "seed": 20261227,
+  "N": 8192,
+  "K": 64,
+  "extent": 200.0,
+  "img": 256,
+  "payload_bytes_assumed": 32.0,
+  "origin_overhead_bytes_per_cluster": 18.0,
+  "exp1": {
+    "clustered": {
+      "mean_cluster_width_per_coord": 15.418506871702684,
+      "median_cluster_width_per_coord": 15.377886600965084,
+      "mean_cluster_size": 128.0,
+      "equal_step": {
+        "0.2": {
+          "global_pos_bytes": 3.75,
+          "local_pos_bytes_sorted_implicit": 2.7490997314453125,
+          "local_pos_bytes_explicit_assign": 3.4990997314453125,
+          "global_total_bytes_w_payload": 35.75,
+          "local_total_bytes_w_payload": 34.74909973144531
+        },
+        "0.05": {
+          "global_pos_bytes": 4.5,
+          "local_pos_bytes_sorted_implicit": 3.4973297119140625,
+          "local_pos_bytes_explicit_assign": 4.2473297119140625,
+          "global_total_bytes_w_payload": 36.5,
+          "local_total_bytes_w_payload": 35.49732971191406
+        },
+        "0.01": {
+          "global_pos_bytes": 5.625,
+          "local_pos_bytes_sorted_implicit": 4.26934814453125,
+          "local_pos_bytes_explicit_assign": 5.01934814453125,
+          "global_total_bytes_w_payload": 37.625,
+          "local_total_bytes_w_payload": 36.26934814453125
+        }
+      },
+      "equal_bits_render_psnr": {
+        "6": {
+          "global_psnr": 31.084008856445262,
+          "local_psnr": 52.12977613586198,
+          "global_pos_rmse_units": 0.9158184285438017,
+          "local_pos_rmse_units": 0.07083250542944021
+        },
+        "8": {
+          "global_psnr": 42.70840659739993,
+          "local_psnr": 62.455258011474925,
+          "global_pos_rmse_units": 0.22595910229146918,
+          "local_pos_rmse_units": 0.0174395407940993
+        },
+        "10": {
+          "global_psnr": 53.67998304102297,
+          "local_psnr": 71.29579519002347,
+          "global_pos_rmse_units": 0.05668327346925348,
+          "local_pos_rmse_units": 0.004352063303323336
+        }
+      },
+      "mean_transmittance": 0.8087898560774588
+    },
+    "uniform_gridcells": {
+      "mean_cluster_width_per_coord": 49.13385649915072,
+      "median_cluster_width_per_coord": 49.33621548026515,
+      "mean_cluster_size": 128.0,
+      "equal_step": {
+        "0.2": {
+          "global_pos_bytes": 3.75,
+          "local_pos_bytes_sorted_implicit": 3.140625,
+          "local_pos_bytes_explicit_assign": 3.890625,
+          "global_total_bytes_w_payload": 35.75,
+          "local_total_bytes_w_payload": 35.140625
+        },
+        "0.05": {
+          "global_pos_bytes": 4.5,
+          "local_pos_bytes_sorted_implicit": 3.890625,
+          "local_pos_bytes_explicit_assign": 4.640625,
+          "global_total_bytes_w_payload": 36.5,
+          "local_total_bytes_w_payload": 35.890625
+        },
+        "0.01": {
+          "global_pos_bytes": 5.625,
+          "local_pos_bytes_sorted_implicit": 5.015625,
+          "local_pos_bytes_explicit_assign": 5.765625,
+          "global_total_bytes_w_payload": 37.625,
+          "local_total_bytes_w_payload": 37.015625
+        }
+      },
+      "equal_bits_render_psnr": {
+        "6": {
+          "global_psnr": 25.55463428023113,
+          "local_psnr": 37.127910686521815,
+          "global_pos_rmse_units": 0.9185808154547263,
+          "local_pos_rmse_units": 0.22289185068278855
+        },
+        "8": {
+          "global_psnr": 37.00650427587451,
+          "local_psnr": 49.18281948531622,
+          "global_pos_rmse_units": 0.2260543318908603,
+          "local_pos_rmse_units": 0.05511382988892792
+        },
+        "10": {
+          "global_psnr": 49.13573147449028,
+          "local_psnr": 61.18308256989973,
+          "global_pos_rmse_units": 0.05630036325209274,
+          "local_pos_rmse_units": 0.013808222441651254
+        }
+      },
+      "mean_transmittance": 0.6424962945926238
+    }
+  },
+  "exp2": {
+    "delta": 0.1,
+    "chain": {
+      "1": {
+        "endpoint_rmse_random_units": 0.02913354046421242,
+        "sqrtL_prediction": 0.02886751345948129,
+        "endpoint_rmse_identical_offsets_units": 0.028783886650860985
+      },
+      "2": {
+        "endpoint_rmse_random_units": 0.04060942204074339,
+        "sqrtL_prediction": 0.04082482904638631,
+        "endpoint_rmse_identical_offsets_units": 0.057869359212296995
+      },
+      "4": {
+        "endpoint_rmse_random_units": 0.05833346733128366,
+        "sqrtL_prediction": 0.05773502691896258,
+        "endpoint_rmse_identical_offsets_units": 0.11566998968944894
+      },
+      "8": {
+        "endpoint_rmse_random_units": 0.08158707039051444,
+        "sqrtL_prediction": 0.08164965809277262,
+        "endpoint_rmse_identical_offsets_units": 0.22897422905451742
+      },
+      "16": {
+        "endpoint_rmse_random_units": 0.11515580476144281,
+        "sqrtL_prediction": 0.11547005383792516,
+        "endpoint_rmse_identical_offsets_units": 0.46546104819481116
+      },
+      "32": {
+        "endpoint_rmse_random_units": 0.16336428374227493,
+        "sqrtL_prediction": 0.16329931618554525,
+        "endpoint_rmse_identical_offsets_units": 0.9295577117379047
+      },
+      "64": {
+        "endpoint_rmse_random_units": 0.2325505869694819,
+        "sqrtL_prediction": 0.23094010767585033,
+        "endpoint_rmse_identical_offsets_units": 1.8432431044869784
+      },
+      "128": {
+        "endpoint_rmse_random_units": 0.32533888025644314,
+        "sqrtL_prediction": 0.3265986323710905,
+        "endpoint_rmse_identical_offsets_units": 3.6825510783933915
+      },
+      "256": {
+        "endpoint_rmse_random_units": 0.4661227092995595,
+        "sqrtL_prediction": 0.46188021535170065,
+        "endpoint_rmse_identical_offsets_units": 7.398511306779076
+      }
+    },
+    "render": {
+      "1": {
+        "pos_noise_sigma_units": 0.02886751345948129,
+        "pos_noise_sigma_px": 0.03695041722813605,
+        "psnr": 59.726408072869845
+      },
+      "2": {
+        "pos_noise_sigma_units": 0.04082482904638631,
+        "pos_noise_sigma_px": 0.05225578117937448,
+        "psnr": 57.127267674449
+      },
+      "4": {
+        "pos_noise_sigma_units": 0.05773502691896258,
+        "pos_noise_sigma_px": 0.0739008344562721,
+        "psnr": 54.23197983940465
+      },
+      "8": {
+        "pos_noise_sigma_units": 0.08164965809277262,
+        "pos_noise_sigma_px": 0.10451156235874896,
+        "psnr": 51.44467653137319
+      },
+      "16": {
+        "pos_noise_sigma_units": 0.11547005383792516,
+        "pos_noise_sigma_px": 0.1478016689125442,
+        "psnr": 48.63429320781043
+      },
+      "32": {
+        "pos_noise_sigma_units": 0.16329931618554525,
+        "pos_noise_sigma_px": 0.20902312471749793,
+        "psnr": 45.69213812574879
+      },
+      "64": {
+        "pos_noise_sigma_units": 0.23094010767585033,
+        "pos_noise_sigma_px": 0.2956033378250884,
+        "psnr": 42.80555958747155
+      },
+      "128": {
+        "pos_noise_sigma_units": 0.3265986323710905,
+        "pos_noise_sigma_px": 0.41804624943499585,
+        "psnr": 39.984079910502736
+      },
+      "256": {
+        "pos_noise_sigma_units": 0.46188021535170065,
+        "pos_noise_sigma_px": 0.5912066756501768,
+        "psnr": 36.92759561581282
+      }
+    }
+  },
+  "exp3": {
+    "levels": [
+      {
+        "level": 1,
+        "residual_bits_per_coord_cumulative": 2,
+        "hier_pos_bytes_per_splat": 0.890625,
+        "hier_psnr": 25.58836291020461,
+        "flat_global_pos_bytes_per_splat": 0.75,
+        "flat_global_psnr": 14.025777718411875
+      },
+      {
+        "level": 2,
+        "residual_bits_per_coord_cumulative": 4,
+        "hier_pos_bytes_per_splat": 1.640625,
+        "hier_psnr": 40.492248927382455,
+        "flat_global_pos_bytes_per_splat": 1.5,
+        "flat_global_psnr": 15.898962069646243
+      },
+      {
+        "level": 3,
+        "residual_bits_per_coord_cumulative": 6,
+        "hier_pos_bytes_per_splat": 2.390625,
+        "hier_psnr": 51.8719426023025,
+        "flat_global_pos_bytes_per_splat": 2.25,
+        "flat_global_psnr": 31.093908474557452
+      },
+      {
+        "level": 4,
+        "residual_bits_per_coord_cumulative": 8,
+        "hier_pos_bytes_per_splat": 3.140625,
+        "hier_psnr": 62.05718897658421,
+        "flat_global_pos_bytes_per_splat": 3.0,
+        "flat_global_psnr": 42.604063977218836
+      },
+      {
+        "level": 5,
+        "residual_bits_per_coord_cumulative": 10,
+        "hier_pos_bytes_per_splat": 3.890625,
+        "hier_psnr": 71.47978909128804,
+        "flat_global_pos_bytes_per_splat": 3.75,
+        "flat_global_psnr": 53.69608023462125
+      }
+    ],
+    "explicit_origin_per_node": {
+      "4": {
+        "occupied_cells": 443,
+        "explicit_origin_overhead_bytes_per_splat": 0.973388671875
+      },
+      "6": {
+        "occupied_cells": 3547,
+        "explicit_origin_overhead_bytes_per_splat": 7.793701171875
+      },
+      "8": {
+        "occupied_cells": 8002,
+        "explicit_origin_overhead_bytes_per_splat": 17.58251953125
+      },
+      "10": {
+        "occupied_cells": 8186,
+        "explicit_origin_overhead_bytes_per_splat": 17.98681640625
+      }
+    },
+    "note": "hierarchy buys truncation/LOD/locality; at equal cumulative bits its reconstruction is just finer quantization. Origins must be implicit (path/cell index) or shared per cluster; explicit f32 origin per node swamps the residual savings."
+  },
+  "exp1b_k_sweep": {
+    "clustered": [
+      {
+        "grid": 1,
+        "occupied_origins": 1,
+        "mean_splats_per_origin": 8192.0,
+        "pos_bytes_per_splat_implicit_assign": 4.502197265625,
+        "pos_bytes_per_splat_explicit_assign": 4.502197265625
+      },
+      {
+        "grid": 2,
+        "occupied_origins": 8,
+        "mean_splats_per_origin": 1024.0,
+        "pos_bytes_per_splat_implicit_assign": 4.142578125,
+        "pos_bytes_per_splat_explicit_assign": 4.517578125
+      },
+      {
+        "grid": 4,
+        "occupied_origins": 50,
+        "mean_splats_per_origin": 163.84,
+        "pos_bytes_per_splat_implicit_assign": 3.6966705322265625,
+        "pos_bytes_per_splat_explicit_assign": 4.402152555948403
+      },
+      {
+        "grid": 8,
+        "occupied_origins": 164,
+        "mean_splats_per_origin": 49.951219512195124,
+        "pos_bytes_per_splat_implicit_assign": 3.575775146484375,
+        "pos_bytes_per_splat_explicit_assign": 4.495469147061636
+      },
+      {
+        "grid": 16,
+        "occupied_origins": 409,
+        "mean_splats_per_origin": 20.029339853300733,
+        "pos_bytes_per_splat_implicit_assign": 3.7915191650390625,
+        "pos_bytes_per_splat_explicit_assign": 4.876013794156782
+      },
+      {
+        "grid": 32,
+        "occupied_origins": 1193,
+        "mean_splats_per_origin": 6.866722548197821,
+        "pos_bytes_per_splat_implicit_assign": 5.0467071533203125,
+        "pos_bytes_per_splat_explicit_assign": 6.324254444282216
+      }
+    ],
+    "uniform": [
+      {
+        "grid": 1,
+        "occupied_origins": 1,
+        "mean_splats_per_origin": 8192.0,
+        "pos_bytes_per_splat_implicit_assign": 4.502197265625,
+        "pos_bytes_per_splat_explicit_assign": 4.502197265625
+      },
+      {
+        "grid": 2,
+        "occupied_origins": 8,
+        "mean_splats_per_origin": 1024.0,
+        "pos_bytes_per_splat_implicit_assign": 4.142578125,
+        "pos_bytes_per_splat_explicit_assign": 4.517578125
+      },
+      {
+        "grid": 4,
+        "occupied_origins": 64,
+        "mean_splats_per_origin": 128.0,
+        "pos_bytes_per_splat_implicit_assign": 3.890625,
+        "pos_bytes_per_splat_explicit_assign": 4.640625
+      },
+      {
+        "grid": 8,
+        "occupied_origins": 512,
+        "mean_splats_per_origin": 16.0,
+        "pos_bytes_per_splat_implicit_assign": 4.4991912841796875,
+        "pos_bytes_per_splat_explicit_assign": 5.6241912841796875
+      },
+      {
+        "grid": 16,
+        "occupied_origins": 3531,
+        "mean_splats_per_origin": 2.3200226564712545,
+        "pos_bytes_per_splat_implicit_assign": 10.07806396484375,
+        "pos_bytes_per_splat_explicit_assign": 11.551296603063701
+      },
+      {
+        "grid": 32,
+        "occupied_origins": 7235,
+        "mean_splats_per_origin": 1.1322736696613684,
+        "pos_bytes_per_splat_implicit_assign": 16.358551025390625,
+        "pos_bytes_per_splat_explicit_assign": 17.961148188068012
+      }
+    ]
+  }
+}

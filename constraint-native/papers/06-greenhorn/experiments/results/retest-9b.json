@@ -1,0 +1,126 @@
+[
+ {
+  "model": "qwen3.5:9b",
+  "task": "T1-bounded-loop",
+  "cond": "c-parts+recipe",
+  "seconds": 23.3,
+  "usage": {
+   "prompt_tokens": 1885,
+   "completion_tokens": 231
+  },
+  "error": null,
+  "bricks": [
+   "invariant-flow",
+   "deadband-filter",
+   "evolving-state-ledger"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 0.833,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 8.5,
+  "output": "BRICKS: invariant-flow, deadband-filter, evolving-state-ledger\n\nWIRING:\n1. Initialize `invariant-flow` with a budget constraint; it receives the system state vector and time step, hands on a projected state that refuses any update violating the invariant.\n2. Feed the raw input signal into `deadband-filter`; it receives the current value and previous sent value, hands on the last sent value only if the change exceeds the deadband threshold (waking the loop only on real change).\n3. Pass the filtered state to `evolving-state-ledger`; it receives the proposed state update, hands on a ledger entry confirming the write occurred (or rejecting it), ensuring every write is recorded for later verification.\n\nREJECTED: fuel-meter\nReason: Its `when_NOT_to_use` states \"not money; not scheduling\". While the task involves a budget, `fuel-meter` is designed for spending/refunding counters rather than enforcing state invariants or filtering wake-up signals; `invariant-flow` and `deadband-filter` are more precise for the specific constraints of stability and event-driven updates."
+ },
+ {
+  "model": "qwen3.5:9b",
+  "task": "T2-spectral-cert",
+  "cond": "c-parts+recipe",
+  "seconds": 15.5,
+  "usage": {
+   "prompt_tokens": 1745,
+   "completion_tokens": 220
+  },
+  "error": null,
+  "bricks": [
+   "spectral-gap",
+   "certified-spectral-gap",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: spectral-gap, certified-spectral-gap, conservation-core\nWIRING:\n1. Build the graph topology using `spectral-gap` (receives edge list/node count; hands on a graph instance).\n2. Compute the approximate spectral gap estimate via `spectral-gap` (receives the graph instance; hands on an estimated lambda2 and residual).\n3. Generate the certified interval and connectivity proof via `certified-spectral-gap` (receives adjacency matrix or graph structure; hands on a certificate object containing the certified interval, Cheeger bounds, and connectivity status).\n4. Perform the ledger audit using `conservation-core` (receives the estimated gap from step 2 and the certified gap from step 3; hands on a verified gap equality check confirming total in equals total out plus drift).\nREJECTED: invariant-flow (ruled out because its `when_NOT_to_use` specifies \"not for unconstrained optimization,\" and while this task involves constraints, the specific mechanism required is spectral certification rather than general flow update/refusal logic)."
+ },
+ {
+  "model": "qwen3.5:9b",
+  "task": "T3-conservation-audit",
+  "cond": "c-parts+recipe",
+  "seconds": 14.6,
+  "usage": {
+   "prompt_tokens": 1683,
+   "completion_tokens": 200
+  },
+  "error": null,
+  "bricks": [
+   "conservation-core",
+   "fuel-meter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 0.5,
+  "rejected_ok": true,
+  "format_ok": true,
+  "total": 8.5,
+  "output": "BRICKS: conservation-core,fuel-meter\nWIRING:\n1. Initialize `fuel-meter` with a hard budget (e.g., 100 units) to govern the entire audit lifecycle; charge initial overhead and split remaining capacity for the transform runner and the auditor.\n2. Initialize `conservation-core` Ledger with input state snapshot (total in); execute the transform pipeline while `fuel-meter` tracks execution cost, ensuring no overspend occurs.\n3. Call `conservation-core` audit method comparing final ledger state against initial snapshot to compute exact drift; assert that total out equals total in minus drift within tolerance.\n4. Consume remaining fuel budget to finalize audit report and refuse any further operations if budget exhausted.\n\nREJECTED: invariant-flow (ruled out because the task requires explicit budget accounting via `fuel-meter` rather than just enforcing flow invariants, and `invariant-flow` is not designed for unconstrained optimization or general ledger auditing)."
+ },
+ {
+  "model": "qwen3.5:9b",
+  "task": "T4-snap-sensor",
+  "cond": "c-parts+recipe",
+  "seconds": 9.8,
+  "usage": {
+   "prompt_tokens": 1582,
+   "completion_tokens": 134
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter"
+  ],
+  "invented": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 9.0,
+  "output": "BRICKS: sensor-geometry, deadband-filter\nWIRING:\n1. Initialize `sensor-geometry` with a quantum threshold and budget limit; it receives raw input values and hands on `SampleOutcome::Snapped` events only when boundary crossings occur.\n2. Pass the snapped values to `deadband-filter`, which receives the current value, compares it against the deadband threshold, and hands on reports only if the change exceeds the threshold.\nREJECTED: invariant-flow (ruled out because its `when_NOT_to_use` specifies \"not for unconstrained optimization,\" whereas this task involves sampling logic rather than enforcing flow invariants)."
+ },
+ {
+  "model": "qwen3.5:9b",
+  "task": "T5-original-sensor-loop",
+  "cond": "c-parts+recipe",
+  "seconds": 17.4,
+  "usage": {
+   "prompt_tokens": 1610,
+   "completion_tokens": 255
+  },
+  "error": null,
+  "bricks": [
+   "sensor-geometry",
+   "deadband-filter",
+   "fuel-meter",
+   "conservation-core"
+  ],
+  "invented": [],
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.857,
+  "wiring": 1.0,
+  "rejected_ok": false,
+  "format_ok": true,
+  "total": 8.29,
+  "output": "BRICKS: sensor-geometry, deadband-filter, fuel-meter, conservation-core\n\nWIRING:\n1. Initialize `sensor-geometry` with a quantum threshold and budget limit; it receives raw signal samples and outputs `SampleOutcome::Snapped` only when a boundary crossing occurs, handing the snapped value to the next stage.\n2. Pass the snapped value to `deadband-filter`, which compares it against the last sent value; if the change exceeds the deadband, it emits a report (handing the value onward) and suppresses otherwise.\n3. Route the emitted reports from `deadband-filter` into `fuel-meter`, which deducts from the fixed transmission budget for each report and refuses to forward any further data once the budget is exhausted.\n4. Feed both the raw input stream and the final output stream (from `fuel-meter`) into `conservation-core`, which performs a ledger audit ensuring that total inputs equal total outputs plus any drift, logging the balance proof.\n\nREJECTED: invariant-flow; ruled out because its `when_NOT_to_use` specifies it is not for unconstrained optimization, whereas this task requires handling variable sampling intervals and budget constraints rather than enforcing strict flow invariants on an unconstrained system."
+ }
+]

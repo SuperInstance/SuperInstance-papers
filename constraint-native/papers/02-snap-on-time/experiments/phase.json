@@ -1,0 +1,24 @@
+{
+ "phase": {
+  "dwell50_amp0.5": 0.31,
+  "dwell50_amp1.0": 0.249,
+  "dwell50_amp2.0": 0.244,
+  "dwell100_amp0.5": 0.327,
+  "dwell100_amp1.0": 0.191,
+  "dwell100_amp2.0": 0.184,
+  "dwell200_amp0.5": 0.443,
+  "dwell200_amp1.0": 0.18,
+  "dwell200_amp2.0": 0.154,
+  "dwell400_amp0.5": 0.765,
+  "dwell400_amp1.0": 0.159,
+  "dwell400_amp2.0": 0.112,
+  "dwell800_amp0.5": 1.608,
+  "dwell800_amp1.0": 0.25,
+  "dwell800_amp2.0": 0.1
+ },
+ "random_baseline": {
+  "bursty": 0.2371,
+  "uniform": 0.1362,
+  "smooth": 0.0562
+ }
+}

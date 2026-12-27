@@ -1,0 +1,31 @@
+# Adversarial Review
+
+VERDICT: Major revision. The central advantage claim (6.7× MSE reduction on bursty signals) is real but deeply under-controlled; the paper's generalizability, cost accounting, and falsification of its own fallback contract are insufficiently addressed.
+
+MAJOR ISSUES:
+
+1. **No characterization of the bursty regime that produces the headline win.** The authors report .017 vs .114 MSE but never define the burst-jump signal's rate, amplitude, or dwell distribution. The 6.7× win is un-interpretable without knowing *which* bursty signals produce it and where the crossover to a loss lies. Without a phase diagram (or at least a parameter sweep on burst rate × amplitude), the reader cannot determine whether the 6.7× figure is robust or a lucky point in signal space. **Evidence needed:** A 2-D heatmap (burst rate × amplitude) showing MSE ratio snap/fixed across the plane, with the regime boundary explicitly marked.
+
+2. **The deadline-bankruptcy failure (H4 falsification) is reported but never repaired.** The authors acknowledge that deadline unpaced produces .84 MSE at N=50—catastrophically worse than fixed at .40—and that the fix ("pace deadline vs reserve") works only when explicitly paced. But the pacing rule itself is never formally defined in the text provided. If paced deadline is the recommended configuration, it must be stated as the primary algorithm, not buried as an afterthought fix. If the pacing rule is trivially complex, the "simplicity" argument for snap over fixed collapses. **Evidence needed:** A formal pseudocode of the final recommended configuration (snap + paced deadline + level-triggered tell), plus a complexity comparison against fixed-rate.
+
+3. **Tell monitoring cost is excluded from the budget and the break-even extrapolation is inadequate.** The stated break-even is ~0.13 action-equivalents/step on bursty signals, yielding ~1300 action-equivalents over T=10000 steps against an N=200 action budget. This means the monitoring cost *swamps* the action budget by a factor of 6.5×. The extrapolation is described as "bursty"—no sweep across signal types is shown. If monitoring cost exceeds action cost on *every* tested signal, the entire snap approach is dominated by fixed-rate in a real system. **Evidence needed:** A table of total cost (monitoring + action) vs signal type for snap, fixed, and snap+deadline, using a single unified cost metric. If monitoring cost is always higher, the paper must explain why anyone would prefer snap.
+
+4. **Tell latency gracefully degrades but the 10-step latency result (.056 vs fixed .114 on bursty) is the only regime where the advantage is marginal—and latency is never swept on uniform or smooth signals.** The latency sweep is presumably on bursty only. If 10-step latency on uniform motion pushes snap from .041 to something worse than fixed's .028, then any realistic system with nonzero latency loses on smooth/uniform signals by *more* than the zero-latency comparison already shows. **Evidence needed:** Full latency × signal-type interaction table.
+
+5. **Dead tell produces .239 MSE with level-triggered but the miss probability sweep shows p=0.1 (a realistic failure rate) already yields .20—worse than fixed's .114.** The authors frame this as "worse than fixed" but don't analyze how many simultaneous tell failures the system tolerates before degradation. If a single persistent failure suffices to push snap below fixed on bursty, the architecture has no fault tolerance and the "fixed as minimax fallback" claim is doing all the work. **Evidence needed:** A fault-tolerance analysis: what is the minimum signal quality (1-p) at which snap provably outperforms fixed?
+
+MINOR ISSUES:
+
+1. The "toy stale-sign metric" limitation is acknowledged but the stale column is still used for comparative claims. Define staleness precisely and justify it as meaningful, or remove it.
+2. 30 paired seeds on 1-D synthetic signals is thin. Report confidence intervals and a power analysis.
+3. "Post-pilot additions disclosed" is honest but suggests the pre-registration was incomplete. Clarify which hypotheses were locked before seeing data.
+4. The PSNR proxy is never defined in the provided text. State the mapping explicitly.
+
+WHAT WOULD FALSIFY THE CONTRACT:
+
+Run the full latency × miss-probability × signal-type grid. If the region where snap+deadline outperforms fixed is empty for any realistic combination of tell latency ≥ 5 steps and tell miss rate ≥ 0.05 on non-bursty signals, then the contract's claim that "fixed is minimax fallback" collapses—snap is not a strict improvement over fixed even with fallback logic, because the *cost* of implementing snap (monitoring, tells, deadline pacing) exceeds any benefit on the majority of signal types.
+
+OPEN QUESTIONS TO ADD:
+
+1. **Negative space:** Is there a signal class for which *fixed-rate is strictly dominated by random sampling*? If yes, the "fixed as minimax fallback" framing is misleading—fixed is not minimax, it's just the least-bad *deterministic* strategy.
+2. **Cross-topic:** Does the snap advantage persist under *adversarial* signal construction (e.g., a signal designed to maximize snap's error while minimizing fixed's)? If an adversary can construct signals where snap is catastrophic (analogous to the deadline-bankruptcy failure) while fixed degrades gracefully, then snap cannot be recommended as a default strategy for unknown signals.

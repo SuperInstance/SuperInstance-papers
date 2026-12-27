@@ -1,0 +1,13 @@
+### 1. NOVEL CONNECTION
+The thesis models seeds as points *inside* constraint space. It misses the direct link to the already measured constraint-native result: **seeds are the idempotent per-step projection operators onto constraint subspaces**, not points within them. This is exactly the mechanism that dropped diffusion violation rates from 100% to 0, which the thesis never connects to the seed definition.
+
+---
+
+### 2. FALSIFIABLE EXPERIMENT
+**Setup**: Use the existing ESP32 box league fixed hull. Generate 2000 lattice seeds per the thesis specification. Split 1600 train / 400 held out. Train a seed-picking agent for 12 full seasons to select seeds meeting target task performance under fixed evaluation budget. Baseline = uniform random seed selection.
+**KILL NUMBER**: If after 12 seasons, the agent's mean regret relative to optimal held-out seed is not *at least 45% lower* than uniform random regret, the entire claim of learnable continuous seed space is killed. No exceptions.
+
+---
+
+### 3. WARNING
+This thesis is trivial renaming of standard hyperparameter search unless one non-standard property holds: seeds will reliably, verifiably **refuse execution entirely** when outside their certified capability bounds, rather than silently producing degraded or incorrect output. Standard hyperparameter search never exhibits generalised, predictable refusal behaviour. If seeds do not demonstrate this property consistently on unseen inputs, this programme adds nothing new.

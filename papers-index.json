@@ -6091,5 +6091,244 @@
   ],
   "summary": "Quality control belongs at ingestion, not retrieval: a structural gate rejects absolute claims, short answers and duplicates (~15% of 18,633 tiles), with no bypass.",
   "status": "report"
+ },
+ {
+  "title": "Constraint-Native Computation (Umbrella)",
+  "path": "constraint-native/papers/01-constraint-native/PAPER.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "constraint-theory",
+   "agents-and-fleet",
+   "decision-models"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "Declare the budget, put the feasible set in the construction, count refusals: one frame across allocation, sensing, training and decisions, feasible by construction.",
+  "status": "working-paper"
+ },
+ {
+  "title": "Snap-on-Time",
+  "path": "constraint-native/papers/02-snap-on-time/PAPER.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "constraint-theory",
+   "decision-models",
+   "infrastructure"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "Decide, sample and check at boundary crossings instead of at a fixed rate; wins in bursty worlds with level-triggered tells, loses in uniform smooth ones.",
+  "status": "working-paper"
+ },
+ {
+  "title": "Splat Weave",
+  "path": "constraint-native/papers/03-splat-weave/PAPER.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "constraint-theory",
+   "rendering-and-ascii",
+   "geometry-and-tilings"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "Mass budget, error countdown (t-minus), origin frames and snap in one dynamic Gaussian-splat pipeline, measured at equal bytes and equal updates.",
+  "status": "working-paper"
+ },
+ {
+  "title": "Constraint-Native Models",
+  "path": "constraint-native/papers/04-constraint-native-models/PAPER.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "constraint-theory",
+   "language-models",
+   "decision-models"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "The umbrella frame applied to models: LiquidAI state ledgers, liquid dynamics, diffusion projection and proof-carrying decisions.",
+  "status": "working-paper"
+ },
+ {
+  "title": "Anytime-Valid Fleets: E-Process Monitoring for Agent Fleets",
+  "path": "constraint-native/papers/05-anytime-valid-fleets/PAPER.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "agents-and-fleet",
+   "decision-models",
+   "constraint-theory"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "Peek continuously, stay valid, carry the proof: e-process fleet monitoring with a shared family false-alarm budget and budget-typed stopping.",
+  "status": "working-paper"
+ },
+ {
+  "title": "Greenhorn Bootstrapping",
+  "path": "constraint-native/papers/06-greenhorn/PAPER.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "agents-and-fleet",
+   "learning-and-play",
+   "research-process"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "Progressive disclosure works for minimal agents only when the disclosed unit is an assembly recipe chosen by deterministic code.",
+  "status": "working-paper"
+ },
+ {
+  "title": "freecps on GPU, Including the I4 Negative",
+  "path": "constraint-native/papers/07-freecps-gpu/PAPER.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "constraint-theory",
+   "geometry-and-tilings",
+   "infrastructure"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance",
+   "freecps"
+  ],
+  "summary": "Exact Wick enumeration shows the I4 bias claim is false for this ensemble, not merely under-budgeted; the reduced pipeline runs 2.5-3.7x faster.",
+  "status": "working-paper"
+ },
+ {
+  "title": "Constraint-Native Edge Sensing and Linking on ESP32-Class Hardware",
+  "path": "constraint-native/papers/08-esp32-constraint/PAPER.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "constraint-theory",
+   "infrastructure"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance",
+   "csi-snap",
+   "deadband-link"
+  ],
+  "summary": "Deadband, snap and ledger pipelines for CSI sensing and low-bandwidth linking on ESP32-class hardware; seed stage with host-simulation results.",
+  "status": "draft"
+ },
+ {
+  "title": "Exact Training",
+  "path": "constraint-native/papers/09-exact-training/README.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "constraint-theory",
+   "language-models",
+   "learning-and-play"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "Training on exact integer lattices: bit-identical runs across x86 and ARM, counted refusals, and the Adam second-moment underflow wall (Q2 settled).",
+  "status": "working-paper"
+ },
+ {
+  "title": "Seeded Logic",
+  "path": "constraint-native/papers/10-seeded-logic/README.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "tiles-and-seeds",
+   "constraint-theory",
+   "learning-and-play"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "The seed as a constraint object; seed-picking as a learned, budgeted, refusal-counted skill that improves only when the seed space has real geometry.",
+  "status": "working-paper"
+ },
+ {
+  "title": "Tiny Companion Models",
+  "path": "constraint-native/papers/11-tiny-companions/PROPOSAL.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "decision-models",
+   "agents-and-fleet",
+   "constraint-theory"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance",
+   "tiny-companion"
+  ],
+  "summary": "Small constraint-holding, t-minus-native shadow models that check a big model's moves before they commit and refuse with certificates; seed proposal.",
+  "status": "draft"
+ },
+ {
+  "title": "Deeper Wonder: The Feasible Set Is Not the Declared Set",
+  "path": "constraint-native/DEEPER-WONDER.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "constraint-theory",
+   "memory-and-forgetting",
+   "agents-and-fleet"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "Refusal trajectories, four drift mechanisms, and memory as the least audited constraint in any constraint-native system, with counterweights and a wipe test.",
+  "status": "essay"
+ },
+ {
+  "title": "Polyformal Review Lens",
+  "path": "constraint-native/POLYFORMAL-REVIEW-LENS.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "research-process",
+   "constraint-theory"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "A review checklist that reinvents the programme's ideas in distant languages and traditions to expose what the home formalism hides.",
+  "status": "specification"
+ },
+ {
+  "title": "Open Questions - Master Index (Constraint-Native Programme)",
+  "path": "constraint-native/OPEN-QUESTIONS.md",
+  "date": "2026-12-27",
+  "date_confidence": "stated",
+  "topics": [
+   "research-process",
+   "constraint-theory"
+  ],
+  "projects": [
+   "constraint-native-papers",
+   "SuperInstance"
+  ],
+  "summary": "Every open question across the constraint-native programme, per paper and cross-cutting, each with the experiment or kill criterion that would settle it.",
+  "status": "working-paper"
  }
 ]

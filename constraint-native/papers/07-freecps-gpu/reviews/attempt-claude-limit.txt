@@ -1,0 +1,2 @@
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+You've hit your weekly limit · resets Jan 1, 2027, 9am (America/Anchorage) · out of usage credits
