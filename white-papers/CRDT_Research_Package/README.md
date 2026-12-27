@@ -1,5 +1,27 @@
 # CRDT Intra-Chip Communication Research Package
 
+<!-- NAV:BEGIN (generated navigation) -->
+
+## Navigation — find things fast
+
+**What this folder is:** a self-contained research package on CRDT-based
+intra-chip communication vs MESI cache coherence (dissertation, supplements,
+simulator, 30-round simulation results).
+**Status (read before citing):** simulation-era work from before the AGX
+Thor and before the constraint-native programme. Results are simulator
+outputs at pre-Thor scale; a Thor-scale revisit was queued 2026-12-27.
+Do not cite as hardware measurements.
+**Start here:** Human: this README's Overview, then `documents/`.
+Agent: `simulation/` (code + `results/`) for machine-checkable content;
+the .docx files in `documents/` are the narrative form.
+**Near-miss routing:** CRDT *crates* (escrow-crdt and friends) → SuperInstance
+GitHub / crates.io, not here. Constraint-native treatment of shared state →
+`../../constraint-native/papers/01-constraint-native`. Cache-coherence
+hardware data → not in this repo.
+
+<!-- NAV:END -->
+
+
 ## Overview
 
 This package contains comprehensive research materials for CRDT-based intra-chip communication in AI accelerator memory systems. The research compares traditional MESI cache coherence against CRDT-based memory channels through 30 rounds of rigorous simulation.

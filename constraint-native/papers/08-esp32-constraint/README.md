@@ -1,5 +1,24 @@
 # 08 — Constraint-native edge sensing and linking on ESP32-class hardware
 
+<!-- NAV:BEGIN (generated navigation — edit the generator, not this block) -->
+
+## Navigation — find things fast
+
+**What this folder is:** Paper `08-esp32-constraint` — Constraint-Native ESP32 (CSI sensing + deadband links).
+**Question it answers:** Do deadband + snap + ledger pipelines beat fixed-rate reporting on ESP32-class sensing and low-bandwidth links?
+**Status (read this before citing):** PROPOSAL + SIMULATION ONLY. Simulated: 5.70× byte reduction (csi-snap), packets −40% and alarm latency 85.8s→2.2s (deadband-link). NOTHING measured on-device yet — do not cite as hardware results.
+
+**Start here:**
+- Human: `PROPOSAL.md` (the story and the stakes), then `PAPER.md` if present (the measured draft).
+- Agent: this README's status line, then `OPEN-QUESTIONS.md` (what is still open, each with its smallest settling test), then `experiments/results.json` / `results.csv` for machine-readable numbers. Reviews live in `reviews/` — adversarial rounds with author responses; a claim that survived review is stronger than one that has not faced it.
+
+**Near-miss routing — if you came here looking for:**
+- Snap/deadband theory at full scale → papers/02-snap-on-time
+- The crates (csi-snap, deadband-link) → crates.io / SuperInstance GitHub — this folder is the paper seed, not the code
+- RuView / NoModem source projects → external repos (ruvnet; jonathanmuller) — not SuperInstance work
+
+<!-- NAV:END -->
+
 **Status: SEED — proposal stage only (2026-12-27).** No experiment
 package yet, no results claimed beyond one preliminary host simulation
 marked as such in `PROPOSAL.md`. This paper exists so the question,

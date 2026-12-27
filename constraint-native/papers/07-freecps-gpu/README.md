@@ -1,5 +1,24 @@
 # 07 — freecps on GPU, incl. the I4 negative
 
+<!-- NAV:BEGIN (generated navigation — edit the generator, not this block) -->
+
+## Navigation — find things fast
+
+**What this folder is:** Paper `07-freecps-gpu` — freecps on GPU (free probability).
+**Question it answers:** Can free-probability convolution spectra be computed fast enough on GPU to be a working tool — and do the predicted identities hold?
+**Status (read this before citing):** MEASURED, ONE IDENTITY REFUTED. Haar QR is not the bottleneck (~116 GFLOP/s); identity I4 is FALSE as stated (exact Wick enumeration: 1/N² bias) — I4′ is the corrected form. Thor round-21: I2 design point passed at 3e-3.
+
+**Start here:**
+- Human: `PROPOSAL.md` (the story and the stakes), then `PAPER.md` if present (the measured draft).
+- Agent: this README's status line, then `OPEN-QUESTIONS.md` (what is still open, each with its smallest settling test), then `experiments/results.json` / `results.csv` for machine-readable numbers. Reviews live in `reviews/` — adversarial rounds with author responses; a claim that survived review is stronger than one that has not faced it.
+
+**Near-miss routing — if you came here looking for:**
+- Free probability as a Rust crate family → the lau/plato crate families (crates.io, SuperInstance)
+- Exact arithmetic substrates → papers/09-exact-training
+- GPU proving-ground method in general → papers/01-constraint-native
+
+<!-- NAV:END -->
+
 **Headline (honest negative, then the correction):** the freecps E10 invariant
 **I4 as stated — bias ∝ N⁻¹ — is false for this ensemble, not merely
 undemonstrated.** Exact Wick enumeration (rational arithmetic, no Monte Carlo)

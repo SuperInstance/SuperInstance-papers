@@ -1,5 +1,24 @@
 # Paper 01 — Constraint-native computation (umbrella)
 
+<!-- NAV:BEGIN (generated navigation — edit the generator, not this block) -->
+
+## Navigation — find things fast
+
+**What this folder is:** Paper `01-constraint-native` — Constraint-Native Computation (umbrella).
+**Question it answers:** Does putting the feasible set in the construction beat tuned penalties — across allocation, trajectory control, and sequential decisions?
+**Status (read this before citing):** MEASURED. Construction violations 0/600 vs tuned-penalty 0.67–1.00; honest raw-payoff cost −6 to −9%. See PAPER.md + experiments/results.csv.
+
+**Start here:**
+- Human: `PROPOSAL.md` (the story and the stakes), then `PAPER.md` if present (the measured draft).
+- Agent: this README's status line, then `OPEN-QUESTIONS.md` (what is still open, each with its smallest settling test), then `experiments/results.json` / `results.csv` for machine-readable numbers. Reviews live in `reviews/` — adversarial rounds with author responses; a claim that survived review is stronger than one that has not faced it.
+
+**Near-miss routing — if you came here looking for:**
+- Anytime-valid monitoring / e-processes → papers/05-anytime-valid-fleets
+- Constraint-native *models* (Liquid/ledger layers) → papers/04-constraint-native-models
+- The general refusal-stream theory (polyformalism) → the repo-root POLYFORMAL-REVIEW-LENS.md
+
+<!-- NAV:END -->
+
 **Thesis:** declare the budget, put the feasible set in the construction,
 count refusals. Budget / law / floor as one frame across allocation,
 trajectory control, and sequential decisions — measured against *tuned*

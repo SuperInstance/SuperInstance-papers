@@ -1,5 +1,24 @@
 # 03 — Splat weave
 
+<!-- NAV:BEGIN (generated navigation — edit the generator, not this block) -->
+
+## Navigation — find things fast
+
+**What this folder is:** Paper `03-splat-weave` — The Splat Weave.
+**Question it answers:** Which update rules make a woven splat scene converge fastest per byte — and which component actually carries the gain?
+**Status (read this before citing):** MEASURED (simulation, synthetic scenes). Full weave +2.37 dB at equal bytes; t-minus must count error, not motion. Real captured scenes not yet tested.
+
+**Start here:**
+- Human: `PROPOSAL.md` (the story and the stakes), then `PAPER.md` if present (the measured draft).
+- Agent: this README's status line, then `OPEN-QUESTIONS.md` (what is still open, each with its smallest settling test), then `experiments/results.json` / `results.csv` for machine-readable numbers. Reviews live in `reviews/` — adversarial rounds with author responses; a claim that survived review is stronger than one that has not faced it.
+
+**Near-miss routing — if you came here looking for:**
+- T-minus / countdown thinking in general → papers/11-tiny-companions (t-minus-native companions)
+- Snap quantisation for sensors → papers/02-snap-on-time
+- Scene-update budgets as constraints → papers/01-constraint-native
+
+<!-- NAV:END -->
+
 Mass budget + error countdown + origin frames + snap in one dynamic
 Gaussian-splat pipeline. Synthetic scenes, equal bytes, equal updates:
 **21.16 vs 18.79 dB (+2.37)**, near-additive ablations, paid in latency

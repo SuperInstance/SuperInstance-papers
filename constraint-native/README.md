@@ -23,6 +23,37 @@ postgraduate research programme:
 
 Licence: papers CC-BY-4.0, code MIT.
 
+<!-- FIND:BEGIN (generated finding map) -->
+
+## How to find things
+
+**By question:**
+- "Does construction beat tuning?" → `papers/01-constraint-native` (umbrella, measured)
+- "When should a system snap to a lattice?" → `papers/02-snap-on-time` (sensors) · `papers/03-splat-weave` (rendered scenes) · `papers/09-exact-training` (training)
+- "Can fleets be monitored while peeking?" → `papers/05-anytime-valid-fleets`
+- "What documentation makes a small agent competent?" → `papers/06-greenhorn`
+- "Is free probability fast on GPU?" → `papers/07-freecps-gpu`
+- "Does this work on a microcontroller?" → `papers/08-esp32-constraint` (simulation only — no on-device results yet)
+- "Is seed choice a learnable skill?" → `papers/10-seeded-logic`
+- "Can a tiny model guard a big one?" → `papers/11-tiny-companions`
+
+**By status (never cite a proposal as a result):**
+- Measured with results in-folder: 01, 02, 03, 04, 05, 06, 07, 09, 10
+- Measured but narrowed/refuted in part: 05 (e-BH claim refuted), 06 (thesis narrowed), 07 (identity I4 refuted), 09 (rationals-as-substrate refuted)
+- Proposal + simulation only: 08 (nothing on-device), 11 (toy prototype measured in its own repo)
+- Programme-level open questions, incl. the muse-seed questions S1–S3 and primitives W1–W12: `OPEN-QUESTIONS.md` at this root
+
+**Start here:**
+- Human: this README, then the paper folder for your question — each folder README leads with its status line.
+- Agent: `papers/` folder READMEs carry a Navigation block (status, start-here, near-miss routing). Machine-readable numbers: each paper's `experiments/results.json`. Cross-paper theory: `DEEPER-WONDER.md` (memory-as-constraint analysis) and `POLYFORMAL-REVIEW-LENS.md` (review lens from 12 traditions) at this root.
+
+**Near-miss routing:**
+- Looking for the consolidated library (all SuperInstance research in one repo)? → SuperInstance/SuperInstance-papers, `constraint-native/` section — same trees, indexed as entries 6–19.
+- Looking for the crates these papers produced? → crates.io / SuperInstance GitHub (e.g. csi-snap, deadband-link, e-currency, constraint-governor); papers here cite them, code lives there.
+- Looking for older (pre-2026-12) SuperInstance theory? → SuperInstance-papers root papers 01–05 and `white-papers/`, not this repo.
+
+<!-- FIND:END -->
+
 ## The papers
 
 | # | Paper | One line | If this isn't it, look at |

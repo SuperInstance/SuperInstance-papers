@@ -8,6 +8,42 @@
 
 Research papers on the mathematical foundations of the SuperInstance fleet.
 
+<!-- FIND:BEGIN (generated finding map) -->
+
+## How to find things in this repo
+
+This repo is the consolidated library. Three ways in:
+
+**By topic:**
+- Conservation law / intelligence accounting → `01-conservation-law-of-intelligence.md`
+- Creative distance, hermit-crab topology, objective intelligence, System Three → root papers `02`–`05`
+- The constraint-native programme (2026-12: construction-over-tuning, snap, e-processes, exact training, seeded logic, tiny companions) → `constraint-native/` — start at `constraint-native/README.md`
+- Quilt, cell architecture, tile algebra, SMP → `white-papers/` (index: `white-papers/README.md`)
+- CRDT intra-chip communication → `white-papers/CRDT_Research_Package/` (pre-Thor work; Thor-scale revisit queued 2026-12-27)
+- Audience editions (high-school / senior-engineer rewrites) → `audiences/`
+
+**By status — read before citing:**
+- Root papers 01–05 and most `white-papers/`: theoretical papers, asserted proofs, NOT independently replicated. Treat as claims with derivations, not measured results.
+- `constraint-native/`: every paper folder README carries a status line — measured / narrowed or partly refuted / proposal-only. That section is the repo's measured core; its refuted claims (e-BH superiority, freecps I4, rationals-as-substrate) are labelled in place.
+- Machine-readable catalogue of everything: `papers-index.json`; narrative index: `INDEX_RESEARCH.md`; full library list: `LIBRARY-INDEX.md`.
+
+**By substrate (where the work was proven):**
+- Thor (AGX, ARM + big GPU): constraint-native papers 07 (freecps GPU), 09 (exact training, bit-identity leg)
+- Oracle (Ampere CPU): papers 01/05 decision benchmarks, 09 bit-identity leg
+- ProArt RTX 4050: crate proving grounds; paper 11's substrate split is designed, not yet run
+- Simulation only: papers 02, 03, 08 (08 has NO on-device results — do not cite as hardware)
+
+**Start here:**
+- Human: this map → the section for your topic → that section's README.
+- Agent: `papers-index.json` for the full catalogue; per-folder README Navigation blocks inside `constraint-native/papers/` for status + near-miss routing.
+
+**Near-miss routing:**
+- Working (unconsolidated) home of the constraint-native programme → SuperInstance/constraint-native-papers on GitHub; this repo's `constraint-native/` is the consolidated copy, kept in sync by copy, never by move.
+- Code/crates → SuperInstance GitHub + crates.io, not this repo (papers cite code; they don't hold it).
+- Casey's raw muse-seed files → not in any repo; archived locally only.
+
+<!-- FIND:END -->
+
 ## Papers
 
 ### 1. The Conservation Law of Intelligence in Multi-Agent Systems
