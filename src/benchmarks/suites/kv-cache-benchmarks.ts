@@ -21,7 +21,7 @@ import { calculateStats, calculateThroughput } from '../benchmark-profiler.js';
 /**
  * KVCacheBenchmarks - KV-cache system performance tests
  */
-export class K VCacheBenchmarks implements BenchmarkSuite {
+export class KVCacheBenchmarks implements BenchmarkSuite {
   name = 'kv-cache';
   description = 'KV-cache and anchor management benchmarks';
   version = '1.0.0';

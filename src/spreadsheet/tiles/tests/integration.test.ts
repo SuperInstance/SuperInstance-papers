@@ -356,6 +356,7 @@ describe('Tile Integration Tests', () => {
     expect(viz).toContain('TileChain');
     expect(viz).toContain('viz-tile');
   });
+  });
 
   // ---------------------------------------------------------------------------
   // Registry Tests
@@ -481,6 +482,7 @@ describe('Tile Integration Tests', () => {
     const stats = registry.getStats();
     expect(stats.totalTiles).toBe(1);
     expect(stats.uniqueTypes).toBe(1);
+  });
   });
 
   // ---------------------------------------------------------------------------
