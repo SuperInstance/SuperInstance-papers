@@ -1,0 +1,115 @@
+{
+ "B2": [
+  {
+   "seed": 11,
+   "rebalance": false,
+   "total_spent": 3645.4375,
+   "unmet_demand": 2367.5625,
+   "stranded_budget": 6354.5625,
+   "stranded_pct_of_B": 63.545625,
+   "unmet_pct_of_demand": 39.459375
+  },
+  {
+   "seed": 11,
+   "rebalance": true,
+   "total_spent": 5964.240793388274,
+   "unmet_demand": 48.75920661172586,
+   "stranded_budget": 4035.759206611726,
+   "stranded_pct_of_B": 40.35759206611726,
+   "unmet_pct_of_demand": 0.8126534435287643
+  },
+  {
+   "seed": 23,
+   "rebalance": false,
+   "total_spent": 3653.875,
+   "unmet_demand": 2400.125,
+   "stranded_budget": 6346.125,
+   "stranded_pct_of_B": 63.46125,
+   "unmet_pct_of_demand": 40.00208333333333
+  },
+  {
+   "seed": 23,
+   "rebalance": true,
+   "total_spent": 6020.058363892409,
+   "unmet_demand": 33.94163610759051,
+   "stranded_budget": 3979.941636107591,
+   "stranded_pct_of_B": 39.799416361075906,
+   "unmet_pct_of_demand": 0.5656939351265086
+  },
+  {
+   "seed": 37,
+   "rebalance": false,
+   "total_spent": 3633.6875,
+   "unmet_demand": 2381.3125,
+   "stranded_budget": 6366.3125,
+   "stranded_pct_of_B": 63.663125,
+   "unmet_pct_of_demand": 39.688541666666666
+  },
+  {
+   "seed": 37,
+   "rebalance": true,
+   "total_spent": 5983.622953054628,
+   "unmet_demand": 31.377046945372285,
+   "stranded_budget": 4016.377046945372,
+   "stranded_pct_of_B": 40.16377046945372,
+   "unmet_pct_of_demand": 0.5229507824228714
+  }
+ ],
+ "C2": [
+  {
+   "seed": 11,
+   "delta": 0.0,
+   "bytes_total": 194764800,
+   "syncs": 1024000,
+   "mean_pernode_max_staleness": 0.0,
+   "p95_pernode_max_staleness": 0.0,
+   "mean_global_max_staleness": 0.0
+  },
+  {
+   "seed": 11,
+   "delta": 1.0,
+   "bytes_total": 17978272,
+   "syncs": 5068,
+   "mean_pernode_max_staleness": 6.8822090531770215,
+   "p95_pernode_max_staleness": 7.979989599447537,
+   "mean_global_max_staleness": 14.367162553451658
+  },
+  {
+   "seed": 11,
+   "delta": 2.0,
+   "bytes_total": 3006912,
+   "syncs": 750,
+   "mean_pernode_max_staleness": 11.959066544481695,
+   "p95_pernode_max_staleness": 14.869569190365025,
+   "mean_global_max_staleness": 16.213694626950733
+  },
+  {
+   "seed": 11,
+   "delta": 4.0,
+   "bytes_total": 12480,
+   "syncs": 3,
+   "mean_pernode_max_staleness": 15.026072602735791,
+   "p95_pernode_max_staleness": 21.870905109500836,
+   "mean_global_max_staleness": 16.305886749438237
+  },
+  {
+   "seed": 11,
+   "delta": 8.0,
+   "bytes_total": 0,
+   "syncs": 0,
+   "mean_pernode_max_staleness": 15.038720509574892,
+   "p95_pernode_max_staleness": 21.925983671827655,
+   "mean_global_max_staleness": 16.305886749438237
+  },
+  {
+   "seed": 11,
+   "delta": 16.0,
+   "bytes_total": 0,
+   "syncs": 0,
+   "mean_pernode_max_staleness": 15.038720509574892,
+   "p95_pernode_max_staleness": 21.925983671827655,
+   "mean_global_max_staleness": 16.305886749438237
+  }
+ ],
+ "wall_s": 8.9
+}
