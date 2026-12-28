@@ -202,7 +202,11 @@ monotone in T and invisible to the system's own metrics.
 - W1: Does a feasible-set trajectory ledger (refusals, set measure, φ̂
   per class) beat static-set prediction? Test: 4-week governor run;
   kill if drift-corrected prediction gain <20%. Touches: 01×04×05.
-- W2: Does the corrected refusal count R̂ = R − Σ φ̂_c·n_c beat raw R?
+- W2: Does the corrected refusal count R̂ = Σ_c R_c / (1 − φ̂_c)
+  (≈ R + Σ_c φ̂_c·R_c for small φ̂) beat raw R? (Formula corrected
+  2026-12-27: false accepts hide refusals, so the correction inflates
+  the count, not deflates it — sign error caught by Duet P1, verified
+  locally.)
   Test at T=10/100/1000; kill if error improvement never >2% of true
   count or φ̂ ≈ 0. Touches: 01×05.
 - W3: Do declared constraints have measurable decay half-lives, and

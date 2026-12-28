@@ -47,8 +47,11 @@ Four ways the declared set diverges from the real one, one per mechanism:
 3. **Verifier bias** (DeepSeek-formal). The verifier's false-accept rate
    φ_c(T) is class-dependent, >0, and only estimable from the joint
    (class, verify, re-derive) trajectory. Raw refusal count R is biased
-   by φ_c and must be corrected — R̂ = R − Σ φ̂_c·n_c — before it is used
-   as evidence about anything.
+   by φ_c and must be corrected — R̂ = Σ_c R_c / (1 − φ̂_c) (≈ R + Σ_c φ̂_c·R_c
+   for small φ̂) — before it is used as evidence about anything. False
+   accepts hide refusals, so the correction inflates the observed count,
+   and the rate applies to violating proposals, not all proposals.
+   (Correction, 2026-12-27: sign error caught by Duet P1, verified locally.)
 4. **The workaround loop** (Seed-pro-EN). Refusal counting is partly a
    fraud: in Seed-pro's scenario, 7/10 refused requests are rephrased,
    split, or routed around within 72h to achieve the prohibited outcome.
@@ -204,7 +207,11 @@ Applied to "the orchestrator as teacher" (full lens:
   measure, φ̂) per constraint class over time; drift rate is a budget.
   Test: 4-week governor run; kill if drift-corrected refusal prediction
   doesn't beat static-set prediction by ≥20%.
-- **W2 Corrected refusal count R̂ = R − Σ φ̂_c·n_c.** Test at
+- **W2 Corrected refusal count R̂ = Σ_c R_c / (1 − φ̂_c) (≈ R + Σ_c φ̂_c·R_c
+  for small φ̂).** False accepts hide refusals, so the correction inflates
+  the observed count, and the rate applies to violating proposals, not
+  all proposals. (Correction, 2026-12-27: sign error caught by Duet P1,
+  verified locally.) Test at
   T=10/100/1000 (DeepSeek-formal); kill if correction never improves
   absolute error by >2% of true count, or φ̂ ≈ 0.
 - **W3 Constraint decay registry.** Each declared constraint gets a
