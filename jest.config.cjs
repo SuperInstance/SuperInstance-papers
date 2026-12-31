@@ -40,6 +40,7 @@ module.exports = {
   coverageDirectory: 'coverage',
   coverageReporters: ['text', 'lcov', 'html'],
   verbose: true,
+  maxWorkers: 2, // Casey cap 2026-12-26: 24-worker swarm wedged WSL (15GiB)
   testTimeout: 120000,
   transformIgnorePatterns: [
     'node_modules/(?!(uuid)/)',
